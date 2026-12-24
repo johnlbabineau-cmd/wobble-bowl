@@ -1545,12 +1545,21 @@ function skyBits(){
   const pg=new THREE.InstancedBufferGeometry(),q=new THREE.PlaneGeometry(1,1);pg.index=q.index;pg.setAttribute('position',q.attributes.position);pg.setAttribute('uv',q.attributes.uv);
   const NPR=9000,A=vis.pA=new THREE.InstancedBufferAttribute(new Float32Array(NPR*4),4).setUsage(THREE.DynamicDrawUsage),Bz=vis.pB=new THREE.InstancedBufferAttribute(new Float32Array(NPR*3).fill(-999),3).setUsage(THREE.DynamicDrawUsage);pg.setAttribute('a',A);pg.setAttribute('b',Bz);pg.instanceCount=0;
   vis.pu={now:{value:0},night:{value:0}};vis.prints=new THREE.Mesh(pg,new THREE.ShaderMaterial({uniforms:vis.pu,transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,vertexShader:'attribute vec4 a;attribute vec3 b;uniform float now;varying vec2 u;varying float k;void main(){u=uv*2.-1.;float g=clamp((now-b.x)/b.y,0.,1.);k=(1.-g)*(1.-g*.4)*b.z;float s=1.-.35*g;vec2 p=position.xy*vec2(a.w*.46,a.w)*s;float c=cos(a.z),n=sin(a.z);vec3 w=vec3(a.x+p.x*c+p.y*n,.006,a.y-p.x*n+p.y*c);gl_Position=k<.01?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*vec4(w,1.);}',
-    fragmentShader:'uniform float night;varying vec2 u;varying float k;void main(){float r=length(u);if(r>1.)discard;float rim=smoothstep(.62,.8,r)*smoothstep(1.,.86,r);vec3 deep=mix(vec3(.36,.52,.44),vec3(.17,.27,.27),night),edge=mix(vec3(1.),vec3(.62,.7,.82),night);gl_FragColor=vec4(mix(deep,edge,rim),k*mix(.72*smoothstep(1.,.7,r),.5,rim));}'}));
-  vis.prints.frustumCulled=false;vis.prints.visible=false;vis.prints.renderOrder=1;scene.add(vis.prints);vis.pn=0}
+    blending:THREE.CustomBlending,blendEquation:THREE.MaxEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendEquationAlpha:THREE.AddEquation,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor,depthTest:false,
+    fragmentShader:'varying vec2 u;varying float k;void main(){float r=length(u);if(r>1.)discard;float d=1.-smoothstep(.5,1.,r);gl_FragColor=vec4(d,d*k,0.,d*smoothstep(0.,.22,k));}'}));
+  vis.prints.frustumCulled=false;
+  /* 2. the ground then reads that picture: dark where the snow is pressed down, with one bright edge around the outside of the whole shape, so prints that touch join up */
+  const ps=new THREE.Scene(),rt=new THREE.WebGLRenderTarget(4,4,{depthBuffer:false,generateMipmaps:false}),sz=new THREE.Vector2(),cc=new THREE.Color();ps.add(vis.prints);
+  vis.pu.map={value:rt.texture};vis.pu.res={value:sz};const g2=new THREE.PlaneGeometry(76,132);g2.rotateX(-PI/2);
+  vis.dents=new THREE.Mesh(g2,new THREE.ShaderMaterial({uniforms:vis.pu,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,vertexShader:'varying float far;void main(){vec4 m=viewMatrix*modelMatrix*vec4(position,1.);far=-m.z;gl_Position=projectionMatrix*m;}',
+    fragmentShader:'uniform sampler2D map;uniform vec2 res;uniform float night;varying float far;void main(){vec4 d=texture2D(map,gl_FragCoord.xy/res);if(d.a<.012)discard;float k=clamp(d.g/max(d.r,.01),0.,1.),pit=smoothstep(.3,.62,d.a),rim=smoothstep(.012,.1,d.a)*(1.-pit);vec3 deep=mix(vec3(.36,.52,.44),vec3(.17,.27,.27),night),edge=mix(vec3(1.),vec3(.62,.7,.82),night);gl_FragColor=vec4(mix(edge,deep,pit),k*mix(.6*rim*(1.-.7*smoothstep(12.,34.,far)),.72,pit));}'}));
+  vis.dents.position.y=.006;vis.dents.frustumCulled=false;vis.dents.visible=false;vis.dents.renderOrder=1;
+  vis.dents.onBeforeRender=(R,_,cam)=>{R.getDrawingBufferSize(sz);const f=min(1,2200/sz.x),w=max(1,floor(sz.x*f)),h=max(1,floor(sz.y*f));if(rt.width!==w||rt.height!==h)rt.setSize(w,h);const old=R.getRenderTarget(),ca=R.getClearAlpha();R.getClearColor(cc);R.setClearColor(0,0);R.setRenderTarget(rt);R.render(ps,cam);R.setRenderTarget(old);R.setClearColor(cc,ca)};
+  scene.add(vis.dents);vis.pn=0}
 function press2(x,z,yaw,len,life,k){const i=vis.pn%9000;vis.pn++;vis.pA.array.set([x,z,yaw,len],i*4);vis.pB.array.set([G.time,life,k],i*3);vis.pd=(vis.pd||0)+1;const g=vis.prints.geometry;g.instanceCount=min(9000,vis.pn)}
 function wipePrints(){vis.pn=0;vis.prints.geometry.instanceCount=0;for(const c of chars)c.pr=null}
 function snowPrints(){ // looks at where the drawn feet really are, so it works for everybody, online too
-  const on=sky.k==='snow'&&!GUESTWAIT();vis.prints.visible=on;if(!on)return;vis.pu.now.value=G.time;vis.pu.night.value=sky.tod==='night'?1:sky.tod==='dusk'?.25:0;if(G.state==='replay')return;const life=150,first=vis.pn;
+  const on=sky.k==='snow'&&!GUESTWAIT();vis.dents.visible=on;if(!on)return;vis.pu.now.value=G.time;vis.pu.night.value=sky.tod==='night'?1:sky.tod==='dusk'?.25:0;if(G.state==='replay')return;const life=150,first=vis.pn;
   for(const c of chars){const o=c.i*NP*3,p=c.pr||(c.pr=[[99,99],[99,99],0]);
     for(let s=0;s<2;s++){const j=o+(s?FR:FL)*3,x=RP[j],y=RP[j+1],z=RP[j+2];if(y<.17&&hypot(x-p[s][0],z-p[s][1])>(c.fell?.6:.3)&&abs(x)<34){if(p[s][0]<90&&hypot(x-p[s][0],z-p[s][1])<6)press2(x,z,c.yaw+(s?-.12:.12),.33,life*rnd(.8,1.2),.85);p[s][0]=x;p[s][1]=z}}
     if(c.fell&&c.py<.42&&G.time-p[2]>.22){p[2]=G.time;press2(c.px,c.pz,c.yaw+rnd(-.5,.5),1.15,life*1.25,.7)}}
@@ -2620,7 +2629,7 @@ function backToLobby(){if(NET.role!=='host')return;clearInterval(backI);NET.live
 /* --- connections --- */
 const STATES=['menu','call','pre','live','dead','over','wait'],BST=['dead','spot','tee','snap','held','pass','loose','dead2'],BODY=6+NP*3+6;
 const say=t=>{$('nst').textContent=t};
-const VERSION='20261224155011',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
+const VERSION='20261224161314',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
 const inPage=!!self.claude||(()=>{try{return self.top!==self&&!self.WB_TEST}catch{return true}})();
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');
 function dropLink(L){for(const k of ['main','fast'])try{L?.[k]?.close()}catch{}}
