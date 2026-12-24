@@ -257,8 +257,8 @@ const ME={team:0,name:''},SEATS=[];let CUR=null; // the person at this computer,
 /* ---------- weather ----------
    grip: how well feet hold, slip: chance that a hard cut goes wrong, jar: how easily a hit frees the ball, wet: harder catches,
    loose: harder to pick up, kick: how far kicks carry. Wind bends everything that is in the air. */
-const SKIES={clear:{n:'Clear'},cloudy:{n:'Cloudy'},windy:{n:'Windy'},rain:{n:'Rain',grip:.86,slip:.07,jar:1.55,wet:.05,loose:.82},storm:{n:'Thunderstorm',grip:.8,slip:.11,jar:1.85,wet:.09,loose:.7,kick:.98},
-  snow:{n:'Snow',grip:.76,slip:.12,spd:.965,jar:1.4,wet:.05,loose:.8,kick:.96},fog:{n:'Fog',wet:.02}};
+const SKIES={clear:{n:'Clear'},cloudy:{n:'Cloudy'},windy:{n:'Windy'},rain:{n:'Rain',grip:.86,slip:.07,jar:1.25,wet:.04,loose:.82},storm:{n:'Thunderstorm',grip:.83,slip:.09,jar:1.35,wet:.055,loose:.7,kick:.98},
+  snow:{n:'Snow',grip:.76,slip:.12,spd:.965,jar:1.2,wet:.04,loose:.8,kick:.96},fog:{n:'Fog',wet:.02}};
 const TODS={day:'Day',dusk:'Sunset',night:'Night'};
 const sky={k:'clear',tod:'day',wind:0,ang:0,wx:0,wz:0,grip:1,slip:0,spd:1,jar:1,wet:0,loose:1,kick:1};
 const pickOf=o=>{let x=random()*Object.values(o).reduce((a,b)=>a+b,0);for(const k in o)if((x-=o[k])<0)return k;return Object.keys(o)[0]};
@@ -2620,7 +2620,7 @@ function backToLobby(){if(NET.role!=='host')return;clearInterval(backI);NET.live
 /* --- connections --- */
 const STATES=['menu','call','pre','live','dead','over','wait'],BST=['dead','spot','tee','snap','held','pass','loose','dead2'],BODY=6+NP*3+6;
 const say=t=>{$('nst').textContent=t};
-const VERSION='20261224145627',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
+const VERSION='20261224155011',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
 const inPage=!!self.claude||(()=>{try{return self.top!==self&&!self.WB_TEST}catch{return true}})();
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');
 function dropLink(L){for(const k of ['main','fast'])try{L?.[k]?.close()}catch{}}
