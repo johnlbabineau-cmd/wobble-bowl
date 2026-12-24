@@ -196,6 +196,10 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0}
 #dyn .ov{display:inline-block;min-width:32px;text-align:center;border-radius:8px;padding:1px 5px;background:#e6dde4}#dyn .r5{background:#1f8a4c;color:#fff}#dyn .r4{background:#8fd39a}#dyn .r3{background:#ffe08a}#dyn .r2{background:#ffc9a3}#dyn .r1{background:#f2a7a0}#dyn .up{color:#16733c}#dyn .dn{color:#b3261e}#dyn .st{color:#c98a00;letter-spacing:-1px}#dyn .st i{color:#2b17332b;font-style:normal}
 #dyn .mt{display:inline-block;width:120px;height:10px;border-radius:5px;background:#2b173320;overflow:hidden;vertical-align:middle}#dyn .mt i{display:block;height:100%;background:#2e9e5b}#dyn .mt.mid i{background:#e0a100}#dyn .mt.bad i{background:var(--red)}
 #dyn ul,#dyn ol{margin:0;padding:0;list-style:none}#dyn .top{counter-reset:a}#dyn .top li{counter-increment:a;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 6px;border-radius:8px}#dyn .top li::before{content:counter(a);width:22px;font-weight:800;color:#6a5570}#dyn .top li>:nth-child(1){flex:1}#dyn .me{background:#fff0c2}#dyn .news li{padding:5px 8px;border-bottom:1px solid #2b173314}#dyn .news .me{border-radius:8px}
+#dyn .sec{font:400 26px/1.1 "Titan One",Nunito,sans-serif;margin:26px 0 8px}#dyn .co{background:var(--ink);color:#fff!important;border-radius:7px;padding:1px 7px;font-weight:800;margin-left:-2px}#dyn .pt{display:inline-block;width:11px;height:11px;border-radius:50%;background:#2b173333;margin-right:8px}#dyn .pt.in{background:#2e9e5b}
+#dyn .lgs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 4px;font-weight:700}#dyn .lgs .onl::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#2e9e5b;margin-right:7px}#dyn .lgs button{margin-left:auto}
+#dyn .askq{display:flex;flex-wrap:wrap;align-items:center;gap:10px}#dyn .askq span{flex:1 1 220px;font-weight:800}#dyn .code{font:400 38px/1 "Titan One",Nunito,sans-serif;letter-spacing:.12em;margin:4px 0 12px;user-select:all}#dyn .code.sm{font-size:24px;overflow-wrap:anywhere}
+#dyn .chat{max-height:340px;overflow:auto;margin-bottom:10px}#dyn .chat li{padding:6px 8px;border-radius:10px;overflow-wrap:anywhere}#dyn .say{align-items:stretch}#dyn .say .txt{flex:1;min-width:0}#dyn .gm li.fix{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding-top:0}#dyn .man{background:#2b17330d;border-radius:14px;padding:12px 14px;margin-top:10px}#dyn .man .btns{margin:8px 0}#dyn .tight{margin:0}#dyn .dh small.onme{color:inherit;font-weight:700}#dyn button[aria-pressed=true].alt{background:var(--ink);color:#fff;box-shadow:0 4px 0 #0008}#dyn button[aria-pressed=true].alt small{color:#e9dcef}#dyn .sd .co{margin:0}
 #dyn .goals li{padding:4px 0 4px 26px;position:relative}#dyn .goals li::before{content:"";position:absolute;left:2px;top:9px;width:13px;height:13px;border-radius:5px;border:2px solid var(--ink);box-sizing:border-box}#dyn .goals .ok::before{background:#2e9e5b}#dyn .goals .no::before{background:var(--red)}
 #dyn .hero{border-top:7px solid var(--me)}#dyn .what{font:400 18px "Titan One",Nunito,sans-serif;text-align:center;margin:0 0 6px}#dyn .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}#dyn .sd{display:grid;justify-items:center;gap:5px}#dyn .at{font-weight:800;color:#6a5570}#dyn .score{font:400 52px/1 "Titan One",Nunito,sans-serif;text-align:center;margin:12px 0 4px}#dyn .score i{font-style:normal;opacity:.4}#dyn .mid{text-align:center}#dyn .cmp2{margin:12px auto;border-collapse:collapse}#dyn .cmp2 th{padding:4px 18px;font-weight:600}#dyn .rk{background:var(--ink);color:#fff;border-radius:7px;padding:1px 6px;margin-right:4px;font:800 12px Nunito,sans-serif}
 #dyn .seg,#dyn .pick{display:flex;flex-wrap:wrap;gap:8px}#dyn .seg button{min-height:38px;padding:4px 14px;font-size:16px}#dyn [aria-pressed=true]{background:var(--gold);box-shadow:0 4px 0 #b98500}#dyn .pick button{flex:1 1 130px;text-align:left;display:grid;gap:2px}#dyn .gm li{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 10px;align-items:center;padding:3px 0;border-bottom:1px solid #2b173314}#dyn .gm small{grid-column:1/-1}#dyn .gm span{display:flex;justify-content:space-between;align-items:center;gap:6px}#dyn .gm b{font-weight:600}#dyn .gm .w{font-weight:900}#dyn .gm em{font-style:normal;color:#6a5570;font-size:13px}
@@ -261,8 +265,9 @@ const SKIES={clear:{n:'Clear'},cloudy:{n:'Cloudy'},windy:{n:'Windy'},rain:{n:'Ra
   snow:{n:'Snow',grip:.76,slip:.12,spd:.965,jar:1.2,wet:.04,loose:.8,kick:.96},fog:{n:'Fog',wet:.02}};
 const TODS={day:'Day',dusk:'Sunset',night:'Night'};
 const sky={k:'clear',tod:'day',wind:0,ang:0,wx:0,wz:0,grip:1,slip:0,spd:1,jar:1,wet:0,loose:1,kick:1};
-const pickOf=o=>{let x=random()*Object.values(o).reduce((a,b)=>a+b,0);for(const k in o)if((x-=o[k])<0)return k;return Object.keys(o)[0]};
+let skyR=random;const pickOf=o=>{let x=skyR()*Object.values(o).reduce((a,b)=>a+b,0);for(const k in o)if((x-=o[k])<0)return k;return Object.keys(o)[0]};
 function pickSky(wx=SET.wx,tod=SET.tod,cold=random()){ // [kind, time of day, wind in miles an hour, direction]
+  const rnd=(a,b)=>a+skyR()*(b-a);
   const k=wx==='auto'||!SKIES[wx]?pickOf({clear:34,cloudy:16,windy:12,rain:14,storm:7,snow:cold>.6?14:3,fog:6}):wx,t=tod==='auto'||!TODS[tod]?pickOf({day:52,dusk:18,night:30}):tod;
   const w={clear:rnd(0,7),cloudy:rnd(2,10),windy:rnd(14,24),rain:rnd(3,12),storm:rnd(10,20),snow:rnd(2,12),fog:rnd(0,4)}[k];return[k,t,Math.round(w),r2(rnd(0,2*PI))]}
 function setSky(k,tod,wind,ang){ // everybody in the game gets the same sky
@@ -748,7 +753,7 @@ function halfSky(){if(G.attract||(G.dyn?G.dyn.wx:SET.wx)!=='auto'||random()>.3)r
 function newGame(attract){if(attract)G.dyn=null;
   Object.assign(G,{attract,ot:null,pat:-1,nextPAT:-1,score:[0,0],q:1,clock:attract?60:qlen(),fakes:[0,0],hist:[[],[]],st:freshStats(),pl:null,rt:null,ended:'',flip:1,first:attract||multi()?+(random()<.5):0,slow:0,me:-1,stat:{hits:0}});
   if(!attract)setSky(...(G.dyn?.sky||pickSky()));
-  build(!attract&&multi()?lobbySize():G.dyn&&!attract?11:+SET.size);for(const s of SEATS){s.g.me=-1;s.act={};if(!attract)sendSetup(s)}newSeries(G.first,25);kickoffBy(1-G.first);toCall();
+  build(G.dyn&&!attract?11:!attract&&multi()?lobbySize():+SET.size);for(const s of SEATS){s.g.me=-1;s.act={};if(!attract)sendSetup(s)}newSeries(G.first,25);kickoffBy(1-G.first);toCall();
 }
 function newSeries(team,own){G.poss=team;const d=dirOf(team);G.los=clamp(d*(own-50),-49,49);G.down=1;setFD()}
 const setFD=()=>{const d=dirOf(G.poss);G.fd=clamp(G.los+d*10,-50,50)};
@@ -968,7 +973,7 @@ function gameOver(){
   G.state='over';const dy=G.dyn,[a,b]=dy?dynEnd()||G.score:G.score;sfx.crowd('win',a>b?0:1);unlock();hostSend();
   lastStats=packStats();for(const s of SEATS)sendTo(s,{k:'stats',s:lastStats});
   openMenu(TEAMS[a>b?0:1]+' win!',`Final score ${a} to ${b}. You knocked ${G.stat.hits} ${G.stat.hits===1?'player':'players'} flat.`,false);showStats(true);
-  if(NET.role==='host'){NET.lastRes=[a,b,TEAMS[0],TEAMS[1]];$('mp').textContent=`Final score ${a} to ${b}. Everyone goes back to the lobby together.`;countBack()}
+  if(NET.role==='host'&&!NET.lg){NET.lastRes=[a,b,TEAMS[0],TEAMS[1]];$('mp').textContent=`Final score ${a} to ${b}. Everyone goes back to the lobby together.`;countBack()}
   if(dy){$('go').textContent='Back to your program';$('mp').textContent=`Final score ${a} to ${b}.`}
 }
 function turnover(c){if(c.team!==G.poss)G.turned=true}
@@ -1904,16 +1909,35 @@ function drawTeams(){for(const [a,b,k] of [['tm0','tm1',0],['tm1','tm0',1]]){$(a
 function setMatch(k,id){if(!lookOf(id)||match[1-k]===id)return;match[k]=id;keepTeams();useMatch();drawTeams();if(G.attract&&!maker.on){const t=G.score;newGame(true)}if($('mt').textContent===TITLE&&!$('menu').classList.contains('hide'))$('mp').textContent=intro();if(NET.role==='host')sendLobby()}
 
 /* ---------- Dynasty: rules and numbers ----------
-   Nothing in this part touches the page or the 3D world. D is one saved career. Teams are numbers 0-31, D.me is yours. */
+   Nothing in this part touches the page or the 3D world. D is one saved career. Teams are numbers 0-31, D.me is yours.
+   In an online league D holds many coaches. Each one's private things (budget, calls, goals, coach level...) sit in D.us[id].
+   wear(D,id) puts one coach's things in the usual places, so the same rules serve everybody; each(D,f) does that for all of them in turn. */
+let dr=Math.random;
+function seeded(seed,fn){let a=seed>>>0;const o=dr;dr=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return fn()}finally{dr=o}}
+const hash32=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);return(h^h>>>15)>>>0};
+const CKEYS=['cid','me','co','bud','budMax','bonus','prac','sec','goals','goalsLeft','vis','board','auto','open','fired','since','left','asks','tr','clsRank','his','want'];
+const rcAll=D=>D.portal?.length?[D.R,D.portal]:[D.R];
+function stash(D){const u={},rc={};for(const k of CKEYS){if(D[k]!==undefined)u[k]=D[k];delete D[k]}
+  for(const L of rcAll(D))for(const r of L){if(r.ac||r.pi||r.vi||r.of||r.sc)rc[r.i]=[r.ac||0,r.pi||'',r.vi||0,r.of||0,r.sc||0];r.ac=0;r.pi='';r.vi=0;r.of=0;r.sc=0}
+  u.rc=rc;D.us[D.cur]=u;D.cur='';D.me=-1}
+function wear(D,id){if(!D.us||D.cur===id)return;if(D.cur)stash(D);const u=id&&D.us[id];if(!u){D.cur='';D.me=-1;return}
+  for(const k of CKEYS)if(u[k]!==undefined)D[k]=u[k];else delete D[k];const rc=u.rc||{};for(const L of rcAll(D))for(const r of L){const q=rc[r.i];r.ac=q?q[0]:0;r.pi=q?q[1]:'';r.vi=q?q[2]:0;r.of=q?q[3]:0;r.sc=q?q[4]:0}D.cur=id}
+function each(D,fn){if(!D.us)return fn(D);const was=D.cur;for(const id of Object.keys(D.us).sort()){wear(D,id);fn(D)}wear(D,was)}
+function cs(D,t){if(D.me===t)return D;if(D.us)for(const k in D.us)if(k!==D.cur&&D.us[k].me===t)return D.us[k];return null} // the person who coaches team t, if there is one
+const hum=(D,t)=>D.me===t||!!(D.us&&cs(D,t)),offd=(D,t,r)=>{if(D.me===t)return r.of;const u=cs(D,t);return u?.rc?.[r.i]?.[3]||0};
+/* news: `you` is the version the coach of team t reads, `all` the version for everybody else */
+function tell2(D,t,you,all,wk=D.wk){if(!D.us){if(t===D.me&&you)D.news.unshift([wk,you,1]);else if(all)D.news.unshift([wk,all,t===D.me?1:0]);return}
+  const u=cs(D,t);if(u&&you)D.news.unshift([wk,you,1,u.cid]);if(all)D.news.unshift(u&&you?[wk,all,0,'!'+u.cid]:[wk,all,0])}
+const mineNews=(D,n)=>n[3]===undefined||n[3]===D.cid||typeof n[3]==='string'&&n[3][0]==='!'&&n[3]!=='!'+D.cid;
 const DPOS=['QB','RB','WR','TE','OL','DL','LB','CB','S','K'],NEEDP={QB:3,RB:3,WR:6,TE:2,OL:8,DL:6,LB:4,CB:5,S:3,K:1},FIRST={QB:1,RB:1,WR:3,TE:1,OL:5,DL:4,LB:2,CB:3,S:2,K:1};
 const PNAME={QB:'Quarterback',RB:'Running back',WR:'Receiver',TE:'Tight end',OL:'Lineman',DL:'Pass rusher',LB:'Linebacker',CB:'Corner',S:'Safety',K:'Kicker'},ATNAME=['Speed','Strength','Hands','Stamina','Skill'],YRS=['Fr','So','Jr','Sr'],DEVN=['Normal','Quick','Star','Elite'];
 const PWT={QB:[.1,.05,.1,.1,.65],RB:[.35,.2,.1,.15,.2],WR:[.3,.05,.3,.1,.25],TE:[.15,.25,.25,.1,.25],OL:[.05,.45,0,.1,.4],DL:[.15,.4,0,.1,.35],LB:[.2,.25,.05,.15,.35],CB:[.35,.05,.15,.1,.35],S:[.25,.1,.15,.1,.4],K:[0,.35,0,.05,.6]};
-const ri=(a,b)=>a+floor(random()*(b-a+1)),one=a=>a[floor(random()*a.length)],mixUp=a=>{for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},gs=()=>{let s=0;for(let i=0;i<6;i++)s+=random();return(s-3)*1.414},sum=(a,f=x=>x)=>a.reduce((x,y)=>x+f(y),0);
+const ri=(a,b)=>a+floor(dr()*(b-a+1)),one=a=>a[floor(dr()*a.length)],mixUp=a=>{for(let i=a.length-1;i>0;i--){const j=floor(dr()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},gs=()=>{let s=0;for(let i=0;i<6;i++)s+=dr();return(s-3)*1.414},sum=(a,f=x=>x)=>a.reduce((x,y)=>x+f(y),0);
 const FN='Ace Andre Axel Barney Beau Benny Bo Boone Brock Bruno Buck Buster Cal Carlos Cedric Chance Chet Chuck Clay Cody Colt Curtis Damon Dante Darnell Deion Desmond Dex Diego Dion Duke Earl Eddie Eli Emmett Ezra Finn Floyd Frank Gabe Gus Hank Hector Hugo Ike Isaac Ivan Jace Jamal Jasper Javon Jax Jett Jimmy Joey Jonah Josiah Kai Keenan Kendrick Kirby Knox Kwame Lamar Lance Leo Levi Lonnie Luca Mack Malik Manny Marcus Mateo Maurice Max Miles Mo Moses Nate Ned Nico Nolan Omar Oscar Otis Owen Percy Pete Quincy Ray Reggie Rico Roman Rory Rudy Russ Sam Silas Sonny Stan Tariq Terrell Theo Titus Tito Trey Troy Ty Vance Vic Walt Wes Zane Zeke'.split(' '),
   LN='Appleby Bacon Baker Barley Basil Batter Beasley Bell Bisque Blintz Bloom Boggs Bratt Brewster Brine Butters Caldwell Cobbler Colby Cooper Corker Crane Crisp Crumb Crust Curry Dash Dill Dixon Doughty Drake Drumm Dumas Fennel Finch Flank Flint Flores Forkner Foster Frye Garlick Gibbs Glaze Graham Graves Griddle Grubb Hale Hash Haynes Herb Hickory Holt Honeycutt Huckabee Hull Ingram Jenkins Jicama Kernel Kettle King Kingsley Ladle Lemon Lentz Lockett Mallard Maple Marsh Mason Mayo McFry McGriddle Miller Mince Morsel Mustard Nash Noonan Nugget Oates Okra Olive Onions Osborne Paprika Parker Pepper Perkins Pickett Plum Poe Porter Potts Pratt Quince Radish Ramsey Reyes Rhubarb Rice Roast Rollins Romaine Root Sage Salter Sanders Sauceman Scone Shanks Sizzle Skillet Slaw Smoot Snapp Sorrel Spicer Sprout Stew Stout Strudel Suggs Tator Thyme Toast Tucker Turnip Vickers Waffler Walker Watts Wedge Whisk Wilder Yolk Young Zest'.split(' ');
 const newName=()=>one(FN)+' '+one(LN),ovr=p=>clamp(Math.round(sum(p.a,(x)=>0)+PWT[p.p].reduce((s,w,i)=>s+w*p.a[i],0)),20,99);
 /* a player: i id, n name, p position, y year (0-3), a attributes, d how fast he develops, h home region, st this season, c old seasons, j injury weeks, nu number */
-function makeMan(D,pos,q,y,h=ri(0,3)){const w=PWT[pos],a=w.map(()=>q+gs()*7),m=w.reduce((s,k,i)=>s+k*a[i],0);for(let i=0;i<5;i++)a[i]=clamp(Math.round(a[i]+q-m),25,99);const x=random();return{i:D.nid++,n:newName(),p:pos,y,a,d:x<.6?0:x<.87?1:x<.97?2:3,h,nu:ri(1,98)}}
+function makeMan(D,pos,q,y,h=ri(0,3)){const w=PWT[pos],a=w.map(()=>q+gs()*7),m=w.reduce((s,k,i)=>s+k*a[i],0);for(let i=0;i<5;i++)a[i]=clamp(Math.round(a[i]+q-m),25,99);const x=dr();return{i:D.nid++,n:newName(),p:pos,y,a,d:x<.6?0:x<.87?1:x<.97?2:3,h,nu:ri(1,98)}}
 /* ---- skills, archetypes, pitches ---- */
 const TREES=[{n:'Recruiter',d:'Wins the living room',s:[['talk','Smooth talker','Every pitch works better',8],['list','Long call list','More recruiting hours every week',12],['eye','Good eye','Scouting costs fewer hours',0],['turf','Everywhere is home','Players from other regions like you more',0]]},
   {n:'Motivator',d:'Gets the most out of players',s:[['dev','Player builder','Players improve more in the off-season',0],['spirit','Team spirit','More energy in games, fewer transfers',0],['iron','Iron bodies','Fewer and shorter injuries',0],['big','Big stage','Extra boost in rivalry, title and playoff games',0]]},
@@ -1923,26 +1947,36 @@ const PITCH={play:['Playing time','You’ll start early'],win:['Winning','We win
 const GRADES=['F','D','D+','C-','C','C+','B-','B','B+','A-','A','A+'],grade=x=>GRADES[clamp(floor(x*12),0,11)];
 const top=(D,t,pos)=>{const T=D.T[t],L=T.ros.filter(p=>p.p===pos),o=T.dep?.[pos];return L.sort((a,b)=>{const x=(a.j>0)-(b.j>0);if(x)return x;if(o){const i=o.indexOf(a.i),j=o.indexOf(b.i);if(i>=0||j>=0)return(i<0?99:i)-(j<0?99:j)}return ovr(b)-ovr(a)})};
 function gradeOf(D,t,k,r){const T=D.T[t];if(k==='play'){const L=T.ros.filter(p=>p.p===r.p&&p.y<3).map(ovr).sort((a,b)=>b-a),n=FIRST[r.p],s=L[n-1]??45;return clamp((r.q+4-s)/22+.45,0,1)}
-  if(k==='win'){const g=T.w+T.l,l=T.lw+T.ll;return clamp(((T.w+(l?T.lw/l:.5)*4)/(g+4)-.1)/.8,0,1)}if(k==='prs')return clamp((T.pr-25)/70,0,1);if(k==='home')return r.h===T.cf?1:t===D.me?.2+.22*sk(D,'turf'):.3;if(k==='fac')return clamp(T.fa/10,0,1);return t===D.me?clamp(.3+D.co.lv*.035+(D.co.ar===1?.1:0),0,1):clamp(T.cq/100,0,1)}
+  if(k==='win'){const g=T.w+T.l,l=T.lw+T.ll;return clamp(((T.w+(l?T.lw/l:.5)*4)/(g+4)-.1)/.8,0,1)}if(k==='prs')return clamp((T.pr-25)/70,0,1);if(k==='fac')return clamp(T.fa/10,0,1);if(k==='home'&&r.h===T.cf)return 1;const H=cs(D,t);if(k==='home')return H?.2+.22*sk(H,'turf'):.3;return H?clamp(.3+H.co.lv*.035+(H.co.ar===1?.1:0),0,1):clamp(T.cq/100,0,1)}
 /* ---- a new career ---- */
+const freshCoach=(n,ar,pr)=>({n:n||'Coach',ar:ar||0,lv:1,xp:0,sp:2,sk:{},w:0,l:0,ti:0,cc:0,rep:clamp(pr-12,20,75),jobs:[]});
+function makeWorld(D,o){o.league.forEach(([cf,pr],i)=>{const T={i,cf,pr,fa:clamp(Math.round(pr/11+gs()),1,10),cq:clamp(pr+gs()*10,20,99),cn:newName(),w:0,l:0,cw:0,cl:0,pf:0,pa:0,lw:Math.round(pr/12),ll:10-Math.round(pr/12),el:0,ros:[]};if(i===o.me&&o.look)T.lk=o.look;
+    const q=52+(pr-35)*.34;for(const p of DPOS)for(let k=0;k<NEEDP[p];k++)T.ros.push(makeMan(D,p,clamp(q+(k<FIRST[p]?6:-3)+gs()*4,42,95),k<FIRST[p]?ri(1,3):ri(0,2),dr()<.6?cf:ri(0,3)));D.T.push(T)})}
 function newDynasty(o){ // {me, name, ar, ql, diff, look, inj, league:[[conf,prestige]...]}
-  const D={v:1,nid:1,me:o.me,yr:1,wk:0,ql:o.ql||2,diff:o.diff??1,wx:'auto',inj:o.inj!==false,co:{n:o.name||'Coach',ar:o.ar||0,lv:1,xp:0,sp:2,sk:{},w:0,l:0,ti:0,cc:0,rep:clamp(o.league[o.me][1]-12,20,75),jobs:[]},T:[],R:[],S:[],news:[],his:[],rec:{},bud:null,prac:'bal',sec:62};
-  o.league.forEach(([cf,pr],i)=>{const T={i,cf,pr,fa:clamp(Math.round(pr/11+gs()),1,10),cq:clamp(pr+gs()*10,20,99),cn:newName(),w:0,l:0,cw:0,cl:0,pf:0,pa:0,lw:Math.round(pr/12),ll:10-Math.round(pr/12),el:0,ros:[]};if(i===o.me&&o.look)T.lk=o.look;
-    const q=52+(pr-35)*.34;for(const p of DPOS)for(let k=0;k<NEEDP[p];k++)T.ros.push(makeMan(D,p,clamp(q+(k<FIRST[p]?6:-3)+gs()*4,42,95),k<FIRST[p]?ri(1,3):ri(0,2),random()<.6?cf:ri(0,3)));D.T.push(T)});
-  startYear(D);return D}
+  const D={v:1,nid:1,me:o.me,yr:1,wk:0,ql:o.ql||2,diff:o.diff??1,wx:'auto',inj:o.inj!==false,co:freshCoach(o.name,o.ar,o.league[o.me][1]),T:[],R:[],S:[],news:[],his:[],rec:{},bud:null,prac:'bal',sec:62};
+  makeWorld(D,o);startYear(D);return D}
+/* an online league: the same world, with nobody in it yet */
+function newLeague(o){const D={v:2,nid:1,me:-1,cur:'',us:{},yr:1,wk:0,ql:o.ql||2,diff:o.diff??1,wx:o.wx||'auto',inj:o.inj!==false,xpm:1,jobs:1,fire:1,T:[],R:[],S:[],news:[],rec:{},champs:[]};makeWorld(D,o);startYear(D);return D}
+function addCoach(D,id,o){ // somebody takes over a team, in any week
+  const t=o.t,T=D.T[t];if(!T||D.us[id]||hum(D,t))return false;const was=D.cur;if(o.look)T.lk=o.look;wear(D,'');
+  D.us[id]={cid:id,me:t,co:freshCoach(o.n,o.ar,T.pr),bonus:0,prac:'bal',sec:62,board:[],vis:0,open:[],left:[],asks:[],tr:[],his:[],since:D.yr,rc:{}};D.us[id].co.rep=clamp(T.pr-12,20,75);wear(D,id);coachYear(D);
+  if(D.wk>0){D.bud.staff=2;D.bud.scout=2;D.bud.left=Math.round(D.budMax*.35)} // the last coach had already spent most of it
+  for(const L of rcAll(D))for(const r of L)if(r.in[t]>30||r.co===t)r.of=1;wear(D,was);return true}
+function dropCoach(D,id){const u=D.cur===id?D:D.us[id];if(!u)return;const T=D.T[u.me];if(D.cur===id){wear(D,'')}if(T){T.cn=newName();T.cq=clamp(T.pr+gs()*8,20,99)}delete D.us[id]}
 const unit=(D,t)=>{const s=(p,w)=>{const n=FIRST[p],L=top(D,t,p).slice(0,n);return w*(sum(L,ovr)+50*(n-L.length))/n},o=s('QB',.3)+s('RB',.12)+s('WR',.2)+s('TE',.07)+s('OL',.31),d=s('DL',.36)+s('LB',.2)+s('CB',.24)+s('S',.2),k=s('K',1);return{o,d,k,all:o*.47+d*.47+k*.06}};
 /* boosts from practice, coaching and the moment; big says how much the game means */
-function boost(D,t,g){const b={o:0,d:0,k:0,s:0};if(t!==D.me)return b;const m=(1+.35*sk(D,'prac'))*(1+.08*(D.bud?.staff||0));if(D.prac==='off')b.o+=2*m;else if(D.prac==='def')b.d+=2*m;else if(D.prac==='kick')b.k+=6*m;else if(D.prac==='rest')b.s+=6*m;else{b.o+=.8*m;b.d+=.8*m}
+function boost(W,t,g){const b={o:0,d:0,k:0,s:0},D=cs(W,t);if(!D)return b;const m=(1+.35*sk(D,'prac'))*(1+.08*(D.bud?.staff||0));if(D.prac==='off')b.o+=2*m;else if(D.prac==='def')b.d+=2*m;else if(D.prac==='kick')b.k+=6*m;else if(D.prac==='rest')b.s+=6*m;else{b.o+=.8*m;b.d+=.8*m}
   b.o+=sk(D,'off');b.d+=sk(D,'def');b.k+=4*sk(D,'kick');b.s+=4*sk(D,'spirit');if(g&&(g.rv||g.nm)){b.o+=1.3*sk(D,'big');b.d+=1.3*sk(D,'big')}return b}
 const strength=(D,t)=>unit(D,t).all,tRank=(D,t)=>1+D.T.filter(x=>x!==D.T[t]&&x.sc>D.T[t].sc).length,ranked=D=>[...D.T].sort((a,b)=>b.sc-a.sc);
 function rescore(D){for(const T of D.T)T.sc=T.el+T.w*22-T.l*36+(T.ch?20:0)}
 function startYear(D){ // new season: clean records, schedule, goals, recruits
   D.wk=0;for(const T of D.T){Object.assign(T,{w:0,l:0,cw:0,cl:0,pf:0,pa:0,ch:0,res:''});T.el=1500+(strength(D,T.i)-68)*17+(T.pr-60)*2.2;for(const p of T.ros){delete p.st;p.j=0}delete T.dep}rescore(D);
-  D.S=makeSchedule(D);D.R=makeClass(D);D.portal=[];D.board=[];D.vis=0;
-  const pr=D.T[D.me].pr;D.budMax=Math.round(34+pr*.5+(D.bonus||0));D.bud={left:D.budMax,staff:0,scout:0,fac:0};D.goals=makeGoals(D);D.bonus=0}
+  if(D.us){const was=D.cur;wear(D,'');for(const k in D.us)D.us[k].rc={};D.S=makeSchedule(D);D.R=makeClass(D);D.portal=[];wear(D,was)}else{D.S=makeSchedule(D);D.R=makeClass(D);D.portal=[]}
+  each(D,coachYear)}
+function coachYear(D){const pr=D.T[D.me].pr;D.board=[];D.vis=0;D.budMax=Math.round(34+pr*.5+(D.bonus||0));D.bud={left:D.budMax,staff:0,scout:0,fac:0};D.goals=makeGoals(D);D.bonus=0}
 const RIVAL=i=>i^1;
 function makeSchedule(D){ // weeks 1-3 against other conferences, 4-10 inside the conference, rivals last
-  const S=[null],C=[0,1,2,3].map(c=>D.T.filter(t=>t.cf===c).map(t=>t.i)),G=(a,b,x={})=>random()<.5?{h:a,a:b,...x}:{h:b,a,...x};
+  const S=[null],C=[0,1,2,3].map(c=>D.T.filter(t=>t.cf===c).map(t=>t.i)),G=(a,b,x={})=>dr()<.5?{h:a,a:b,...x}:{h:b,a,...x};
   [[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]].forEach((prs,w)=>{const L=[];for(const [x,y] of prs){const A=[...C[x]].sort((a,b)=>D.T[a].pr-D.T[b].pr+gs()*18),B=[...C[y]].sort((a,b)=>D.T[a].pr-D.T[b].pr+gs()*18);if(w===0&&x===0){A.splice(A.indexOf(C[0][0]),1);B.splice(B.indexOf(C[1][0]),1);L.push(G(C[0][0],C[1][0],{rv:1}))}A.forEach((a,i)=>L.push(G(a,B[i])))}S.push(L)});
   const rounds=mixUp([2,3,4,5,6,7]);rounds.push(1);rounds.forEach((x,k)=>{const L=[];for(const c of C)for(let i=0;i<8;i++){const j=i^x;if(i<j){const hm=((i+k+D.yr)&1)===0;L.push({h:c[hm?i:j],a:c[hm?j:i],cf:1,...(x===1?{rv:1}:{})})}}S.push(L)});return S}
 /* ---- recruits ---- */
@@ -1950,57 +1984,57 @@ const STARQ=[0,0,53,60,67,74];
 function makeClass(D){
   const L=[],pool=DPOS.flatMap(p=>Array(NEEDP[p]).fill(p)),n=352;for(let i=0;i<n;i++){const x=i/n,s=x<.045?5:x<.2?4:x<.62?3:2,p=pool[i%pool.length]||one(pool);const q=clamp(STARQ[s]+gs()*3.1,44,86),m=makeMan(D,p,q,0);if(s===5&&m.d<1)m.d=1;L.push({...m,s,q:Math.round(q),mo:mixUp([...PK]).slice(0,3),in:{},co:-1,sc:0,ac:0,pi:'',vi:0,of:0})}
   for(const r of L)seedInterest(D,r);return L.sort((a,b)=>b.s-a.s||b.q-a.q)}
-function seedInterest(D,r){const want=[0,0,40,58,78,91][r.s],W=D.T.map(T=>Math.exp(-(((T.pr-want)/(T.pr<want?14:26))**2))*(T.cf===r.h?1.9:1)*(.6+random()*.8)+.004),n=ri(6,9);for(let k=0;k<n;k++){let x=random()*sum(W),i=0;while(i<31&&(x-=W[i])>0)i++;if(W[i]>0){r.in[i]=Math.round(8+random()*16);W[i]=0}}if(r.in[D.me]===undefined&&random()<.35)r.in[D.me]=ri(3,9)}
+function seedInterest(D,r){const want=[0,0,40,58,78,91][r.s],W=D.T.map(T=>Math.exp(-(((T.pr-want)/(T.pr<want?14:26))**2))*(T.cf===r.h?1.9:1)*(.6+dr()*.8)+.004),n=ri(6,9);for(let k=0;k<n;k++){let x=dr()*sum(W),i=0;while(i<31&&(x-=W[i])>0)i++;if(W[i]>0){r.in[i]=Math.round(8+dr()*16);W[i]=0}}const H=D.us?[...new Set([D.me,...Object.values(D.us).map(u=>u.me)])].filter(t=>t>=0):[D.me];for(const t of H)if(r.in[t]===undefined&&dr()<.35)r.in[t]=ri(3,9)}
 /* what one hour of attention is worth for this player at this school */
 const shy=(D,t,r)=>clamp(1-([0,0,36,54,76,90][r.s]-D.T[t].pr)/80,.32,1); // big names are slow to warm up to small schools
 function pull(D,t,r,k){const m=r.mo.indexOf(k),g=gradeOf(D,t,k,r);return(m<0?.4+.3*g:.55+[1.25,1.05,.85][m]*g)*shy(D,t,r)}
 const ACTS2=[['Nothing',0,0],['Texts',10,3],['Calls',20,6.6],['All-out push',40,14.5]];
 const hoursFor=D=>100+12*sk(D,'list')+10*(D.bud?.scout||0),scoutCost=D=>10-3*min(2,sk(D,'eye')),spent=(D,L)=>sum(L.filter(r=>r.co<0),r=>ACTS2[r.ac||0][1])+(D.vis||0);
-const spots=(D,t)=>(t===D.me?51:46)-(D.T[t].ros.filter(p=>p.y<3||D.gone).length+[...D.R,...(D.portal||[])].filter(r=>r.co===t&&!r.done).length),needOf=(D,t,p)=>NEEDP[p]-D.T[t].ros.filter(x=>x.p===p&&(x.y<3||D.gone)).length-[...D.R,...(D.portal||[])].filter(r=>r.co===t&&r.p===p&&!r.done).length;
+const spots=(D,t)=>(hum(D,t)?51:46)-(D.T[t].ros.filter(p=>p.y<3||D.gone).length+[...D.R,...(D.portal||[])].filter(r=>r.co===t&&!r.done).length),needOf=(D,t,p)=>NEEDP[p]-D.T[t].ros.filter(x=>x.p===p&&(x.y<3||D.gone)).length-[...D.R,...(D.portal||[])].filter(r=>r.co===t&&r.p===p&&!r.done).length;
 const leaders=r=>Object.entries(r.in).map(([t,v])=>[+t,v]).sort((a,b)=>b[1]-a[1]);
 const stageOf=r=>{if(r.co>=0)return'Committed';const v=leaders(r)[0]?.[1]||0;return v<45?'Open':v<72?'Top 5':'Top 3'};
 /* one week of recruiting for everybody */
 function recruitWeek(D,L,pace=1,news=true){
-  const me=D.me,won=[];
-  for(const r of L)if(r.co<0&&r.ac>0){const k=r.pi||r.mo[0],a=ACTS2[r.ac];r.in[me]=(r.in[me]||0)+a[2]*pull(D,me,r,r.pi||'coach')*(1+.08*sk(D,'talk'))*(r.of?1:.45)*pace}
-  for(const r of L)if(r.co<0&&r.vi===1){r.vi=2;const T=D.T[me],w=T.lastW;r.in[me]=(r.in[me]||0)+(w?21:11)*(.7+.5*pull(D,me,r,r.pi||'fac'))*(1+.08*sk(D,'talk'))}
-  const nd=D.T.map((_,t)=>{const o={};for(const p of DPOS)o[p]=needOf(D,t,p);return o}),sp=D.T.map((_,t)=>spots(D,t)),by=D.T.map(()=>[]);
-  for(const r of L)if(r.co<0)for(const t in r.in)if(+t!==me&&sp[t]>0&&nd[t][r.p]>-1)by[t].push([r.s*9+r.in[t]*.5+nd[t][r.p]*7+random()*8,r]);
-  by.forEach((c,t)=>{if(t===me)return;c.sort((a,b)=>b[0]-a[0]);const T=D.T[t],n=Math.round(9+T.pr/18);c.slice(0,n).forEach(([,r],j)=>{const k=one(r.mo);r.in[t]+=(4.3+T.pr*.028)*pull(D,t,r,k)*(.65+random()*.7)*(j<5?1.25:.85)*pace*(T.cq>70?1.08:1)})});
-  for(const r of mixUp(L.filter(r=>r.co<0))){const q=leaders(r).filter(([t])=>(+t!==me||r.of)&&sp[t]>0&&(t===me||nd[t][r.p]>-1));if(!q.length)continue;const [t,v]=q[0],u=q[1]?.[1]||0;if(v>=100&&v-u>=7){r.co=t;sp[t]--;nd[t][r.p]--;if(t===me)won.push(r);if(news&&(t===me||r.s===5))D.news.unshift([D.wk,t===me?`${r.n}, a ${r.s}-star ${PNAME[r.p].toLowerCase()}, picks you!`:`${r.s}-star ${PNAME[r.p].toLowerCase()} ${r.n} picks the {${t}}.`,t===me?1:0])}}
-  D.vis=0;for(const r of L)if(r.co>=0||r.ac&&!r.of&&false)r.ac=0;return won}
-function signDay(D,L){for(const r of L)if(r.co<0){const q=leaders(r).filter(([t])=>(t!==D.me||r.of)&&spots(D,t)>0&&(t===D.me||needOf(D,t,r.p)>-2));if(q.length)r.co=q[0][0]}
+  each(D,D=>{const me=D.me;for(const r of L)if(r.co<0&&r.ac>0){const a=ACTS2[r.ac];r.in[me]=(r.in[me]||0)+a[2]*pull(D,me,r,r.pi||'coach')*(1+.08*sk(D,'talk'))*(r.of?1:.45)*pace}
+    for(const r of L)if(r.co<0&&r.vi===1){r.vi=2;const T=D.T[me],w=T.lastW;r.in[me]=(r.in[me]||0)+(w?21:11)*(.7+.5*pull(D,me,r,r.pi||'fac'))*(1+.08*sk(D,'talk'))}});
+  const H=D.T.map((_,t)=>hum(D,t)),nd=D.T.map((_,t)=>{const o={};for(const p of DPOS)o[p]=needOf(D,t,p);return o}),sp=D.T.map((_,t)=>spots(D,t)),by=D.T.map(()=>[]);
+  for(const r of L)if(r.co<0)for(const t in r.in)if(!H[+t]&&sp[t]>0&&nd[t][r.p]>-1)by[t].push([r.s*9+r.in[t]*.5+nd[t][r.p]*7+dr()*8,r]);
+  by.forEach((c,t)=>{if(H[t])return;c.sort((a,b)=>b[0]-a[0]);const T=D.T[t],n=Math.round(9+T.pr/18);c.slice(0,n).forEach(([,r],j)=>{const k=one(r.mo);r.in[t]+=(4.3+T.pr*.028)*pull(D,t,r,k)*(.65+dr()*.7)*(j<5?1.25:.85)*pace*(T.cq>70?1.08:1)})});
+  for(const r of mixUp(L.filter(r=>r.co<0))){const q=leaders(r).filter(([t])=>(!H[t]||offd(D,t,r))&&sp[t]>0&&(H[t]||nd[t][r.p]>-1));if(!q.length)continue;const [t,v]=q[0],u=q[1]?.[1]||0;if(v>=100&&v-u>=7){r.co=t;sp[t]--;nd[t][r.p]--;if(news)tell2(D,t,`${r.n}, a ${r.s}-star ${PNAME[r.p].toLowerCase()}, picks you!`,r.s===5||D.us&&H[t]&&r.s>=4?`${r.s}-star ${PNAME[r.p].toLowerCase()} ${r.n} picks the {${t}}.`:'')}}
+  each(D,D=>{D.vis=0;for(const r of L)if(r.co>=0)r.ac=0})}
+function signDay(D,L){for(const r of L)if(r.co<0){const q=leaders(r).filter(([t])=>(!hum(D,t)||offd(D,t,r))&&spots(D,t)>0&&(hum(D,t)||needOf(D,t,r.p)>-2));if(q.length)r.co=q[0][0]}
   for(const r of L)if(r.co>=0&&!r.done){r.done=1;const {i,n,p,y,a,d,h,nu,s,c}=r;D.T[r.co].ros.push({i,n,p,y:r.tr?y:-1,a,d,h,nu,s,...(c?{c}:{}),nw:r.tr?2:1})}}
 const classScore=(D,t)=>sum([...D.R,...(D.portal||[])].filter(r=>r.co===t),r=>[0,0,3,9,22,45][r.s]);
 /* ---- simulated games: play by play, so everybody gets honest stats ---- */
 const addS=(p,o)=>{const s=p.st||(p.st={});for(const k in o)if(o[k])s[k]=k==='lg'?max(s[k]||0,o[k]):(s[k]||0)+o[k]};
-function pickW(L,W){let x=random()*sum(L,(p,i)=>0)+random()*W.slice(0,L.length).reduce((a,b)=>a+b,0),i=0;while(i<L.length-1&&(x-=W[i])>0)i++;return L[i]}
+function pickW(L,W){let x=dr()*sum(L,(p,i)=>0)+dr()*W.slice(0,L.length).reduce((a,b)=>a+b,0),i=0;while(i<L.length-1&&(x-=W[i])>0)i++;return L[i]}
 function simGame(D,g,from){ // from: finish a game that is already under way {s:[h,a], part}
   const ids=[g.h,g.a],U=ids.map(t=>{const u=unit(D,t),b=boost(D,t,g);return{o:u.o+b.o+b.s*.12,d:u.d+b.d+b.s*.12,k:u.k+b.k}}),W=ids.map(t=>{const f=(p,n)=>top(D,t,p).slice(0,n);return{QB:f('QB',1),RB:f('RB',2),WR:f('WR',3),TE:f('TE',1),DL:f('DL',4),LB:f('LB',2),CB:f('CB',3),S:f('S',2),K:f('K',1)}});
   U[0].o+=1.4;U[0].d+=1.4;const sc=from?[...from.s]:[0,0],part=from?from.part:1,min0=min(D.ql,3.4),n=from?.ot?0:max(1,Math.round((4.3*min0+.4)*part)),line=[{ty:0,to:0},{ty:0,to:0}],E=(s,L,o)=>{const p=L[0]?pickW(L,o.w||[1]):null;return p};
-  const two=s=>random()<clamp(.48+.035*(U[s].o-U[1-s].d)/10,.3,.68)?2:0;let otn=0,last=0; // overtime number, and whether this is the second turn
+  const two=s=>dr()<clamp(.48+.035*(U[s].o-U[1-s].d)/10,.3,.68)?2:0;let otn=0,last=0; // overtime number, and whether this is the second turn
   const drive=(s,start)=>{const A=W[s],B=W[1-s],e=(U[s].o-U[1-s].d)/10,qb=A.QB[0],skl=qb?(qb.a[4]-68)/10:0;let z=Math.round(start),dn=1,td=10,tgt=[...A.WR,...A.TE,...A.RB.slice(0,1)],tw=[.29,.23,.16,.17,.15];if(tgt.length<5)tw.length=tgt.length;
-    const tack=(w=[.22,.22,.1,.1])=>{const r=random(),L=r<.3?B.LB:r<.58?B.S:r<.8?B.DL:B.CB;const p=L[floor(random()*L.length)];if(p)addS(p,{tk:1});return p};
-    for(let k=0;k<22;k++){const goal=100-z;if(dn===4&&!(otn&&last&&sc[1-s]-sc[s]>3)){const d=goal+17,kk=A.K[0],ks=((U[s].k)-65)/10;if(goal>2&&td<=1.5&&random()<.35||goal<=2&&random()<.3);else if(d<=54){const ok=random()<clamp(1.03-.0125*max(0,d-20)-.00016*max(0,d-30)**2+ks*.045,.05,.99);if(kk)addS(kk,{fga:1,fg:+ok});if(ok){sc[s]+=3;return 25}return 100-max(20,z-7)}else return clamp(100-z-(38+ks*2+gs()*7),4,80)>0?clamp(100-(z+38+ks*2+gs()*7),6,80):20}
-      const pass=random()<(dn>=3&&td>4?.82:td>=9?.55:td<=2?.35:.5);let y;
-      if(pass){const r=random();if(r<clamp(.062-.012*e,.02,.13)){y=-ri(3,9);const L=random()<.72?B.DL:random()<.8?B.LB:B.S,p=L[floor(random()*L.length)];if(p)addS(p,{sk:1,tk:1})}
-        else{const x=random(),it=clamp(.027-.006*skl-.003*e,.007,.06),c=clamp(.62+.03*e+.022*skl,.38,.82);if(x<it){if(qb)addS(qb,{pa:1,pint:1});const L=random()<.55?B.CB:random()<.65?B.S:B.LB,p=L[floor(random()*L.length)];if(p)addS(p,{int:1});line[s].to++;return clamp(100-z-ri(0,14),5,95)}
-          if(x<it+c){const p=pickW(tgt,tw);y=Math.round(clamp(-Math.log(random()+.0001)*(9.7+e*.9)+1.6+gs()*2,-4,99));y=min(y,goal);if(qb)addS(qb,{pa:1,pc:1,py:y,ptd:+(y>=goal),lg:y});if(p)addS(p,{rc:1,cy:y,ctd:+(y>=goal),lg:y});if(y<goal)tack()}else{if(qb)addS(qb,{pa:1});y=0}}}
-      else{const p=random()<.13&&qb?qb:random()<.76||!A.RB[1]?A.RB[0]:A.RB[1];y=Math.round(random()<.045+.012*e?14-Math.log(random()+.001)*13:3.8+e*.8+gs()*3.1);y=clamp(y,-5,goal);if(p)addS(p,{ra:1,ry:y,rtd:+(y>=goal),lg:y});if(y<goal)tack();if(random()<.009){line[s].to++;const L=[...B.LB,...B.S,...B.DL],q=one(L);if(q)addS(q,{fr:1});return clamp(100-z-y,5,95)}}
-      line[s].ty+=y;z+=y;if(z>=100){sc[s]+=6;if(!(otn&&last&&sc[s]>sc[1-s]))sc[s]+=otn>1||otn&&last&&sc[1-s]-sc[s]===2?two(s):random()<.96?1:0;return 25}if(z<=0){sc[1-s]+=2;return 35}td-=y;if(td<=0){dn=1;td=min(10,100-z)}else if(++dn>4)return clamp(100-z,3,97)}return clamp(100-z,5,95)};
-  let s=random()<.5?0:1,st=25;for(let k=0;k<n*2;k++){st=drive(s,st);s=1-s}
+    const tack=(w=[.22,.22,.1,.1])=>{const r=dr(),L=r<.3?B.LB:r<.58?B.S:r<.8?B.DL:B.CB;const p=L[floor(dr()*L.length)];if(p)addS(p,{tk:1});return p};
+    for(let k=0;k<22;k++){const goal=100-z;if(dn===4&&!(otn&&last&&sc[1-s]-sc[s]>3)){const d=goal+17,kk=A.K[0],ks=((U[s].k)-65)/10;if(goal>2&&td<=1.5&&dr()<.35||goal<=2&&dr()<.3);else if(d<=54){const ok=dr()<clamp(1.03-.0125*max(0,d-20)-.00016*max(0,d-30)**2+ks*.045,.05,.99);if(kk)addS(kk,{fga:1,fg:+ok});if(ok){sc[s]+=3;return 25}return 100-max(20,z-7)}else return clamp(100-z-(38+ks*2+gs()*7),4,80)>0?clamp(100-(z+38+ks*2+gs()*7),6,80):20}
+      const pass=dr()<(dn>=3&&td>4?.82:td>=9?.55:td<=2?.35:.5);let y;
+      if(pass){const r=dr();if(r<clamp(.062-.012*e,.02,.13)){y=-ri(3,9);const L=dr()<.72?B.DL:dr()<.8?B.LB:B.S,p=L[floor(dr()*L.length)];if(p)addS(p,{sk:1,tk:1})}
+        else{const x=dr(),it=clamp(.027-.006*skl-.003*e,.007,.06),c=clamp(.62+.03*e+.022*skl,.38,.82);if(x<it){if(qb)addS(qb,{pa:1,pint:1});const L=dr()<.55?B.CB:dr()<.65?B.S:B.LB,p=L[floor(dr()*L.length)];if(p)addS(p,{int:1});line[s].to++;return clamp(100-z-ri(0,14),5,95)}
+          if(x<it+c){const p=pickW(tgt,tw);y=Math.round(clamp(-Math.log(dr()+.0001)*(9.7+e*.9)+1.6+gs()*2,-4,99));y=min(y,goal);if(qb)addS(qb,{pa:1,pc:1,py:y,ptd:+(y>=goal),lg:y});if(p)addS(p,{rc:1,cy:y,ctd:+(y>=goal),lg:y});if(y<goal)tack()}else{if(qb)addS(qb,{pa:1});y=0}}}
+      else{const p=dr()<.13&&qb?qb:dr()<.76||!A.RB[1]?A.RB[0]:A.RB[1];y=Math.round(dr()<.045+.012*e?14-Math.log(dr()+.001)*13:3.8+e*.8+gs()*3.1);y=clamp(y,-5,goal);if(p)addS(p,{ra:1,ry:y,rtd:+(y>=goal),lg:y});if(y<goal)tack();if(dr()<.009){line[s].to++;const L=[...B.LB,...B.S,...B.DL],q=one(L);if(q)addS(q,{fr:1});return clamp(100-z-y,5,95)}}
+      line[s].ty+=y;z+=y;if(z>=100){sc[s]+=6;if(!(otn&&last&&sc[s]>sc[1-s]))sc[s]+=otn>1||otn&&last&&sc[1-s]-sc[s]===2?two(s):dr()<.96?1:0;return 25}if(z<=0){sc[1-s]+=2;return 35}td-=y;if(td<=0){dn=1;td=min(10,100-z)}else if(++dn>4)return clamp(100-z,3,97)}return clamp(100-z,5,95)};
+  let s=dr()<.5?0:1,st=25;for(let k=0;k<n*2;k++){st=drive(s,st);s=1-s}
   // overtime, college rules: a turn each from the 25, two-point tries after touchdowns from the second on, only two-point plays from the third on
   const turn=(s,l)=>{last=l;if(otn>2)sc[s]+=two(s);else drive(s,75)},period=f=>{turn(f,0);turn(1-f,1)};let ot=0;
   if(from?.ot){otn=ot=from.ot.n;s=from.ot.first;if(from.ot.turn)turn(1-s,1);else period(s);s=1-s}
   while(sc[0]===sc[1]&&ot<40){otn=++ot;period(s);s=1-s}
-  if(sc[0]===sc[1])sc[floor(random()*2)]+=2;return{hs:sc[0],as:sc[1],ot,line}}
+  if(sc[0]===sc[1])sc[floor(dr()*2)]+=2;return{hs:sc[0],as:sc[1],ot,line}}
 function bookGame(D,g,hs,as,ot=0){ // the result goes into the books
   Object.assign(g,{hs,as,ot,done:1});const H=D.T[g.h],A=D.T[g.a],w=hs>as?H:A,l=hs>as?A:H,m=abs(hs-as),post=!!g.nm;H.pf+=hs;H.pa+=as;A.pf+=as;A.pa+=hs;w.w++;l.l++;w.lastW=1;l.lastW=0;if(g.cf){w.cw++;l.cl++}
   const ex=1/(1+10**((l.el-w.el-(w===H?35:-35))/400)),d=36*Math.log(m+2)/2.4*(1-ex)*(post?1.2:1);w.el+=d;l.el-=d;
   if(ex<.28&&!post)D.news.unshift([D.wk,`Upset! The {${w.i}} beat the {${l.i}} ${max(hs,as)}-${min(hs,as)}.`,w.i===D.me||l.i===D.me?1:0]);
-  if(D.inj)for(const T of [H,A]){const q=T.i===D.me?.72**sk(D,'iron')*(D.prac==='rest'?.5:1):1;for(const p of DPOS)for(const x of top(D,T.i,p).slice(0,FIRST[p]))if(random()<.011*q){x.j=1+ri(1,T.i===D.me&&sk(D,'iron')>1?3:5);if(T.i===D.me)D.news.unshift([D.wk,`${x.n} (${x.p}) is hurt and will miss ${x.j-1} ${x.j===2?'week':'weeks'}.`,1])}}
-  if(g.h===D.me||g.a===D.me){const won=w.i===D.me;D.co[won?'w':'l']++;xp(D,won?(post?45:22)+(ex<.4?12:0):6)}return w.i}
-function xp(D,n){const c=D.co;c.xp+=Math.round(n);while(c.xp>=needXP(c.lv)&&c.lv<30){c.xp-=needXP(c.lv);c.lv++;c.sp++;D.news.unshift([D.wk,`You reached coach level ${c.lv}. You have a new skill point.`,1])}}
+  if(D.us&&cs(D,w.i)&&cs(D,l.i))D.news.unshift([D.wk,`Coach ${cs(D,w.i).co.n} and the {${w.i}} beat coach ${cs(D,l.i).co.n} and the {${l.i}} ${max(hs,as)}-${min(hs,as)}.`,0]);
+  if(D.inj)for(const T of [H,A]){const Q=cs(D,T.i),q=Q?.72**sk(Q,'iron')*(Q.prac==='rest'?.5:1):1;for(const p of DPOS)for(const x of top(D,T.i,p).slice(0,FIRST[p]))if(dr()<.011*q){x.j=1+ri(1,Q&&sk(Q,'iron')>1?3:5);if(Q)tell2(D,T.i,`${x.n} (${x.p}) is hurt and will miss ${x.j-1} ${x.j===2?'week':'weeks'}.`)}}
+  for(const T of [H,A]){const Q=cs(D,T.i);if(Q){const won=w===T;Q.co[won?'w':'l']++;xp(D,won?(post?45:22)+(ex<.4?12:0):6,Q)}}return w.i}
+function xp(D,n,H=D){const c=H.co;c.xp+=Math.round(n*(D.xpm||1));while(c.xp>=needXP(c.lv)&&c.lv<30){c.xp-=needXP(c.lv);c.lv++;c.sp++;tell2(D,H.me,`You reached coach level ${c.lv}. You have a new skill point.`)}}
 const needXP=l=>80+l*30;
 const myGame=D=>D.wk>=1&&D.wk<=14?D.S[D.wk]?.find(g=>g.h===D.me||g.a===D.me):null;
 /* ---- the calendar ----
@@ -2009,26 +2043,26 @@ const myGame=D=>D.wk>=1&&D.wk<=14?D.S[D.wk]?.find(g=>g.h===D.me||g.a===D.me):nul
 const weekName=D=>D.wk===0?'Preseason':D.wk<=10?'Week '+D.wk:['Conference titles','Playoffs and bowls','Semifinals','The Golden Bowl','Awards','Job offers','Transfers, round 1','Transfers, round 2','Transfers, round 3','Signing day','Training results'][D.wk-11];
 const confTable=(D,c)=>D.T.filter(t=>t.cf===c).sort((a,b)=>b.cw/(b.cw+b.cl||1)-a.cw/(a.cw+a.cl||1)||b.sc-a.sc);
 const BOWLS=['Salad Bowl','Punch Bowl','Fish Bowl','Mixing Bowl','Dog Bowl','Sugar Bowl of Honey','Finger Bowl','Gravy Bowl'];BOWLS[5]='Candy Bowl';
-function playWeek(D){for(const g of D.S[D.wk]||[])if(!g.done){const r=simGame(D,g);bookGame(D,g,r.hs,r.as,r.ot)}}
+function playWeek(D){for(const g of D.S[D.wk]||[])if(g&&!g.done){const r=simGame(D,g);bookGame(D,g,r.hs,r.as,r.ot)}}
 function advance(D){ // finish this week and move on. Your own game must be played or simulated first (playWeek does the rest)
   const w=D.wk;if(w>=1&&w<=14){playWeek(D);rescore(D);recruitWeek(D,D.R);for(const T of D.T)for(const p of T.ros)if(p.j>0)p.j--}
   if(w===10){D.S[11]=[0,1,2,3].map(c=>{const [a,b]=confTable(D,c).sort((x,y)=>0).slice(0,2),h=a.sc>=b.sc?a:b,v=h===a?b:a;return{h:h.i,a:v.i,nm:CONFS[c]+' title game',cc:1}})}
-  if(w===11){for(const g of D.S[11]){const c=g.hs>g.as?g.h:g.a;D.T[c].ch=1;if(c===D.me)D.co.cc++;D.news.unshift([w,`The {${c}} win the ${CONFS[D.T[c].cf]} title.`,c===D.me?1:0])}rescore(D);
+  if(w===11){for(const g of D.S[11]){const c=g.hs>g.as?g.h:g.a;D.T[c].ch=1;const Q=cs(D,c);if(Q)Q.co.cc++;D.news.unshift([w,`The {${c}} win the ${CONFS[D.T[c].cf]} title.`,c===D.me?1:0])}rescore(D);
     const R=ranked(D),F=R.filter(t=>t.ch).concat(R.filter(t=>!t.ch)).slice(0,8).sort((a,b)=>b.sc-a.sc);D.po=F.map(t=>t.i);const q=[[0,7],[3,4],[1,6],[2,5]].map(([a,b])=>({h:F[a].i,a:F[b].i,nm:'Quarterfinal',po:1,sd:[a+1,b+1]})),rest=R.filter(t=>!F.includes(t)&&t.w>=5).slice(0,16);if(rest.length%2)rest.pop();const bw=[];for(let i=0;i<rest.length;i+=2)bw.push({h:rest[i].i,a:rest[i+1].i,nm:BOWLS[i/2]});D.S[12]=[...q,...bw]}
   const win=g=>g.hs>g.as?g.h:g.a;
   if(w===12){const p=D.S[12].filter(g=>g.po).map(win),hi=(a,b)=>D.po.indexOf(a)<D.po.indexOf(b)?{h:a,a:b}:{h:b,a};D.S[13]=[{...hi(p[0],p[1]),nm:'Soup Bowl semifinal',po:1},{...hi(p[2],p[3]),nm:'Cereal Bowl semifinal',po:1}]}
   if(w===13){const p=D.S[13].map(win);D.S[14]=[{h:p[0],a:p[1],nm:'The Golden Bowl',po:1,ne:1}]}
-  if(w===14){const c=win(D.S[14][0]);D.T[c].ti=(D.T[c].ti||0)+1;D.T[c].champ=1;if(c===D.me){D.co.ti++;xp(D,160)}D.news.unshift([w,`The {${c}} are national champions!`,c===D.me?1:0])}
+  if(w===14){const c=win(D.S[14][0]);D.T[c].ti=(D.T[c].ti||0)+1;D.T[c].champ=1;const Q=cs(D,c);if(Q){Q.co.ti++;xp(D,160,Q)}if(D.champs)D.champs.unshift([D.yr,c,Q?Q.co.n:'']);D.news.unshift([w,`The {${c}} are national champions!`,c===D.me?1:0])}
   D.wk++;const nw=D.wk;
   if(nw===15)seasonEnd(D);if(nw===16)jobMarket(D);
-  if(nw===17)departures(D);
+  if(nw===17){if(D.us)settleJobs(D);departures(D)}
   if(w>=17&&w<=19)recruitWeek(D,D.portal,2.6);
-  if(nw===20){signDay(D,D.portal);signDay(D,D.R);D.cls=D.T.map((_,t)=>[t,classScore(D,t)]).sort((a,b)=>b[1]-a[1]);const r=1+D.cls.findIndex(x=>x[0]===D.me),mine=[...D.R,...D.portal].filter(x=>x.co===D.me);xp(D,sum(mine,x=>[0,0,2,5,12,25][x.s]));D.clsRank=r;const G=D.goalsLeft;if(G)settleClass(D,r);const h=D.his[0];if(h&&h.yr===D.yr)h.cls=r}
+  if(nw===20){signDay(D,D.portal);signDay(D,D.R);D.cls=D.T.map((_,t)=>[t,classScore(D,t)]).sort((a,b)=>b[1]-a[1]);each(D,D=>{const r=1+D.cls.findIndex(x=>x[0]===D.me),mine=[...D.R,...D.portal].filter(x=>x.co===D.me);xp(D,sum(mine,x=>[0,0,2,5,12,25][x.s]));D.clsRank=r;const G=D.goalsLeft;if(G)settleClass(D,r);const h=D.his[0];if(h&&h.yr===D.yr)h.cls=r})}
   if(nw===21)train(D);
   if(nw===22){D.yr++;D.gone=false;startYear(D)}
-  if(D.news.length>70)D.news.length=70;return D}
+  const nm=D.us?240:70;if(D.news.length>nm)D.news.length=nm;return D}
 /* ---- goals from the athletic director ---- */
-function makeGoals(D){const T=D.T[D.me],p=T.pr,r=tRank(D,D.me),w=p>85?9:p>72?7:p>58?6:p>45?5:4,G=[{k:'win',n:w,t:`Win at least ${w} games`}];G.push(random()<.5?{k:'riv',t:`Beat your rival`}:{k:'conf',n:p>75?2:p>55?4:6,t:`Finish top ${p>75?2:p>55?4:6} in the conference`});const c=clamp(Math.round(33-p*.33),3,24);G.push(p>84?{k:'po',t:'Make the playoffs'}:{k:'cls',n:c,t:`Sign a top ${c} recruiting class`});return G}
+function makeGoals(D){const T=D.T[D.me],p=T.pr,r=tRank(D,D.me),w=p>85?9:p>72?7:p>58?6:p>45?5:4,G=[{k:'win',n:w,t:`Win at least ${w} games`}];G.push(dr()<.5?{k:'riv',t:`Beat your rival`}:{k:'conf',n:p>75?2:p>55?4:6,t:`Finish top ${p>75?2:p>55?4:6} in the conference`});const c=clamp(Math.round(33-p*.33),3,24);G.push(p>84?{k:'po',t:'Make the playoffs'}:{k:'cls',n:c,t:`Sign a top ${c} recruiting class`});return G}
 function checkGoal(D,g){const T=D.T[D.me];if(g.k==='win')return T.w>=g.n;if(g.k==='riv'){const q=D.S.flat().find(x=>x&&x.rv&&x.cf&&(x.h===D.me||x.a===D.me)&&x.done);return!!q&&(q.hs>q.as?q.h:q.a)===D.me}if(g.k==='conf')return confTable(D,T.cf).indexOf(T)<g.n;if(g.k==='po')return(D.po||[]).includes(D.me);return null}
 function settleClass(D,r){for(const g of D.goalsLeft){const ok=r<=g.n;g.ok=ok;D.sec=clamp(D.sec+(ok?10:-6),0,100);if(ok){D.bonus=(D.bonus||0)+8;xp(D,35)}}D.goalsLeft=null}
 /* ---- end of the season ---- */
@@ -2040,35 +2074,42 @@ function seasonEnd(D){
   D.all=Object.entries(FIRST).flatMap(([p,n])=>(p==='OL'?all.filter(x=>x.p.p==='OL').sort((a,b)=>ovr(b.p)+D.T[b.t].w*.6-ovr(a.p)-D.T[a.t].w*.6).slice(0,n):best(q=>q.p===p,n)).map(x=>aw(p,x)));
   const coy=[...D.T].sort((a,b)=>(b.w-b.l-(b.pr-60)*.13)-(a.w-a.l-(a.pr-60)*.13))[0];D.coy=coy.i;
   for(const [k,n] of [['py','Passing yards'],['ptd','Touchdown passes'],['ry','Rushing yards'],['cy','Receiving yards'],['tk','Tackles'],['sk','Sacks'],['int','Interceptions']]){const x=all.filter(q=>q.p.st?.[k]).sort((a,b)=>b.p.st[k]-a.p.st[k])[0];if(x&&(!D.rec[k]||x.p.st[k]>D.rec[k].v)){const old=D.rec[k];D.rec[k]={n,v:x.p.st[k],w:x.p.n,t:x.t,y:D.yr};if(old&&D.yr>1)D.news.unshift([14,`${x.p.n} of the {${x.t}} breaks the season record for ${n.toLowerCase()}: ${x.p.st[k]}.`,x.t===D.me?1:0])}}
-  const T=D.T[D.me],R=ranked(D);R.forEach((t,i)=>t.fr=i+1);const mg=D.S.flat().filter(g=>g&&g.nm&&g.done&&(g.h===D.me||g.a===D.me)),lg=mg.at(-1),lw=lg&&(lg.hs>lg.as?lg.h:lg.a)===D.me,res=T.champ?'National champions':lg?.po?(lg.nm==='The Golden Bowl'?'Lost the final':'Out in the '+(D.S[13].includes(lg)?'semifinals':'quarterfinals')):lg&&!lg.cc?`${lw?'Won':'Lost'} the ${lg.nm}`:T.ch?'Conference champions':'No bowl game';
+  ranked(D).forEach((t,i)=>t.fr=i+1);const pf=t=>clamp(104-t.fr*2.75+(t.champ?8:0),15,104);each(D,D=>coachEnd(D,pf));
+  for(const t of D.T){t.pr=clamp(t.pr+(pf(t)-t.pr)*.13+gs()*.8,22,99);if(!hum(D,t.i)){t.fa=clamp(t.fa+(dr()<.25?(t.pr>t.fa*10?1:-1):0),1,10);t.cq=clamp(t.cq+(pf(t)-t.cq)*.15+gs()*4,20,99)}}}
+function coachEnd(D,pf){
+  const T=D.T[D.me],mg=D.S.flat().filter(g=>g&&g.nm&&g.done&&(g.h===D.me||g.a===D.me)),lg=mg.at(-1),lw=lg&&(lg.hs>lg.as?lg.h:lg.a)===D.me,res=T.champ?'National champions':lg?.po?(lg.nm==='The Golden Bowl'?'Lost the final':'Out in the '+(D.S[13].includes(lg)?'semifinals':'quarterfinals')):lg&&!lg.cc?`${lw?'Won':'Lost'} the ${lg.nm}`:T.ch?'Conference champions':'No bowl game';
   const ch=D.T.find(t=>t.champ);D.his.unshift({yr:D.yr,t:D.me,w:T.w,l:T.l,rk:T.fr,res,ch:ch?.i,cl:ch?{n:0}:null,mvp:D.aw[0]?`${D.aw[0].n} (${D.aw[0].p})`:'',mt:D.aw[0]?.t,cls:0});
   let good=0;D.goalsLeft=[];for(const g of D.goals){const ok=checkGoal(D,g);if(ok===null){D.goalsLeft.push(g);continue}g.ok=ok;if(ok){good++;D.bonus=(D.bonus||0)+8;xp(D,35)}D.sec=clamp(D.sec+(ok?12:-11),0,100)}
-  if(T.champ){D.sec=100;D.bonus+=30}else if((D.po||[]).includes(D.me)){D.sec=clamp(D.sec+14,0,100);D.bonus=(D.bonus||0)+14}if(T.w>=8)D.bonus=(D.bonus||0)+5;if(D.coy===D.me)xp(D,60);
-  const pf=t=>clamp(104-t.fr*2.75+(t.champ?8:0),15,104),c=D.co;c.rep=clamp(c.rep+(pf(T)-T.pr)*.2+(T.champ?8:0)+(T.w>T.l?1.5:-1.5),10,99);
-  for(const t of D.T){t.pr=clamp(t.pr+(pf(t)-t.pr)*.13+gs()*.8,22,99);if(t.i!==D.me){t.fa=clamp(t.fa+(random()<.25?(t.pr>t.fa*10?1:-1):0),1,10);t.cq=clamp(t.cq+(pf(t)-t.cq)*.15+gs()*4,20,99)}}}
+  if(T.champ){D.sec=100;D.bonus=(D.bonus||0)+30}else if((D.po||[]).includes(D.me)){D.sec=clamp(D.sec+14,0,100);D.bonus=(D.bonus||0)+14}if(T.w>=8)D.bonus=(D.bonus||0)+5;if(D.coy===D.me)xp(D,60);
+  const c=D.co;c.rep=clamp(c.rep+(pf(T)-T.pr)*.2+(T.champ?8:0)+(T.w>T.l?1.5:-1.5),10,99)}
 function jobMarket(D){ // somebody is always hiring
-  const c=D.co,T=D.T[D.me];D.fired=D.sec<=8&&D.yr-(D.since||1)>=2;D.open=[];const L=D.T.filter(t=>t.i!==D.me).map(t=>({t,x:(random()+(t.w<4?.5:0)+(t.fr<=4?.15:0))})).sort((a,b)=>b.x-a.x).slice(0,9).map(o=>o.t);
-  for(const t of L)if(D.fired?t.pr<62:t.pr<=c.rep+7&&t.pr>=c.rep-24)D.open.push(t.i);if(D.fired&&D.open.length<2)for(const t of [...D.T].sort((a,b)=>a.pr-b.pr))if(t.i!==D.me&&!D.open.includes(t.i)&&D.open.length<3)D.open.push(t.i);D.open.sort((a,b)=>D.T[b].pr-D.T[a].pr);D.open.length=min(4,D.open.length);
-  for(const t of L)if(!D.open.includes(t.i)&&random()<.3){t.cn=newName();t.cq=clamp(t.pr+gs()*14,20,99)}
-  if(D.fired)D.news.unshift([16,'You have been let go. Pick a new job.',1]);else if(D.open.length)D.news.unshift([16,`${D.open.length===1?'A school wants':D.open.length+' schools want'} to hire you.`,1])}
-function takeJob(D,t){const o=D.T[D.me];o.cn=newName();o.cq=clamp(o.pr+gs()*10,20,99);D.co.jobs.push([D.yr,D.me]);D.me=t;D.since=D.yr+1;D.sec=60;D.open=[];D.fired=false;D.bonus=0;for(const r of D.R){r.ac=0;r.vi=0;r.of=r.co===t||r.in[t]>30?1:0}D.news.unshift([16,`You are the new coach of the {${t}}!`,1])}
+  const free=new Set();each(D,D=>{const c=D.co;D.want=undefined;D.fired=D.fire!==0&&D.sec<=8&&D.yr-(D.since||1)>=2;D.open=[];if(D.jobs===0&&!D.fired)return;
+    const L=D.T.filter(t=>!hum(D,t.i)).map(t=>({t,x:(dr()+(t.w<4?.5:0)+(t.fr<=4?.15:0))})).sort((a,b)=>b.x-a.x).slice(0,9).map(o=>o.t);for(const t of L)free.add(t);
+    for(const t of L)if(D.fired?t.pr<62:t.pr<=c.rep+7&&t.pr>=c.rep-24)D.open.push(t.i);if(D.fired&&D.open.length<2)for(const t of [...D.T].sort((a,b)=>a.pr-b.pr))if(!hum(D,t.i)&&!D.open.includes(t.i)&&D.open.length<3)D.open.push(t.i);D.open.sort((a,b)=>D.T[b].pr-D.T[a].pr);D.open.length=min(4,D.open.length);for(const t of D.open)free.delete(D.T[t]);
+    if(D.fired)tell2(D,D.me,'You have been let go. Pick a new job.','',16);else if(D.open.length)tell2(D,D.me,`${D.open.length===1?'A school wants':D.open.length+' schools want'} to hire you.`,'',16)});
+  for(const t of free)if(dr()<.3){t.cn=newName();t.cq=clamp(t.pr+gs()*14,20,99)}}
+/* in a league, new jobs become official when the week ends. If two coaches want the same one, the first to say yes gets it */
+function settleJobs(D){const W=[];each(D,D=>{if(D.want)W.push([D.want[1],D.cid,D.want[0]]);else if(D.fired)W.push([9e15,D.cid,-1])});W.sort((a,b)=>a[0]-b[0]);const was=D.cur;
+  for(const [,id,t] of W){wear(D,id);const o=[t,...D.open].filter(x=>x>=0&&!hum(D,x)),to=t>=0&&!hum(D,t)?t:D.fired?o[0]??D.T.filter(x=>!hum(D,x.i)).sort((a,b)=>a.pr-b.pr)[0]?.i:-1;
+    if(to>=0){const from=D.me;takeJob(D,to);D.news.unshift([16,`Coach ${D.co.n} leaves the {${from}} for the {${to}}.`,0,'!'+id])}else if(t>=0)tell2(D,D.me,'Somebody else got that job first. You stay where you are.','',16);D.want=undefined;D.open=[];D.fired=false}wear(D,was)}
+function takeJob(D,t){const o=D.T[D.me];o.cn=newName();o.cq=clamp(o.pr+gs()*10,20,99);D.co.jobs.push([D.yr,D.me]);D.me=t;D.since=D.yr+1;D.sec=60;D.open=[];D.fired=false;D.bonus=0;for(const r of D.R){r.ac=0;r.vi=0;r.of=r.co===t||r.in[t]>30?1:0}tell2(D,t,`You are the new coach of the {${t}}!`,'',16)}
 /* seniors and early stars leave; unhappy players look for a new home */
 function departures(D){
-  D.left=[];D.asks=[];const P=[];for(const T of D.T){const out=[];T.ros=T.ros.filter(p=>{const o=ovr(p),pro=p.y===2&&o>=88&&random()<.45;if(p.y>=3||pro){if(T.i===D.me)D.left.push({n:p.n,p:p.p,o,why:pro?'Leaves early to turn pro':o>=84?'Graduates and turns pro':'Graduates'});return false}return true});
-    for(const p of DPOS){const L=T.ros.filter(x=>x.p===p).sort((a,b)=>ovr(b)-ovr(a));L.forEach((x,k)=>{const o=ovr(x),deep=k>=FIRST[p]+1&&o>58,wants=T.pr<66&&o>=79&&k<FIRST[p],pb=(deep?.32:0)+(wants?.3:0)+(T.w<4?.05:.018);if(random()<pb*(T.i===D.me?.8**sk(D,'spirit'):1))out.push([x,wants?'Wants to win more':deep?'Wants to play more':'Wants a fresh start'])})}
-    for(const [x,why] of out){if(T.i===D.me)D.asks.push({i:x.i,why,c:clamp(Math.round((ovr(x)-52)/2.4),3,20),st:0});else{T.ros.splice(T.ros.indexOf(x),1);P.push([x,T.i])}}}
+  each(D,D=>{D.left=[];D.asks=[]});const P=[];for(const T of D.T){const out=[],Q=cs(D,T.i);T.ros=T.ros.filter(p=>{const o=ovr(p),pro=p.y===2&&o>=88&&dr()<.45;if(p.y>=3||pro){if(Q)Q.left.push({n:p.n,p:p.p,o,why:pro?'Leaves early to turn pro':o>=84?'Graduates and turns pro':'Graduates'});return false}return true});
+    for(const p of DPOS){const L=T.ros.filter(x=>x.p===p).sort((a,b)=>ovr(b)-ovr(a));L.forEach((x,k)=>{const o=ovr(x),deep=k>=FIRST[p]+1&&o>58,wants=T.pr<66&&o>=79&&k<FIRST[p],pb=(deep?.32:0)+(wants?.3:0)+(T.w<4?.05:.018);if(dr()<pb*(Q?.8**sk(Q,'spirit'):1))out.push([x,wants?'Wants to win more':deep?'Wants to play more':'Wants a fresh start'])})}
+    for(const [x,why] of out){if(Q)Q.asks.push({i:x.i,why,c:clamp(Math.round((ovr(x)-52)/2.4),3,20),st:0});else{T.ros.splice(T.ros.indexOf(x),1);P.push([x,T.i])}}}
   D.gone=true;D.portal=P.map(([x,t])=>toPortal(D,x,t)).sort((a,b)=>b.q-a.q)}
 function toPortal(D,x,from){const o=ovr(x),r={...x,q:o,s:o>=80?5:o>=74?4:o>=66?3:2,mo:mixUp([...PK]).slice(0,3),in:{},co:-1,sc:1,ac:0,pi:'',vi:2,of:0,tr:1,fr:from};delete r.st;seedInterest(D,r);delete r.in[from];for(const t in r.in)r.in[t]+=18;return r}
 function answerAsk(D,k,keep){const q=D.asks[k],T=D.T[D.me];if(!q||q.st)return;if(keep){if(D.bud.left<q.c)return false;D.bud.left-=q.c;q.st=1}else letGo2(D,q);return true}
 function letGo2(D,q){q.st=2;const T=D.T[D.me],i=T.ros.findIndex(p=>p.i===q.i);if(i>=0){const [x]=T.ros.splice(i,1);D.portal.push(toPortal(D,x,D.me));D.portal.sort((a,b)=>b.q-a.q)}}
 /* a year older, a year better */
 function train(D){
-  D.tr=[];for(const T of D.T){for(const q of T.i===D.me?D.asks||[]:[])if(!q.st)q.st=1;const me=T.i===D.me,bo=(me?.55*sk(D,'dev')+.3*(D.bud?.staff||0)+(D.co.ar===1?.4:0):(T.cq-60)*.02)+(T.fa-5)*.13;
+  for(const T of D.T){const Q=cs(D,T.i);if(Q)Q.tr=[];for(const q of Q?Q.asks||[]:[])if(!q.st)q.st=1;const bo=(Q?.55*sk(Q,'dev')+.3*(Q.bud?.staff||0)+(Q.co.ar===1?.4:0):(T.cq-60)*.02)+(T.fa-5)*.13;
     for(const p of T.ros){const o=ovr(p);p.y++;if(p.y>0||p.nw!==1){const g=clamp([0,4.3,3.4,2.5][clamp(p.y,0,3)]+p.d*1.35+bo+gs()*2.3,-2,13),lim=o>=90?.45:o>=82?.72:1;for(let i=0;i<5;i++)p.a[i]=clamp(Math.round(p.a[i]+(g*lim+gs()*1.5)*(i===0?.45:1.08)),25,99)}
-      if(p.st){(p.c||(p.c=[])).push([D.yr,T.i,{...p.st}]);if(p.c.length>4)p.c.shift()}delete p.st;p.j=0;if(me)D.tr.push([p.i,o,ovr(p),p.nw||0]);delete p.nw}
-    for(const p of DPOS)for(let n=NEEDP[p]-T.ros.filter(x=>x.p===p).length;n>0;n--)T.ros.push(makeMan(D,p,46+random()*8+T.pr*.04,0,T.cf)); // walk-ons fill the holes
+      if(p.st){(p.c||(p.c=[])).push([D.yr,T.i,{...p.st}]);if(p.c.length>4)p.c.shift()}delete p.st;p.j=0;if(Q)Q.tr.push([p.i,o,ovr(p),p.nw||0]);delete p.nw}
+    for(const p of DPOS)for(let n=NEEDP[p]-T.ros.filter(x=>x.p===p).length;n>0;n--)T.ros.push(makeMan(D,p,46+dr()*8+T.pr*.04,0,T.cf)); // walk-ons fill the holes
     if(T.ros.length>45){const keep=new Set(DPOS.flatMap(p=>T.ros.filter(x=>x.p===p).sort((a,b)=>ovr(b)+b.d*3-ovr(a)-a.d*3).slice(0,NEEDP[p]).map(x=>x.i)));T.ros=[...T.ros].sort((a,b)=>keep.has(b.i)-keep.has(a.i)||ovr(b)+b.d*3-ovr(a)-a.d*3).slice(0,45)}}
-  for(const T of D.T){T.lw=T.w;T.ll=T.l;delete T.champ}D.tr.sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]))}
+  for(const T of D.T){T.lw=T.w;T.ll=T.l;delete T.champ;const Q=cs(D,T.i);if(Q)Q.tr.sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]))}}
 /* spending the yearly budget */
 const FACCOST=l=>14+l*4;
 function spend2(D,k){const b=D.bud,T=D.T[D.me];if(k==='staff'&&b.staff<5&&b.left>=8){b.left-=8;b.staff++;return true}if(k==='scout'&&b.scout<5&&b.left>=6){b.left-=6;b.scout++;return true}if(k==='fac'&&!b.fac&&T.fa<10&&b.left>=FACCOST(T.fa)){b.left-=FACCOST(T.fa);T.fa++;b.fac=1;return true}return false}
@@ -2078,23 +2119,193 @@ function lineupOf(D,t,g){const o={},d={},b=boost(D,t,g),f=(m,out)=>{for(const r 
 
 /* your staff can do the phone work: sensible choices, not brilliant ones */
 function staffRecruit(D){
-  const L=D.wk>=17&&D.wk<=19?D.portal:D.wk<=14?D.R:null;if(!L)return;const me=D.me;for(const r of L)if(r.co<0)r.ac=0;let h=hoursFor(D)-(D.vis||0);
+  const L=openList(D);if(!L.length)return;const me=D.me;for(const r of L)if(r.co<0)r.ac=0;let h=hoursFor(D)-(D.vis||0);
   const want=L.filter(r=>r.co<0&&needOf(D,me,r.p)>-1).map(r=>[r.s*12*shy(D,me,r)+(r.in[me]||0)-(leaders(r)[0]?.[1]||0)*.55+needOf(D,me,r.p)*6,r]).sort((a,b)=>b[0]-a[0]);let room=spots(D,me)+3;
   for(const [,r] of want){if(h<20||room<=0)break;r.pi=r.mo.map(k=>[pull(D,me,r,k),k]).sort((a,b)=>b[0]-a[0])[0][1];if(!r.of){if(h<25)continue;offerTo(D,r);h-=5}const a=h>=40&&room>4?3:2;r.ac=a;h-=ACTS2[a][1];room--}}
 const offerTo=(D,r)=>{r.of=1;r.in[D.me]=(r.in[D.me]||0)+9*shy(D,D.me,r);D.vis=(D.vis||0)+5};
+const openList=D=>D.wk>=17&&D.wk<=19?D.portal:D.wk<=14?D.R:[],PRACK=['bal','off','def','kick','rest'];
+function moveUp(D,i){const T=D.T[D.me],p=T.ros.find(x=>x.i===i);if(!p)return;const L=top(D,D.me,p.p).map(x=>x.i),k=L.indexOf(i);if(k<1)return;[L[k-1],L[k]]=[L[k],L[k-1]];(T.dep||(T.dep={}))[p.p]=L}
+function doOp(D,k,a,b,ts=0){
+  if(!(D.me>=0))return;const L=openList(D),r=()=>L.find(x=>x.i===+a),left=()=>hoursFor(D)-spent(D,L),note=x=>{if(!D.board.includes(x.i))D.board.push(x.i)};
+  if(k==='prac'){if(PRACK.includes(a))D.prac=a}else if(k==='bud'){if(D.wk===0)spend2(D,a)}else if(k==='keep'||k==='letgo'){if(D.wk>=17&&D.wk<=19)answerAsk(D,+a,k==='keep')}
+  else if(k==='up')moveUp(D,+a);else if(k==='auto')D.auto=!!a;else if(k==='staff')staffRecruit(D);else if(k==='zero'){for(const x of L)x.ac=0}
+  else if(k==='sk'){const tr=TREES.findIndex(t=>t.s.some(x=>x[0]===a));if(tr>=0){const q=skCost(D,a,tr);if(D.co.sp>=q&&sk(D,a)<3){D.co.sp-=q;D.co.sk[a]=sk(D,a)+1}}}
+  else if(k==='want'){if(D.wk===16)D.want=(D.open||[]).includes(+a)?[+a,ts]:undefined}
+  else if(k==='offer'||k==='scout'||k==='visit'){const x=r();if(!x||x.co>=0)return;const l=left();if(k==='offer'&&!x.of&&l>=5)offerTo(D,x);if(k==='scout'&&!x.sc&&l>=scoutCost(D)){x.sc=1;D.vis+=scoutCost(D)}if(k==='visit'&&!x.vi&&l>=30&&D.wk<=14){x.vi=1;D.vis+=30}note(x)}
+  else if(k==='pi'){const x=r();if(x)x.pi=PITCH[b]?b:''}
+  else if(k==='ac'){const x=r();if(!x)return;const v=clamp(+b|0,0,3);if(ACTS2[v][1]-ACTS2[x.ac][1]<=left())x.ac=v;if(!x.pi&&v){const kn=x.sc||x.tr?3:1;x.pi=x.mo.slice(0,kn).map(m=>[pull(D,D.me,x,m),m]).sort((p,q)=>q[0]-p[0])[0][1]}}}
 /* a saved career may come from a file, so nothing in it is trusted */
-function cleanSave(o){let n=0;const w=(x,d)=>{if(++n>400000||d>9)return null;if(typeof x==='string')return x.slice(0,300).replace(/[<>&"`]/g,'');if(typeof x==='number')return Number.isFinite(x)?x:0;if(typeof x==='boolean'||x===null)return x;if(Array.isArray(x))return x.map(v=>w(v,d+1));if(typeof x==='object'){const q={};for(const k of Object.keys(x))if(/^[\w ()-]{1,40}$/.test(k)&&k!=='__proto__')q[k]=w(x[k],d+1);return q}return null};
-  const D=w(o,0);if(!D||D.v!==1||!Array.isArray(D.T)||D.T.length!==32||!D.T.every(t=>Array.isArray(t.ros)&&t.ros.every(p=>DPOS.includes(p.p)&&Array.isArray(p.a)&&p.a.length===5))||!(D.me>=0&&D.me<32)||!Array.isArray(D.R)||!Array.isArray(D.S)||!D.co)return null;return D}
+const scrub=(o,big=400000)=>{let n=0;const w=(x,d)=>{if(++n>big||d>10)return null;if(typeof x==='string')return x.slice(0,300).replace(/[<>&"`]/g,'');if(typeof x==='number')return Number.isFinite(x)?x:0;if(typeof x==='boolean'||x===null)return x;if(Array.isArray(x))return x.map(v=>w(v,d+1));if(typeof x==='object'){const q={};for(const k of Object.keys(x))if(/^[\w ()!-]{1,40}$/.test(k)&&k!=='__proto__')q[k]=w(x[k],d+1);return q}return null};return w(o,0)};
+const goodTeams=D=>Array.isArray(D.T)&&D.T.length===32&&D.T.every((t,i)=>t&&t.i===i&&Array.isArray(t.ros)&&t.ros.every(p=>p&&DPOS.includes(p.p)&&Array.isArray(p.a)&&p.a.length===5))&&Array.isArray(D.R)&&Array.isArray(D.S);
+function cleanSave(o){const D=scrub(o);if(!D||D.v!==1||!goodTeams(D)||!(D.me>=0&&D.me<32)||!D.co)return null;return D}
+function cleanLeague(o){const D=scrub(o,1500000);if(!D||D.v!==2||!goodTeams(D)||!D.us||typeof D.us!=='object'||!Array.isArray(D.news))return null;for(const k in D.us){const u=D.us[k];if(!u||!(u.me>=0&&u.me<32)||!u.co||!u.co.sk||u.cid!==k)delete D.us[k]}D.cur='';D.me=-1;return D}
+/* ---------- Online Dynasty: one league, many computers ----------
+   There is no server. Every member keeps a full copy of the league (X) in the browser, and copies are compared whenever two members
+   have the league open at the same time. That works without quarrels because every piece has one author:
+     base   the league as it stood when this week began. Only the commissioner (or a helper) makes a new one, by ending the week.
+     ops    what each coach has decided since then, in order. Only that coach adds to his own list. The longer list is the newer one.
+     res    results of this week's games, written by whoever ran the game. The commissioner can overrule them.
+     mem    one card per member (name, school, ready or not), cfg the league rules, chat the messages.
+   What you see (DY) is the base plus the results plus your own decisions. To end a week, the commissioner's computer adds up everybody's.
+   Members meet in a "room" named after the league code. Whoever comes first is the hub, the others connect to him; if he leaves, somebody else takes over. */
+const LGV=1,LGROOM='wobbleleague1-',LGK=['ql','diff','wx','inj','xpm','jobs','fire'],STK=['pa','pc','py','ptd','pint','ra','ry','rtd','rc','cy','ctd','lg','tk','sk','int','fr','fg','fga'];
+let LG=null,lgTs=0;const RM={peer:null,hub:false,links:[],up:null,on:{},st:'off',n:0,t:0,gen:0};
+const lgId=(n=8)=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>'abcdefghijkmnpqrstuvwxyz23456789'[v%32]).join(''),lgStamp=()=>lgTs=max(lgTs+1,Date.now());
+const isLg=()=>!!(LG&&LG.X),lgBoss=(id=LG?.me)=>{const c=LG?.X?.cfg;return!!c&&!c.out[id]&&(c.com===id||!!c.co[id])},jcopy=o=>JSON.parse(JSON.stringify(o));
+/* --- keeping leagues on this computer --- */
+const lgList=()=>{try{const a=JSON.parse(localStorage.getItem('wobble-lgs')||'[]');return(Array.isArray(a)?a:[]).filter(x=>x&&/^\w{4,16}$/.test(x.lid)&&/^\w{4,16}$/.test(x.me)).slice(0,12)}catch{return[]}};
+const lgPut=L=>{try{localStorage.setItem('wobble-lgs',JSON.stringify(L))}catch{}};
+let lgSaveT=0;function lgSave(now){clearTimeout(lgSaveT);const go=()=>{if(!isLg()||!LG.me)return;const X=LG.X,D=DY,T=D&&D.me>=0?D.T[D.me]:null;try{localStorage.setItem('wobble-lg-'+X.lid,JSON.stringify(X));du.saved=true}catch{du.saved=false}
+    const L=lgList().filter(x=>x.lid!==X.lid);L.unshift({lid:X.lid,code:X.code,me:LG.me,key:LG.key,nm:X.cfg.nm,s:T?{t:D.me,w:T.w,l:T.l,yr:D.yr,wk:weekName(D),lk:T.lk||null,n:D.co.n}:null});lgPut(L)};now?go():lgSaveT=setTimeout(go,500)}
+function lgClean(X){ // a copy from a file or from another computer: trust nothing in it
+  if(!X||typeof X!=='object'||!/^\w{4,16}$/.test(X.lid)||!/^\w{4,8}$/.test(X.code)||!Number.isInteger(X.rev))return null;const b=cleanLeague(X.base);if(!b)return null;fixLooks(b);
+  const c=lgCfg(X.cfg);if(!c)return null;const o={lid:X.lid,code:X.code,rev:X.rev,bid:String(X.bid||''),by:String(X.by||''),base:b,cfg:c,mem:{},ops:{},res:{},chat:[]};lgTake(o,X);return o}
+function lgCfg(c){if(!c||typeof c!=='object'||!/^\w{4,16}$/.test(c.com))return null;const f=o=>{const q={};for(const k in o||{})if(/^\w{4,16}$/.test(k)&&o[k])q[k]=1;return q},s=c.set||{};
+  return{v:c.v|0,nm:cleanLgName(c.nm)||'League',com:c.com,co:f(c.co),pilot:f(c.pilot),out:f(c.out),every:clamp(+c.every||0,0,336),auto:c.auto?1:0,due:Number.isFinite(c.due)?c.due:0,
+    set:{ql:[1,2,3,5].includes(s.ql)?s.ql:2,diff:clamp(s.diff|0,0,2),wx:SKIES[s.wx]?s.wx:'auto',inj:!!s.inj,xpm:[1,1.25,1.5].includes(s.xpm)?s.xpm:1,jobs:s.jobs?1:0,fire:s.fire?1:0}}}
+const cleanLgName=n=>String(n??'').replace(/[^\p{L}\p{N} _.\-!']/gu,'').replace(/\s+/g,' ').trim().slice(0,24);
+const lgMem=m=>m&&typeof m==='object'?{v:m.v|0,n:cleanName(m.n)||'Coach',ar:clamp(m.ar|0,0,2),t:Number.isInteger(m.t)&&m.t>=0&&m.t<32?m.t:-1,ts:+m.ts||0,kh:(+m.kh||0)>>>0,rd:m.rd|0,...(m.x?{x:1}:{})}:null;
+const lgOps=a=>Array.isArray(a)?a.slice(0,3000).filter(x=>Array.isArray(x)&&Number.isFinite(x[0])&&typeof x[1]==='string'):[];
+function lgResult1(e){if(!e||typeof e!=='object'||![e.wk,e.h,e.a].every(Number.isInteger)||!Number.isFinite(e.ts))return null;const o={ts:e.ts,wk:e.wk,h:e.h,a:e.a,by:String(e.by||''),...(e.o?{o:1}:{})};if(e.void)return{...o,void:1};
+  const hs=clamp(e.hs|0,0,199),as=clamp(e.as|0,0,199);if(hs===as)return null;return{...o,hs,as,ot:clamp(e.ot|0,0,40),st:(Array.isArray(e.st)?e.st:[]).slice(0,120).map(q=>{if(!Array.isArray(q)||!Number.isInteger(q[0])||!q[1])return null;const s={};for(const k of STK)if(Number.isFinite(q[1][k])&&q[1][k])s[k]=clamp(q[1][k],-150,900);return[q[0],s]}).filter(Boolean)}}
+/* which of two results for the same game counts */
+function resBeats(n,o){if(!o)return true;if(n.o&&o.o)return n.ts>o.ts;if(n.o)return!n.void||n.ts>o.ts;if(o.o)return!!o.void&&n.ts>o.ts;return n.ts<o.ts}
+/* put the small pieces of M into X where they are newer. Returns what changed */
+function lgTake(X,M){let ch=0;const same=M.rev===X.rev&&(M.bid===undefined||M.bid===X.bid);
+  if(same){for(const id in M.ops||{}){if(!/^\w{4,16}$/.test(id))continue;const a=lgOps(M.ops[id]);if(a.length>(X.ops[id]?.length||0)){X.ops[id]=a;ch|=1;if(id===LG?.me)ch|=16}}
+    for(const k in M.res||{}){const e=lgResult1(M.res[k]);if(e&&k===`${e.wk}-${e.h}-${e.a}`&&JSON.stringify(e)!==JSON.stringify(X.res[k])&&resBeats(e,X.res[k])){X.res[k]=e;ch|=2|16}}}
+  for(const id in M.mem||{}){const m=lgMem(M.mem[id]);if(m&&/^\w{4,16}$/.test(id)&&m.v>(X.mem[id]?.v||0)&&Object.keys(X.mem).length<200){X.mem[id]=m;ch|=4}}
+  if(M.cfg&&(M.cfg.v|0)>X.cfg.v){const c=lgCfg(M.cfg);if(c){X.cfg=c;ch|=4|16}}
+  if(Array.isArray(M.chat)&&M.chat.length){const have=new Set(X.chat.map(c=>c[0]));for(const c of M.chat.slice(-120))if(Array.isArray(c)&&typeof c[0]==='string'&&!have.has(c[0])&&Number.isFinite(c[1])){X.chat.push([c[0].slice(0,16),c[1],String(c[2]).slice(0,16),String(c[3]).slice(0,140)]);ch|=8}if(ch&8){X.chat.sort((a,b)=>a[1]-b[1]);X.chat.splice(0,max(0,X.chat.length-120))}}
+  return ch}
+/* --- from the pieces to the league you see --- */
+const lgSet=(D,c)=>{for(const k of LGK)D[k]=c.set[k]};
+function lgOp1(D,id,x){seeded(hash32(id+x[0]+x[1]),()=>{if(x[1]==='join'){const a=x[2]||{};if(Number.isInteger(a.t))addCoach(D,id,{n:cleanName(a.n)||'Coach',ar:clamp(a.ar|0,0,2),t:clamp(a.t,0,31),look:a.look?cleanLook(a.look):null})}else if(D.us[id]||D.cur===id){wear(D,id);doOp(D,x[1],x[2],x[3],x[0])}})}
+function lgRes1(D,e){const g=(D.S[e.wk]||[]).find(g=>g&&g.h===e.h&&g.a===e.a);if(!g||g.done||e.void||e.wk!==D.wk)return;seeded(hash32(e.wk+'-'+e.h+'-'+e.a+e.ts),()=>{const P=new Map();for(const t of [e.h,e.a])for(const p of D.T[t].ros)P.set(p.i,p);for(const [i,s] of e.st)if(P.has(i))addS(P.get(i),s);bookGame(D,g,e.hs,e.as,e.ot)})}
+function lgView(){
+  const X=LG.X,D=jcopy(X.base),ev=[];lgSet(D,X.cfg);for(const k in X.res)ev.push([X.res[k].ts,0,X.res[k]]);for(const x of X.ops[LG.me]||[])ev.push([x[0],1,x]);ev.sort((a,b)=>a[0]-b[0]);
+  for(const [,k,x] of ev)k?lgOp1(D,LG.me,x):lgRes1(D,x);wear(D,D.us[LG.me]||D.cur===LG.me?LG.me:'');return D}
+function lgRebuild(){DY=lgView();if(DY.me>=0)dynColors()}
+/* who coaches what right now, including people who joined this week */
+function lgCoaches(){const X=LG.X,o=[],D=X.base;for(const id in X.mem){const m=X.mem[id],u=D.us[id];if(X.cfg.out[id]||m.x)continue;if(u)o.push({id,n:u.co.n,t:u.me,m});else if(m.t>=0&&(X.ops[id]||[]).some(x=>x[1]==='join'))o.push({id,n:m.n,t:m.t,m,nw:1})}
+  o.sort((a,b)=>a.m.ts-b.m.ts);const seen=new Set();return o.filter(c=>!seen.has(c.t)&&seen.add(c.t))}
+const lgCoachOf=t=>isLg()?lgCoaches().find(c=>c.t===t):null,lgName=id=>lgCoaches().find(c=>c.id===id)?.n||LG?.X?.mem[id]?.n||'Someone';
+const lgIn=()=>isLg()&&!LG.X.cfg.out[LG.me]&&lgCoaches().some(c=>c.id===LG.me);
+const lgKeyOf=g=>`${DY.wk}-${g.h}-${g.a}`,lgReady=id=>LG.X.mem[id]?.rd===LG.X.rev||!!LG.X.cfg.pilot[id],lgStatus=id=>id===LG.me?LG.status||'here':RM.on[id]||'';
+/* --- decisions --- */
+function lgDo(k,a,b){const X=LG.X,id=LG.me,x=[lgStamp(),k,a??null,b??null];(X.ops[id]||(X.ops[id]=[])).push(x);lgOp1(DY,id,x);lgSave();lgShare({ops:{[id]:X.ops[id]}})}
+function lgCard(f){const m=LG.X.mem[LG.me];Object.assign(m,f);m.v++;lgSave();lgShare({mem:{[LG.me]:m}})}
+function lgRule(f){if(!lgBoss())return;const c=LG.X.cfg;f(c);c.v++;lgSave();lgRebuild();lgShare({cfg:c})}
+function lgPost(hs,as,ot,st,g,extra={}){const X=LG.X,e=lgResult1({ts:lgStamp(),wk:DY.wk,h:g.h,a:g.a,hs,as,ot,st,by:LG.me,...extra}),k=lgKeyOf(g);if(!e||!resBeats(e,X.res[k]))return false;X.res[k]=e;lgRebuild();lgSave(true);lgShare({res:{[k]:e}});return true}
+function lgSim(from,more=[]){ // your game against a computer team, played by the staff
+  const g=myGame(DY);if(!g||g.done)return null;const L=[DY.T[g.h],DY.T[g.a]].flatMap(T=>T.ros),old=L.map(p=>p.st);for(const p of L)delete p.st;const r=simGame(DY,g,from),st=L.filter(p=>p.st).map(p=>[p.i,p.st]);L.forEach((p,i)=>{if(old[i])p.st=old[i];else delete p.st});lgPost(r.hs,r.as,r.ot,[...more,...st],g);return r}
+function lgChat(t){t=String(t).replace(/[<>&"`]/g,'').replace(/\s+/g,' ').trim().slice(0,140);if(!t)return;const c=[lgId(8),lgStamp(),LG.me,t];LG.X.chat.push(c);LG.X.chat.splice(0,max(0,LG.X.chat.length-120));lgSave();lgShare({chat:[c]})}
+/* --- ending the week: add up everybody's decisions, play what has not been played, move on --- */
+function lgAdvance(){
+  if(!lgBoss())return false;const X=LG.X,D=jcopy(X.base),ev=[];lgSet(D,X.cfg);
+  for(const k in X.res)ev.push([X.res[k].ts,'',X.res[k]]);for(const id in X.ops)if(!X.cfg.out[id])for(const x of X.ops[id])ev.push([x[0],id,x]);ev.sort((a,b)=>a[0]-b[0]);for(const [,id,x] of ev)id?lgOp1(D,id,x):lgRes1(D,x);
+  wear(D,'');for(const id of Object.keys(D.us))if(X.cfg.out[id]||X.mem[id]?.x)dropCoach(D,id);
+  LG.prev=JSON.stringify({base:X.base,ops:X.ops,res:X.res});
+  each(D,D=>{const auto=!!X.cfg.pilot[D.cid];if(auto){if(D.wk===0)for(let i=0;i<9;i++)spend2(D,['staff','scout','fac'][i%3]);(D.asks||[]).forEach((q,k)=>{if(D.wk>=17&&D.wk<=19&&!q.st&&D.bud.left>=q.c)answerAsk(D,k,true)})}if(D.auto||auto)staffRecruit(D)});
+  wear(D,'');advance(D);wear(D,'');X.base=D;X.rev++;X.bid=lgId(8);X.by=LG.me;X.ops={};X.res={};X.cfg.due=X.cfg.every?Date.now()+X.cfg.every*36e5:0;X.cfg.v++;LG.undoRev=X.rev;lgMoved();lgFull();lgPaint();return true}
+function lgUndo(){if(!lgBoss()||!LG.prev||LG.undoRev!==LG.X.rev)return;const X=LG.X,p=JSON.parse(LG.prev);Object.assign(X,{base:p.base,ops:p.ops,res:p.res,rev:X.rev+1,bid:lgId(8),by:LG.me});LG.prev=null;X.cfg.v++;lgMoved();lgFull()}
+function lgMoved(){LG.sure=0;LG.count=0;du.team=-1;du.man=0;du.sel=0;du.n=40;lgRebuild();lgSave(true);if(LG.status==='cpu'||LG.status==='h2h')LG.late=true}
+/* --- making, joining, opening and leaving --- */
+function lgCreate(o){const D=seeded((Math.random()*2**32)>>>0,()=>newLeague({...o.set,league:LEAGUE.map(t=>[t[0],t[1]])})),me=lgId(),key=lgId(10),code=newCode()+newCode()[0];
+  const cfg=lgCfg({v:1,nm:o.nm,com:me,co:{},pilot:{},out:{},every:o.every,auto:1,due:0,set:o.set});LG={me,key,status:'here',X:{lid:lgId(10),code,rev:1,bid:lgId(8),by:me,base:D,cfg,mem:{},ops:{},res:{},chat:[]}};lgSeat(o);roomOpen()}
+function lgSeat(o){ // take a school
+  const X=LG.X,id=LG.me,ts=lgStamp(),T=new Set(lgCoaches().filter(c=>c.id!==id).map(c=>c.n));let n=cleanName(o.n)||'Coach',k=2;const n0=n;while(T.has(n))n=n0.slice(0,11)+' '+k++;
+  X.mem[id]={v:(X.mem[id]?.v||0)+1,n,ar:o.ar|0,t:o.t,ts,kh:hash32('k'+LG.key),rd:0};(X.ops[id]||(X.ops[id]=[])).push([ts,'join',{n,ar:o.ar|0,t:o.t,look:o.look||null}]);lgRebuild();lgSave(true);lgShare({mem:{[id]:X.mem[id]},ops:{[id]:X.ops[id]}})}
+function lgOpen(lid){const q=lgList().find(x=>x.lid===lid);if(!q)return false;let X=null;try{X=lgClean(scrub(JSON.parse(localStorage.getItem('wobble-lg-'+lid)),1500000))}catch{}if(!X)return false;lgClose();LG={me:q.me,key:q.key,X,status:'here'};lgRebuild();roomOpen();return true}
+function lgClose(){if(isLg())lgSave(true);roomClose();LG=null;DY=null}
+function lgForget(lid){lgPut(lgList().filter(x=>x.lid!==lid));try{localStorage.removeItem('wobble-lg-'+lid)}catch{}}
+function lgJoin(code,key){ // first find somebody from the league, then pick a school (or show the key of a coach who is already in it)
+  code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){du.msg='A league code is six letters or numbers.';return false}const q=lgList().find(x=>x.code===code);if(q&&!key)return lgOpen(q.lid);lgClose();LG={me:'',key:String(key||'').trim(),X:null,join:code,status:'here'};roomOpen();return true}
+function lgJoined(X){ // the league has arrived
+  LG.X=X;LG.join='';const q=lgList().find(x=>x.lid===X.lid);if(LG.key){const h=hash32('k'+LG.key),id=Object.keys(X.mem).find(k=>X.mem[k].kh===h&&!X.cfg.out[k]);if(id)LG.me=id;else{const c=X.code;lgClose();du.msg='That key does not belong to anybody in this league. Check it, or join as a new coach.';du.lgj=c;return}}
+  else if(q){LG.me=q.me;LG.key=q.key}else{LG.me=lgId();LG.key=lgId(10)}lgRebuild();if(lgIn())lgSave(true)}
+/* --- the room --- */
+const rmSend=(L,o)=>{try{if(L?.c?.open){const t=JSON.stringify(o);if(t.length<15000)L.c.send(t);else{const id=lgId(6),n=Math.ceil(t.length/14000);for(let i=0;i<n;i++)L.c.send(JSON.stringify({k:'c',id,i,n,d:t.slice(i*14000,(i+1)*14000)}))}}}catch{}};
+const rmAll=(o,not)=>{for(const L of RM.hub?RM.links:RM.up?[RM.up]:[])if(L!==not)rmSend(L,o)};
+const lgShare=p=>{const X=LG?.X;if(X)rmAll({k:'p',rev:X.rev,bid:X.bid,...p})};
+async function pack(o){const t=JSON.stringify(o);if(!self.CompressionStream)return'j'+t;const b=new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let q='';for(let i=0;i<b.length;i+=8192)q+=String.fromCharCode(...b.subarray(i,i+8192));return'z'+btoa(q)}
+async function unpack(t){if(t[0]==='j')return JSON.parse(t.slice(1));const b=Uint8Array.from(atob(t.slice(1)),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+async function lgFull(to){if(!isLg())return;const X=LG.X,d=await pack(X),m={k:'full',rev:X.rev,bid:X.bid,d};if(to)rmSend(to,m);else rmAll(m)}
+const rmBits=()=>{const X=LG.X;return{k:'p',rev:X.rev,bid:X.bid,ops:X.ops,res:X.res,mem:X.mem,cfg:X.cfg,chat:X.chat}};
+function roomClose(){const p=RM.peer;RM.gen++;clearTimeout(RM.t);RM.peer=null;const L=[...RM.links,RM.up];RM.links=[];RM.up=null;RM.hub=false;RM.on={};RM.st='off';for(const l of L)try{l?.c?.close()}catch{}try{p?.destroy()}catch{}}
+function roomOpen(){roomClose();if(!LG||inPage||!self.Peer)return;RM.st='looking';RM.n=0;rmStart()}
+const rmStart=()=>LG.X&&LG.me&&lgIn()?rmHub():rmJoin(); // a member opens the room himself; if that name is taken, somebody is already there
+const rmAgain=(f,ms)=>{const g=RM.gen;clearTimeout(RM.t);RM.t=setTimeout(()=>{if(RM.gen===g&&LG)f()},ms)},rmCode=()=>LGROOM+(LG.X?.code||LG.join);
+function rmDrop(){const p=RM.peer;RM.peer=null;RM.up=null;RM.hub=false;RM.links=[];RM.on={};RM.gen++;try{p?.destroy()}catch{}}
+function rmJoin(){ // is anybody there?
+  rmDrop();RM.st='looking';const g=RM.gen,p=RM.peer=new Peer(self.PEER_OPTS||ICE),ok=()=>RM.gen===g;let done=false;
+  rmAgain(()=>{if(!done){if(LG.join&&++RM.n>2)return rmFail();rmJoin()}},LG.join?9000:12000);
+  p.on('error',e=>{if(!ok()||done)return;done=true;if(e.type==='peer-unavailable'){if(LG.join){if(++RM.n>2)return rmFail();return rmAgain(rmJoin,1500)}return rmAgain(rmStart,600+Math.random()*1500)}RM.st='away';if(LG.join&&++RM.n>2)return rmFail('Could not reach the matchmaking service. Check the internet connection and try again.');rmAgain(rmJoin,8000);lgPaint()});
+  p.on('open',()=>{if(!ok())return;const c=p.connect(rmCode(),{label:'lg',serialization:'raw',reliable:true}),L=RM.up={c,heard:performance.now(),parts:{}};
+    c.on('open',()=>{if(!ok())return;done=true;clearTimeout(RM.t);RM.st='on';RM.n=0;rmSend(L,{k:'hi',v:LGV,me:LG.me,lid:LG.X?.lid||'',rev:LG.X?.rev||0,bid:LG.X?.bid||'',s:LG.status});if(LG.X&&LG.me&&lgIn())rmSend(L,rmBits());lgPaint()});
+    c.on('data',d=>{if(ok())rmData(L,d)});c.on('close',()=>{if(ok()){RM.st='looking';rmDrop();rmAgain(rmStart,300+Math.random()*2500);lgPaint()}})})}
+function rmFail(t){roomClose();LG=null;DY=null;du.msg=t||'Nobody from that league has it open right now, or the code is wrong. Ask a member to open the league, then try again.';dynDraw(true)}
+function rmHub(){ // nobody there: be the meeting point
+  rmDrop();const g=RM.gen,p=RM.peer=new Peer(rmCode(),self.PEER_OPTS||ICE),ok=()=>RM.gen===g;
+  p.on('open',()=>{if(!ok())return;RM.hub=true;RM.st='on';lgPaint()});p.on('disconnected',()=>{if(ok()&&!p.destroyed)setTimeout(()=>{try{if(ok())p.reconnect()}catch{}},2000)});
+  p.on('error',e=>{if(!ok()||RM.hub&&e.type!=='unavailable-id')return;RM.st='looking';rmAgain(e.type==='unavailable-id'?rmJoin:rmStart,e.type==='unavailable-id'?60:4000+Math.random()*3000);lgPaint()});
+  p.on('connection',c=>{if(!ok()||c.label!=='lg')return c.close();const L={c,heard:performance.now(),parts:{},id:''};c.on('open',()=>RM.links.length<60?RM.links.push(L):c.close());c.on('data',d=>{if(ok())rmData(L,d)});c.on('close',()=>{const i=RM.links.indexOf(L);if(i>=0){RM.links.splice(i,1);rmWho()}})})}
+function rmWho(){if(!RM.hub)return;const on={[LG.me]:LG.status||'here'};for(const l of RM.links)if(l.id)on[l.id]=l.s||'here';RM.on=on;rmAll({k:'on',a:on});lgPaint()}
+function lgStat(s){if(!LG)return;LG.status=s;if(RM.hub)rmWho();else if(RM.up)rmSend(RM.up,{k:'st',s})}
+function rmData(L,d){L.heard=performance.now();if(typeof d!=='string'||d.length>40000)return;let m;try{m=JSON.parse(d)}catch{return}
+  if(m.k==='c'){const n=m.n|0,i=m.i|0;if(n<1||n>400||i<0||i>=n||typeof m.d!=='string')return;const q=L.parts[m.id]||(Object.keys(L.parts).length>4?null:L.parts[m.id]={n,got:0,a:[]});if(!q||q.a[i]!==undefined)return;q.a[i]=m.d;if(++q.got<q.n)return;delete L.parts[m.id];try{m=JSON.parse(q.a.join(''))}catch{return}}
+  rmGot(L,m).catch(e=>{if(self.WB_TEST)console.error(e)})}
+async function rmGot(L,m){
+  if(!LG)return;const g=RM.gen;
+  if(m.k==='hi'){if(!RM.hub)return;const X=LG.X;if(m.v!==LGV)return rmSend(L,{k:'ver'});if(m.lid&&m.lid!==X.lid)return rmSend(L,{k:'other'});L.id=/^\w{4,16}$/.test(m.me)?m.me:'';L.s=String(m.s||'here').slice(0,8);
+    if((m.rev|0)>X.rev)rmSend(L,{k:'want'});else if(m.rev!==X.rev||m.bid!==X.bid)lgFull(L);else rmSend(L,rmBits());return rmWho()}
+  if(m.k==='ping')return rmSend(L,{k:'pong'});if(m.k==='ver'||m.k==='other'){const t=m.k==='ver'?'You and the others have different versions of the game. Everybody: reload the page.':'Two leagues have the same code. Ask the commissioner to start a new league.';if(LG.join)return rmFail(t);LG.warn=t;return lgPaint()}
+  if(m.k==='want')return lgFull(L);
+  if(m.k==='st'){L.s=String(m.s||'').slice(0,8);return rmWho()}
+  if(m.k==='on'){if(RM.hub)return;const on={};for(const k in m.a||{})if(/^\w{4,16}$/.test(k))on[k]=String(m.a[k]).slice(0,8);RM.on=on;return lgPaint()}
+  if(m.k==='to'){if(RM.hub&&m.to!==LG.me){const t=RM.links.find(l=>l.id===m.to);if(t)rmSend(t,{k:'to',to:m.to,from:L.id,m:m.m});else rmSend(L,{k:'to',to:L.id,from:m.to,m:{k:'gone'}});return}return h2hGot(RM.hub?L.id:String(m.from||''),m.m||{})}
+  if(m.k==='full'){if(typeof m.d!=='string'||m.d.length>8e6)return;const X=lgClean(scrub(await unpack(m.d),1500000));if(!X||!LG||RM.gen!==g)return;
+    if(!LG.X){lgJoined(X);if(LG&&RM.up)rmSend(RM.up,{k:'hi',v:LGV,me:LG.me,lid:X.lid,rev:X.rev,bid:X.bid,s:LG.status});return dynDraw(true)}
+    const Y=LG.X;if(X.lid!==Y.lid)return;const newer=X.rev>Y.rev||X.rev===Y.rev&&X.bid!==Y.bid&&((X.by===X.cfg.com)-(Y.by===Y.cfg.com)||(X.bid<Y.bid?1:-1))>0;
+    if(newer){Y.base=X.base;Y.rev=X.rev;Y.bid=X.bid;Y.by=X.by;Y.ops=X.ops;Y.res=X.res;lgTake(Y,X);lgMoved();if(RM.hub)rmAll(m,L);du.msg='';LG.note=`The league has moved on: ${weekName(DY).toLowerCase()}, year ${DY.yr}.`;local.chime?.();return lgPaint(true)}
+    const c=lgTake(Y,X);if(c){if(c&16)lgRebuild();lgSave()}if(X.rev<Y.rev||X.bid!==Y.bid)lgFull(L);return lgPaint()}
+  if(m.k==='p'){if(!LG.X)return;m=scrub(m,300000);if((m.rev|0)>LG.X.rev||m.rev===LG.X.rev&&m.bid!==LG.X.bid)rmSend(L,{k:'want'});else if((m.rev|0)<LG.X.rev&&!L.told){L.told=1;setTimeout(()=>L.told=0,4000);lgFull(L)}
+    const n=LG.X.chat.length,c=lgTake(LG.X,m);if(c){if(c&16)lgRebuild();lgSave();if(RM.hub){const same=m.rev===LG.X.rev&&m.bid===LG.X.bid;rmAll(same?m:{k:'p',rev:LG.X.rev,bid:LG.X.bid,mem:m.mem,cfg:m.cfg,chat:m.chat},L)}lgPaint()}}}
+const lgTell=(id,m)=>{if(RM.hub){const t=RM.links.find(l=>l.id===id);if(t)rmSend(t,{k:'to',to:id,from:LG.me,m});return!!t}if(RM.up&&RM.on[id]){rmSend(RM.up,{k:'to',to:id,m});return true}return false};
+setInterval(()=>{ // is everybody still there? is the week over?
+  if(!LG||RM.st==='off')return;const n=performance.now();if(RM.hub){for(const l of [...RM.links])if(n-l.heard>25000){try{l.c.close()}catch{}const i=RM.links.indexOf(l);if(i>=0){RM.links.splice(i,1);rmWho()}}}
+  else if(RM.up?.c?.open){rmSend(RM.up,{k:'ping'});if(n-RM.up.heard>25000){RM.st='looking';rmDrop();rmAgain(rmStart,500);lgPaint()}}},5000);
+/* the week ends by itself once everybody is ready, or when time is up and the commissioner is ready too */
+function lgEveryone(){const C=lgCoaches();return{C,ready:C.filter(c=>lgReady(c.id)),busy:C.filter(c=>['cpu','h2h'].includes(lgStatus(c.id)))}}
+setInterval(()=>{if(!lgIn()||!lgBoss()||!LG.X.cfg.auto||!['here','away'].includes(LG.status))return;const c=LG.X.cfg,on=Object.keys(RM.on).filter(id=>lgBoss(id)),first=RM.st!=='on'||on.includes(c.com)?c.com:on.sort()[0];if(first!==LG.me&&RM.st==='on')return void(LG.count=0);
+  const {C,ready,busy}=lgEveryone(),go=!busy.length&&(ready.length===C.length||c.due&&Date.now()>c.due&&lgReady(LG.me));if(!go){if(LG.count){LG.count=0;lgPaint()}return}LG.count=(LG.count||8)-1;if(LG.count<=0){LG.count=0;lgAdvance()}lgPaint()},1000);
+/* --- two coaches play their game against each other --- */
+function h2hAsk(id){const g=myGame(DY);if(!g||g.done||NET.role)return;if(!lgTell(id,{k:'ask'})){du.msg=`Coach ${lgName(id)} does not have the league open right now.`;return dynDraw()}LG.ask={id,t:Date.now()};LG.asked=null;dynDraw()}
+function h2hGot(id,m){if(!isLg()||!id)return;const g=DY&&myGame(DY),op=g&&lgCoachOf(g.h===DY.me?g.a:g.h),right=op&&op.id===id&&!g.done;
+  if(m.k==='ask'){if(!right)return lgTell(id,{k:'no'});if(LG.status!=='here')return lgTell(id,{k:'busy'});if(LG.ask?.id===id){if(LG.me<id){LG.ask=null;h2hHost(id)}return}LG.asked={id};local.chime?.();return lgPaint(true)}
+  if(m.k==='stop'){LG.asked=null;LG.wait='';return lgPaint(true)}
+  if(m.k==='yes'&&LG.ask?.id===id&&right){LG.ask=null;return h2hHost(id)}
+  if((m.k==='no'||m.k==='busy'||m.k==='gone')&&(LG.ask||LG.wait)){LG.ask=null;LG.wait='';du.msg=`Coach ${lgName(id)} ${m.k==='no'?'can’t play right now.':m.k==='busy'?'is in the middle of a game.':'has just left.'}`;return lgPaint(true)}
+  if(m.k==='code'&&right&&/^[A-Z0-9]{5}$/.test(m.c)){LG.asked=null;LG.mate=id;LG.wait='Connecting to Coach '+lgName(id);lgPaint(true);joinGame(m.c,{op:id})}
+  if(m.k==='back')lgTell(id,right&&LG.status==='h2h'&&NET.role==='host'&&NET.code?{k:'code',c:NET.code}:{k:'gone'})}
+function h2hHost(id){LG.mate='';LG.wait='Setting up the game with Coach '+lgName(id);lgPaint(true);hostGame(0,{op:id})}
+function h2hYes(){const a=LG.asked;if(!a)return;LG.asked=null;if(!lgTell(a.id,{k:'yes'})){du.msg='That coach has just left.';return dynDraw()}LG.wait='Connecting to Coach '+lgName(a.id);dynDraw()}
+function h2hFail(t){LG&&(LG.wait='');closeNet();if(LG){lgStat('here');du.msg=t;lgPaint(true)}}
+/* called by the online code */
+const lgHooks={code(c){lgTell(NET.lg.op,{k:'code',c})||h2hFail('That coach has just left.')},start(s){s.team=1;ME.team=0;MY=0;spreadPos();LG.wait='';playDyn(true)},
+  over(){ // back from a finished or broken-off game
+    const st=LG&&LG.status;closeNet();GUEST=false;NET.nums=NET.dn=null;$('lobby').classList.add('hide');hideCall();dynBack();return st},
+  lost(t){if(G.state==='over'&&GUEST){const lg=NET.lg;closeNet();NET.lg=lg;return}lgHooks.over();du.msg=t;dynDraw(true)}};
 /* ---------- Dynasty: screens ---------- */
 let DY=null;const du={tab:'home',sel:0,fp:'',fs:0,fl:'all',n:40,pos:'',team:-1,man:0,slot:1,msg:'',st:'py',busy:false,neu:null};
 const dLook=i=>DY.T[i].lk||LEAGUE[i][2],dName=i=>dLook(i).n,dFull=i=>`${dLook(i).c} ${dLook(i).n}`.trim(),dLogo={};
 const badge=(i,s=28)=>{const L=dLook(i),k=i+L.l+L.h+L.l1+L.px+L.a;const u=dLogo[k]||(dLogo[k]=logoURL(L,L.h,96));return`<img class="lg" alt="" src="${u}" style="width:${s}px;height:${s}px">`};
-const tmLink=(i,s=22)=>`<button class="tl" data-a="team:${i}">${badge(i,s)}${esc(dName(i))}</button>`,rkOf=i=>tRank(DY,i),rkTag=i=>{const r=rkOf(i);return r<=16?`<small class="rk">${r}</small>`:''};
+const tmLink=(i,s=22)=>`<button class="tl" data-a="team:${i}">${badge(i,s)}${esc(dName(i))}${coachTag(i)}</button>`,coachTag=i=>{const c=LG&&LG.X?lgCoachOf(i):null;return c?`<small class="co">${esc(c.n)}</small>`:''},rkOf=i=>tRank(DY,i),rkTag=i=>{const r=rkOf(i);return r<=16?`<small class="rk">${r}</small>`:''};
 const stars=n=>`<span class="st" aria-label="${n} stars">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`,rec1=T=>`${T.w}-${T.l}`,newsText=t=>esc(t).replace(/\{(\d+)\}/g,(m,i)=>DY.T[+i]?`<b>${esc(dName(+i))}</b>`:'');
 const meter=(v,m=100,c='')=>`<span class="mt ${c}"><i style="width:${clamp(v/m*100,0,100)}%"></i></span>`,rateC=o=>o>=85?'r5':o>=77?'r4':o>=69?'r3':o>=60?'r2':'r1',chip=o=>`<b class="ov ${rateC(o)}">${o}</b>`;
 /* ---- saving: three careers on this computer, plus a file you can keep ---- */
 const dKey=n=>'wobble-dyn-'+n;let dSaveT=0;
-function dynSave(now){clearTimeout(dSaveT);const go=()=>{if(!DY)return;try{localStorage.setItem(dKey(du.slot),JSON.stringify(DY));du.saved=true}catch{du.saved=false}};now?go():dSaveT=setTimeout(go,400)}
+function dynSave(now){if(LG)return lgSave(now);clearTimeout(dSaveT);const go=()=>{if(!DY)return;try{localStorage.setItem(dKey(du.slot),JSON.stringify(DY));du.saved=true}catch{du.saved=false}};now?go():dSaveT=setTimeout(go,400)}
 const dynPeek=n=>{try{const t=localStorage.getItem(dKey(n));if(!t)return null;const o=JSON.parse(t);return{me:o.me,yr:o.yr,wk:o.wk,n:o.co.n,w:o.T[o.me].w,l:o.T[o.me].l,ti:o.co.ti,lk:o.T[o.me].lk?cleanLook(o.T[o.me].lk):null}}catch{return null}};
 function dynLoad(n){try{const D=cleanSave(JSON.parse(localStorage.getItem(dKey(n))));if(!D)return false;fixLooks(D);DY=D;du.slot=n;return true}catch{return false}}
 const fixLooks=D=>{for(const T of D.T)if(T.lk)T.lk=cleanLook(T.lk)};
@@ -2105,45 +2316,46 @@ async function dynFile(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function dynImport(f){const r=new FileReader();r.onload=()=>{try{const D=cleanSave(JSON.parse(r.result));if(!D)throw 0;fixLooks(D);DY=D;const free=[1,2,3].find(n=>!dynPeek(n));du.slot=free||du.slot||1;if(!free&&dynPeek(du.slot)){DY=null;du.msg='All three save spots are full. Delete one first.';return dynDraw()}dynSave(true);du.tab='home';du.msg='Career loaded.';dynDraw()}catch{du.msg='That file is not a Wobble Bowl career.';dynDraw()}};r.readAsText(f)}
 /* ---- opening and closing ---- */
-function openDyn(){if(NET.role)return;$('menu').classList.add('hide');$('maker').classList.add('hide');$('dyn').classList.remove('hide');paused=true;if(!G.attract){G.dyn=null;newGame(true);hideCall()}$('hud').classList.add('hide');if(DY)dynColors();dynDraw(true)}
-function closeDyn(){dynSave(true);$('dyn').classList.add('hide');openMenu(TITLE,intro(),false)}
-function dynColors(){const L=dLook(DY.me),c=lum(L.j)>.86?L.l1:L.j,s=$('dyn').style;s.setProperty('--me',c);s.setProperty('--met',onC(c));s.setProperty('--me2',L.hs===c?L.p:L.hs)}
+function openDyn(){if(NET.role)return;if(LG)lgStat('here');$('menu').classList.add('hide');$('maker').classList.add('hide');$('dyn').classList.remove('hide');paused=true;if(!G.attract){G.dyn=null;newGame(true);hideCall()}$('hud').classList.add('hide');if(DY)dynColors();dynDraw(true)}
+function closeDyn(){if(DY||LG)dynSave(true);if(LG){if(LG.X)lgStat('away');else lgClose()}$('dyn').classList.add('hide');openMenu(TITLE,intro(),false)}
+function dynColors(){if(!(DY?.me>=0))return;const L=dLook(DY.me),c=lum(L.j)>.86?L.l1:L.j,s=$('dyn').style;s.setProperty('--me',c);s.setProperty('--met',onC(c));s.setProperty('--me2',L.hs===c?L.p:L.hs)}
 const table=(h,rows,c='')=>`<div class="tw"><table class="dt ${c}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 const card=(t,b,c='')=>`<section class="dc ${c}">${t?`<h3>${t}</h3>`:''}${b}</section>`,btn=(a,t,c='',x='')=>`<button data-a="${a}" class="${c}" ${x}>${t}</button>`;
 function dynDraw(topOf){
-  const e=$('dynb0'),y=topOf?0:$('dyn').scrollTop,f=document.activeElement?.dataset?.a;e.innerHTML=DY?dynShell():dynStart();$('dyn').scrollTop=y;if(f&&pad.use)e.querySelector(`[data-a="${CSS.escape(f)}"]`)?.focus();du.msg=''}
+  if(LG){if(du.msg){LG.hm=du.msg;LG.ht=Date.now()}else if(topOf)LG.hm='';else if(LG.hm&&Date.now()-LG.ht<7000)du.msg=LG.hm}const e=$('dynb0'),y=topOf?0:$('dyn').scrollTop,A=document.activeElement,f=A?.dataset?.a,t=A&&e.contains(A)&&A.tagName==='INPUT'&&A.type!=='checkbox'&&A.dataset.c?[A.dataset.c,A.value,A.selectionStart]:null,cl=$('lgchat'),cb=!cl||cl.scrollHeight-cl.scrollTop-cl.clientHeight<40,cy=cl?.scrollTop;e.innerHTML=LG?(LG.X&&lgIn()&&!du.neu?dynShell():lgFront()):DY?dynShell():dynStart();$('dyn').scrollTop=y;{const q=$('lgchat');if(q)q.scrollTop=cb?1e6:cy}if(t){const q=e.querySelector(`[data-c="${t[0]}"]`);if(q){q.value=t[1];q.focus();try{q.setSelectionRange(t[2],t[2])}catch{}}}if(f&&pad.use)e.querySelector(`[data-a="${CSS.escape(f)}"]`)?.focus();du.msg=''}
 /* ---- the first screen ---- */
 function dynStart(){
   const S=[1,2,3].map(n=>[n,dynPeek(n)]),N=du.neu;if(N)return dynNew(N);
   return`<header class="dh plain"><div><h1>Dynasty</h1><p>Coach a program for as many years as you like. Play or simulate every game, recruit players, win titles, move up to bigger schools.</p></div>${btn('close','Back to the menu','alt')}</header>${du.msg?`<p class="dmsg" role="status">${esc(du.msg)}</p>`:''}
-  <div class="g3">${S.map(([n,p])=>{if(!p)return card(`Career ${n}`,`<p>Empty</p>${btn('new:'+n,'Start a career')}`);const L=p.lk||LEAGUE[p.me][2];return card(`Career ${n}`,`<div class="row"><img class="lg" alt="" style="width:56px;height:56px" src="${logoURL(L,L.h,96)}"><div><b>Coach ${esc(p.n)}</b><br>${esc(L.c+' '+L.n)}<br>Year ${p.yr|0}, ${p.w|0}-${p.l|0}${p.ti?`, ${cnt(p.ti|0,'title')}`:''}</div></div><div class="btns">${btn('load:'+n,'Continue')}${btn('del:'+n,'Delete','alt')}</div>`)}).join('')}</div>
-  <div class="btns"><label class="fbtn">Open a career file<input type="file" accept=".json,application/json" data-c="file"></label></div>`}
+  <h2 class="sec">On your own</h2><div class="g3">${S.map(([n,p])=>{if(!p)return card(`Career ${n}`,`<p>Empty</p>${btn('new:'+n,'Start a career')}`);const L=p.lk||LEAGUE[p.me][2];return card(`Career ${n}`,`<div class="row"><img class="lg" alt="" style="width:56px;height:56px" src="${logoURL(L,L.h,96)}"><div><b>Coach ${esc(p.n)}</b><br>${esc(L.c+' '+L.n)}<br>Year ${p.yr|0}, ${p.w|0}-${p.l|0}${p.ti?`, ${cnt(p.ti|0,'title')}`:''}</div></div><div class="btns">${btn('load:'+n,'Continue')}${btn('del:'+n,'Delete','alt')}</div>`)}).join('')}</div>
+  <div class="btns"><label class="fbtn">Open a career file<input type="file" accept=".json,application/json" data-c="file"></label></div>${lgStart()}`}
 function dynNew(N){
-  const T=LEAGUE[N.t],L=N.own?lookOf(N.own):T[2],q=52+(T[1]-35)*.34+6;
-  return`<header class="dh plain"><h1>New career</h1>${btn('nback','Back','alt')}</header><div class="g2">
+  const T=N.lg==='join'?[DY.T[N.t].cf,Math.round(DY.T[N.t].pr),dLook(N.t)]:LEAGUE[N.t],L=N.own?lookOf(N.own):T[2],q=N.lg==='join'?strength(DY,N.t):52+(T[1]-35)*.34+6;
+  const J=N.lg==='join',C=N.lg==='new',tk=J?new Map(lgCoaches().filter(c=>c.id!==LG.me).map(c=>[c.t,c.n])):new Map(),pr=i=>J?Math.round(DY.T[i].pr):LEAGUE[i][1],full=J&&tk.size>=32;
+  return`<header class="dh plain"><h1>${J?'Join '+esc(LG.X.cfg.nm):C?'New online league':'New career'}</h1>${btn('nback','Back','alt')}</header>${du.msg?`<p class="dmsg" role="status">${esc(du.msg)}</p>`:''}<div class="g2">
   ${card('You',`<label class="fl">Coach name<input class="txt" data-c="nname" maxlength="14" value="${esc(N.name)}" placeholder="Coach"></label><h4>Coaching style</h4><div class="g3 pick">${TREES.map((t,i)=>`<button data-a="nar:${i}" class="alt" aria-pressed="${N.ar===i}"><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>
-   <h4>Quarter length</h4><select data-c="nql">${[1,2,3,5].map(m=>`<option value="${m}" ${N.ql===m?'selected':''}>${cnt(m,'minute')}</option>`).join('')}</select><label class="ck"><input type="checkbox" data-c="ninj" ${N.inj?'checked':''}> Players can get hurt</label>`)}
-  ${card('Your school',`<select data-c="nt">${CONFS.map((c,i)=>`<optgroup label="${c}">${LEAGUE.map((t,j)=>t[0]===i?`<option value="${j}" ${N.t===j?'selected':''}>${esc(t[2].c+' '+t[2].n)}, prestige ${t[1]}</option>`:'').join('')}</optgroup>`).join('')}</select>
+   ${J?`<p>${cnt(tk.size,'coach','coaches')} in the league. It is year ${DY.yr}, ${weekName(DY).toLowerCase()}.</p>`:`<h4>Quarter length</h4><select data-c="nql">${[1,2,3,5].map(m=>`<option value="${m}" ${N.ql===m?'selected':''}>${cnt(m,'minute')}</option>`).join('')}</select><label class="ck"><input type="checkbox" data-c="ninj" ${N.inj?'checked':''}> Players can get hurt</label>`}${C?`<h4>League name</h4><input class="txt" data-c="nlg" maxlength="24" value="${esc(N.nm)}" placeholder="Friday Night Food Fight"><h4>Time for each week</h4><select data-c="nev">${EVERY.map(([h,t])=>`<option value="${h}" ${N.every===h?'selected':''}>${t}</option>`).join('')}</select><p><small>You can change all of this later. You will be the commissioner.</small></p>`:''}`)}
+  ${card('Your school',`<select data-c="nt">${CONFS.map((c,i)=>`<optgroup label="${c}">${LEAGUE.map((t,j)=>t[0]===i?`<option value="${j}" ${N.t===j?'selected':''} ${tk.has(j)?'disabled':''}>${J?esc(dFull(j)):esc(t[2].c+' '+t[2].n)}, ${tk.has(j)?'coached by '+esc(tk.get(j)):'prestige '+pr(j)}</option>`:'').join('')}</optgroup>`).join('')}</select>
    <div class="row big"><img class="lg" alt="" style="width:92px;height:92px" src="${logoURL(L,L.h,128)}"><div><b class="h">${esc(L.c)}<br>${esc(L.n)}</b><br>${CONFS[T[0]]}, prestige ${T[1]}<br>Team rating about ${Math.round(q)}<br><small>${T[1]>=85?'A powerhouse. They expect titles right away.':T[1]>=70?'A strong program with high hopes.':T[1]>=50?'A middle-of-the-road program. Room to grow.':'A rebuild. Patience, coach.'}</small></div></div>
-   <h4>Use a team you made</h4>${myTeams.length?`<select data-c="nown"><option value="">No, coach the ${esc(T[2].n)}</option>${myTeams.map(t=>`<option value="${t.id}" ${N.own===t.id?'selected':''}>${esc(t.c+' '+t.n)} takes their place</option>`).join('')}</select>`:'<p>You have not made a team yet.</p>'}<div class="btns">${btn('nmake','Open the team creator','alt')}</div>`)}</div><div class="btns">${btn('ngo','Start the career')}</div>`}
+   <h4>Use a team you made</h4>${myTeams.length?`<select data-c="nown"><option value="">No, coach the ${esc(T[2].n)}</option>${myTeams.map(t=>`<option value="${t.id}" ${N.own===t.id?'selected':''}>${esc(t.c+' '+t.n)} takes their place</option>`).join('')}</select>`:'<p>You have not made a team yet.</p>'}<div class="btns">${btn('nmake','Open the team creator','alt')}</div>`)}</div><div class="btns">${full?'<p>Every school is taken.</p>':btn('ngo',J?'Take this job':C?'Start the league':'Start the career')}</div>`}
 /* ---- frame around every tab ---- */
-const TABS=[['home','Home'],['roster','Roster'],['rec','Recruiting'],['sched','Schedule'],['stand','Standings'],['stats','Stats'],['coach','Coach'],['hist','History'],['more','Settings']];
+const TABS0=[['home','Home'],['roster','Roster'],['rec','Recruiting'],['sched','Schedule'],['stand','Standings'],['stats','Stats'],['coach','Coach'],['hist','History'],['more','Settings']],TABS=()=>LG?[TABS0[0],['league','League'],...TABS0.slice(1)]:TABS0;
 function nextStep(){ // [action, label, what it means]
   const D=DY,g=myGame(D),w=D.wk;if(g&&!g.done)return['play','Play game'];if(w===0)return['adv','Start the season'];if(w<10)return['adv','Go to week '+(w+1)];if(w===14)return['adv','See the awards'];if(w===10)return['adv','Go to the conference titles'];if(w<14)return['adv','Go to '+['the playoffs and bowls','the semifinals','the Golden Bowl'][w-11]];
   if(w===16&&D.fired)return['','Pick a new job below'];return['adv',{15:'See the job market',16:D.open?.length?'Stay where I am':'Go to transfers',17:'Finish round 1',18:'Finish round 2',19:'Finish round 3',20:'Go to training',21:'Start year '+(D.yr+1)}[w]]}
 function dynShell(){
-  const D=DY,T=D.T[D.me],[a,l]=nextStep(),r=rkOf(D.me),g=myGame(D),body={home:dHome,roster:dRoster,rec:dRecruit,sched:dSched,stand:dStand,stats:dStats,coach:dCoach,hist:dHist,more:dMore}[du.tab]();
+  const D=DY,T=D.T[D.me],[a,l]=LG?['','']:nextStep(),r=rkOf(D.me),g=myGame(D),body={league:dLeague,home:dHome,roster:dRoster,rec:dRecruit,sched:dSched,stand:dStand,stats:dStats,coach:dCoach,hist:dHist,more:dMore}[du.tab]();
   const need=D.co.sp>0?'coach':'';
-  return`<header class="dh">${badge(D.me,64)}<div class="id"><h1>${esc(dName(D.me))}</h1><p>${rec1(T)}${T.cw+T.cl?`, ${T.cw}-${T.cl} in conference`:''}, ranked ${r} of 32. Year ${D.yr}, ${weekName(D).toLowerCase().replace('golden bowl','Golden Bowl')}</p></div><div class="go">${a?btn(a,l,'big'):`<p>${l}</p>`}${g&&!g.done?btn('sim','Simulate','alt'):''}</div></header>
-  <nav class="tabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-a="tab:${k}" aria-selected="${du.tab===k}">${n}${k===need?' <i class="dot" aria-label="skill point to spend"></i>':''}</button>`).join('')}</nav>${du.msg?`<p class="dmsg" role="status">${esc(du.msg)}</p>`:''}${du.saved===false?'<p class="dmsg warn">This browser won’t let the game save here. Use Settings, Download my career, before you close the page.</p>':''}<div class="body">${du.team>=0?dTeam(du.team):du.man?dMan(du.man):body}</div>`}
-const dNews=(n=9)=>card('News',`<ul class="news">${DY.news.slice(0,n).map(([w,t,m])=>`<li class="${m?'me':''}">${newsText(t)}</li>`).join('')||'<li>Nothing yet.</li>'}</ul>`);
+  return`<header class="dh">${badge(D.me,64)}<div class="id"><h1>${esc(dName(D.me))}</h1><p>${rec1(T)}${T.cw+T.cl?`, ${T.cw}-${T.cl} in conference`:''}, ranked ${r} of 32. Year ${D.yr}, ${weekName(D).toLowerCase().replace('golden bowl','Golden Bowl')}</p></div><div class="go">${LG?lgGo(g):(a?btn(a,l,'big'):`<p>${l}</p>`)+(g&&!g.done?btn('sim','Simulate','alt'):'')}</div></header>
+  <nav class="tabs" role="tablist">${TABS().map(([k,n])=>`<button role="tab" data-a="tab:${k}" aria-selected="${du.tab===k}">${n}${k===need?' <i class="dot" aria-label="skill point to spend"></i>':''}${k==='league'&&lgUnread()?' <i class="dot" aria-label="new messages"></i>':''}</button>`).join('')}</nav>${du.msg?`<p class="dmsg" role="status">${esc(du.msg)}</p>`:''}${du.saved===false?`<p class="dmsg warn">This browser won’t let the game save here. ${LG?'Keep the page open, and ask another member to keep the league open too.':'Use Settings, Download my career, before you close the page.'}</p>`:''}${LG?lgStrip():''}<div class="body">${du.team>=0?dTeam(du.team):du.man?dMan(du.man):body}</div>`}
+const dNews=(n=9)=>card('News',`<ul class="news">${DY.news.filter(x=>mineNews(DY,x)).slice(0,n).map(([w,t,m])=>`<li class="${m||LG&&t.includes(`{${DY.me}}`)?'me':''}">${newsText(t)}</li>`).join('')||'<li>Nothing yet.</li>'}</ul>`);
 const dTop=(n=10)=>card('Rankings',`<ol class="top">${ranked(DY).slice(0,n).map(t=>`<li class="${t.i===DY.me?'me':''}">${tmLink(t.i)}<span>${rec1(t)}</span></li>`).join('')}</ol>`);
 const dGoals=()=>{const D=DY;return card('What the school expects',`<ul class="goals">${D.goals.map(g=>`<li class="${g.ok===true?'ok':g.ok===false?'no':''}">${esc(g.t)}${g.ok===true?' <b>Done</b>':g.ok===false?' <b>Missed</b>':''}</li>`).join('')}</ul><p>Job security ${meter(D.sec,100,D.sec<25?'bad':D.sec<50?'mid':'')}</p>`)};
 const PRAC=[['bal','Balanced'],['off','Offense'],['def','Defense'],['kick','Kicking'],['rest','Rest']];
 const skyWords=q=>`${SKIES[q[0]].n}${q[1]==='night'?' at night':q[1]==='dusk'?' at sunset':''}${q[2]>=5?`, wind ${q[2]} mph`:''}`;
-function forecast(){const D=DY,k=D.yr*100+D.wk;if(!D.fc||D.fc[0]!==k)D.fc=[k,pickSky(D.wx||'auto','auto',D.wk/14)];return D.fc[1]}
+function forecast(){const D=DY,k=D.yr*100+D.wk;if(!D.fc||D.fc[0]!==k)D.fc=[k,LG?lgSky(D):pickSky(D.wx||'auto','auto',D.wk/14)];return D.fc[1]}
 function matchup(g){
-  const D=DY,U=[g.a,g.h].map(t=>{const u=unit(D,t),b=boost(D,t,g);return[u.o+b.o,u.d+b.d]}),side=(t,u,o)=>`<div class="sd">${badge(t,76)}<b class="h">${rkTag(t)} ${esc(dName(t))}</b><span>${rec1(D.T[t])}${g.ne?'':t===g.h?', home':', away'}</span></div>`,bar=(n,k)=>{const a=Math.round(U[0][k]),b=Math.round(U[1][1-k]);return`<tr><td>${chip(a)}</td><th>${n}</th><td>${chip(b)}</td></tr>`};
+  const D=DY,U=[g.a,g.h].map(t=>{const u=unit(D,t),b=boost(D,t,g);return[u.o+b.o,u.d+b.d]}),side=(t,u,o)=>`<div class="sd">${badge(t,76)}<b class="h">${rkTag(t)} ${esc(dName(t))}</b>${coachTag(t)}<span>${rec1(D.T[t])}${g.ne?'':t===g.h?', home':', away'}</span></div>`,bar=(n,k)=>{const a=Math.round(U[0][k]),b=Math.round(U[1][1-k]);return`<tr><td>${chip(a)}</td><th>${n}</th><td>${chip(b)}</td></tr>`};
   const what=g.nm||(g.rv?'Rivalry game':g.cf?'Conference game':'');
   return`${what?`<p class="what">${esc(what)}</p>`:''}<div class="vs">${side(g.a)}<span class="at">at</span>${side(g.h)}</div>${g.done?`<p class="score">${g.as} <i>–</i> ${g.hs}</p><p class="mid">${(g.hs>g.as?g.h:g.a)===D.me?'You won':'You lost'}${g.ot>1?` in ${cnt(g.ot,'overtime')}`:g.ot?' in overtime':''}</p>`:`<table class="cmp2"><tr><th></th><th></th><th></th></tr>${bar('Offense against defense',0)}${bar('Defense against offense',1)}</table><p class="mid">Forecast: ${skyWords(forecast())}</p>`}`}
 function dHome(){
@@ -2158,7 +2370,7 @@ function dBudget(){const D=DY,b=D.bud,T=D.T[D.me],it=(k,n,d,l,m,c,ok)=>`<li><div
   return card('This year’s budget',`<p>You have <b>${b.left}</b> of ${D.budMax} points left. Points you keep can talk players out of leaving after the season.</p><ul class="bud">${it('staff','Coaching staff','Players improve more, practices help more',b.staff,5,8)}${it('scout','Recruiting staff','10 more recruiting hours every week, each',b.scout,5,6)}${it('fac','Facilities','Stays forever. Helps recruiting and training',T.fa,10,FACCOST(T.fa))}</ul>`)}
 function awLine(a){return`<li>${badge(a.t,26)}<div><small>${esc(a.k)}</small><b>${esc(a.n)}</b> ${a.p}, ${esc(dName(a.t))}<small>${statLine(a.s).slice(0,2).map(esc).join('. ')}</small></div></li>`}
 function dAwards(){const D=DY,h=D.his[0],T=D.T[D.me];return card(`Year ${D.yr} in review`,`<p class="score sm">${h.w}-${h.l}</p><p class="mid">${esc(h.res)}. Final rank: ${h.rk}. ${h.ch!==undefined?`The ${esc(dName(h.ch))} won it all.`:''}</p>`)+card('Awards',`<ul class="aw">${D.aw.map(awLine).join('')}</ul><p>Coach of the year: ${D.coy===D.me?'<b>you!</b>':`the coach of the ${esc(dName(D.coy))}`}</p>`)+card('All-league team',`<ul class="aw two">${D.all.map(a=>`<li>${badge(a.t,22)}<div><b>${esc(a.n)}</b> ${a.p}</div></li>`).join('')}</ul>`)}
-function dJobs(){const D=DY;return card(D.fired?'You lost your job':'Job offers',`<p>${D.fired?'The school wants a new coach. These programs would take you.':D.open.length?'These schools want you. Taking a job means leaving your players behind.':'No offers this year. Win more than people expect and the phone will ring.'}</p><ul class="jobs">${D.open.map(i=>`<li>${badge(i,48)}<div><b class="h">${esc(dFull(i))}</b><small>${CONFS[D.T[i].cf]}, prestige ${Math.round(D.T[i].pr)}, ${rec1(D.T[i])} this year, team rating ${Math.round(strength(D,i))}</small></div>${btn('job:'+i,'Take the job','alt')}</li>`).join('')}</ul>`)}
+function dJobs(){const D=DY;return card(D.fired?'You lost your job':'Job offers',`<p>${D.fired?'The school wants a new coach. These programs would take you.':D.open.length?'These schools want you. Taking a job means leaving your players behind.':LG&&D.jobs===0?'In this league, coaches stay where they are.':'No offers this year. Win more than people expect and the phone will ring.'}${LG&&D.open.length?' It becomes official when the week ends. If two coaches want the same job, the first to say yes gets it.':''}</p>${LG&&D.want?`<p>${btn('want:-1','I changed my mind','alt sm')}</p>`:''}<ul class="jobs">${D.open.map(i=>`<li>${badge(i,48)}<div><b class="h">${esc(dFull(i))}</b><small>${CONFS[D.T[i].cf]}, prestige ${Math.round(D.T[i].pr)}, ${rec1(D.T[i])} this year, team rating ${Math.round(strength(D,i))}</small></div>${LG?btn('want:'+i,D.want?.[0]===i?'You said yes':'Say yes','alt',D.want?.[0]===i?'aria-pressed="true"':''):btn('job:'+i,'Take the job','alt')}</li>`).join('')}</ul>`)}
 function dAsks(){const D=DY;return card('Players who left',D.left.length?`<ul class="lines">${D.left.map(p=>`<li>${chip(p.o)} <b>${esc(p.n)}</b> ${p.p}. ${esc(p.why)}</li>`).join('')}</ul>`:'<p>Nobody.</p>')+(D.asks.length?card('These players want to transfer',`<p>Talk them out of it with leftover budget. You have <b>${D.bud.left}</b> points.</p><ul class="lines">${D.asks.map((q,k)=>{const p=D.T[D.me].ros.find(x=>x.i===q.i);return p&&!q.st?`<li>${chip(ovr(p))} <b>${esc(p.n)}</b> ${p.p}, ${YRS[p.y]}. ${esc(q.why)}. ${btn('keep:'+k,`Convince him for ${q.c}`,'alt sm',D.bud.left<q.c?'disabled':'')}${btn('letgo:'+k,'Let him go','alt sm')}</li>`:`<li>${q.st===1?'Staying':'Gone'}${p?': '+esc(p.n):''}</li>`}).join('')}</ul>`):'')}
 const dPortalCard=()=>card('Transfer market',`<p>${cnt(DY.portal.filter(r=>r.co<0).length,'player')} from other schools ${DY.portal.filter(r=>r.co<0).length===1?'is':'are'} looking for a new team. There are three rounds, and things move fast.</p>${btn('tab:rec','Go after transfers','alt')}`);
 function dClass(){const D=DY,L=[...D.R,...D.portal].filter(r=>r.co===D.me).sort((a,b)=>b.s-a.s||b.q-a.q);return card(`Your new class is ranked ${D.clsRank} of 32`,L.length?`<ul class="lines">${L.map(r=>`<li>${stars(r.s)} <b>${esc(r.n)}</b> ${r.p}${r.tr?', transfer':''}, rating ${r.q}</li>`).join('')}</ul>`:'<p>Nobody signed. Walk-ons will fill the empty spots.</p>')+card('Best classes',`<ol class="top">${D.cls.slice(0,8).map(([t])=>`<li class="${t===D.me?'me':''}">${tmLink(t)}</li>`).join('')}</ol>`)}
@@ -2167,11 +2379,10 @@ function dTrain(){const D=DY,R=D.T[D.me].ros;return card('Training results',`<p>
 function dRoster(){const D=DY,T=D.T[D.me],u=unit(D,D.me),R=du.pos?[du.pos]:DPOS;
   return`<div class="row wrap"><p class="lead">Offense ${chip(Math.round(u.o))} Defense ${chip(Math.round(u.d))} Kicking ${chip(Math.round(u.k))}</p><select data-c="pos"><option value="">All positions</option>${DPOS.map(p=>`<option ${du.pos===p?'selected':''} value="${p}">${PNAME[p]}</option>`).join('')}</select></div><p>Starters are listed first. Move a player up to give him the job.</p>
   ${table(['','Player','Year','Rating',...ATNAME,'Growth',''],R.flatMap(p=>[`<tr class="hd"><th colspan="11">${PNAME[p]} <small>${FIRST[p]===1?'1 starter':FIRST[p]+' starters'}</small></th></tr>`,...top(D,D.me,p).map((x,k)=>`<tr class="${k<FIRST[p]?'on':''}"><td>${k<FIRST[p]?'●':''}</td><td><button class="tl" data-a="man:${x.i}">${esc(x.n)}</button>${x.j>0?` <small class="dn">hurt, ${cnt(x.j,'week')}</small>`:''}</td><td>${YRS[clamp(x.y,0,3)]}</td><td>${chip(ovr(x))}</td>${x.a.map(v=>`<td>${v}</td>`).join('')}<td>${DEVN[x.d]}</td><td>${k?btn('up:'+x.i,'Move up','alt sm'):''}</td></tr>`)]))}`}
-function moveUp(i){const D=DY,T=D.T[D.me],p=T.ros.find(x=>x.i===i);if(!p)return;const L=top(D,D.me,p.p).map(x=>x.i),k=L.indexOf(i);if(k<1)return;[L[k-1],L[k]]=[L[k],L[k-1]];(T.dep||(T.dep={}))[p.p]=L}
 function findMan(i){for(const T of DY.T){const p=T.ros.find(x=>x.i===i);if(p)return[p,T]}return null}
 function dMan(i){const q=findMan(i);if(!q)return card('','<p>That player has moved on.</p>'+btn('mback','Back','alt'));const [p,T]=q;return card('',`<div class="row big">${badge(T.i,56)}<div><b class="h">${esc(p.n)}</b><br>${PNAME[p.p]}, ${['freshman','sophomore','junior','senior'][clamp(p.y,0,3)]}, ${esc(dFull(T.i))}<br><small>From ${REGIONS[p.h]||''}. ${DEVN[p.d]} growth${p.s?`. Was a ${p.s}-star recruit`:''}</small></div>${chip(ovr(p))}</div><div class="attrs">${p.a.map((v,k)=>`<div><span>${ATNAME[k]}</span>${meter(v,99)}<b>${v}</b></div>`).join('')}</div>
   <h4>This season</h4><p>${statLine(p.st).map(l=>esc(l)+'.').join(' ')||'No stats yet.'}</p>${p.c?.length?`<h4>Earlier seasons</h4><ul class="lines">${p.c.map(([y,t,s])=>`<li>Year ${y}, ${esc(DY.T[t]?dName(t):'')}: ${statLine(s).map(esc).join('. ')}</li>`).join('')}</ul>`:''}<div class="btns">${btn('mback','Back','alt')}</div>`)}
-function dTeam(i){const D=DY,T=D.T[i],u=unit(D,i),st=DPOS.flatMap(p=>top(D,i,p).slice(0,FIRST[p]));return card('',`<div class="row big">${badge(i,72)}<div><b class="h">${esc(dFull(i))}</b><br>${CONFS[T.cf]}, ${rec1(T)}, ranked ${rkOf(i)}<br><small>Prestige ${Math.round(T.pr)}. ${i===D.me?'You coach here':'Coach '+esc(T.cn)}${T.ti?`. ${cnt(T.ti,'national title')}`:''}. Rival: ${esc(dName(D.S[10]?.find(g=>g.h===i||g.a===i)?(g=>g.h===i?g.a:g.h)(D.S[10].find(g=>g.h===i||g.a===i)):i))}</small></div></div><p>Offense ${chip(Math.round(u.o))} Defense ${chip(Math.round(u.d))} Kicking ${chip(Math.round(u.k))}</p>`)+`<div class="g2">${card('Starters',table(['Pos','Player','Year','Rating'],st.map(p=>`<tr><td>${p.p}</td><td><button class="tl" data-a="man:${p.i}">${esc(p.n)}</button></td><td>${YRS[clamp(p.y,0,3)]}</td><td>${chip(ovr(p))}</td></tr>`)))}${card('Games',`<ul class="gm">${D.S.flat().filter(g=>g&&(g.h===i||g.a===i)).map(gameLine).join('')}</ul>`)}</div><div class="btns">${btn('tback','Back','alt')}</div>`}
+function dTeam(i){const D=DY,T=D.T[i],u=unit(D,i),st=DPOS.flatMap(p=>top(D,i,p).slice(0,FIRST[p]));return card('',`<div class="row big">${badge(i,72)}<div><b class="h">${esc(dFull(i))}</b><br>${CONFS[T.cf]}, ${rec1(T)}, ranked ${rkOf(i)}<br><small>Prestige ${Math.round(T.pr)}. ${i===D.me?'You coach here':'Coach '+esc(LG&&lgCoachOf(i)?.n||T.cn)}${T.ti?`. ${cnt(T.ti,'national title')}`:''}. Rival: ${esc(dName(D.S[10]?.find(g=>g.h===i||g.a===i)?(g=>g.h===i?g.a:g.h)(D.S[10].find(g=>g.h===i||g.a===i)):i))}</small></div></div><p>Offense ${chip(Math.round(u.o))} Defense ${chip(Math.round(u.d))} Kicking ${chip(Math.round(u.k))}</p>`)+`<div class="g2">${card('Starters',table(['Pos','Player','Year','Rating'],st.map(p=>`<tr><td>${p.p}</td><td><button class="tl" data-a="man:${p.i}">${esc(p.n)}</button></td><td>${YRS[clamp(p.y,0,3)]}</td><td>${chip(ovr(p))}</td></tr>`)))}${card('Games',`<ul class="gm">${D.S.flat().filter(g=>g&&(g.h===i||g.a===i)).map(gameLine).join('')}</ul>`)}</div><div class="btns">${btn('tback','Back','alt')}</div>`}
 /* ---- recruiting ---- */
 const recList=()=>DY.wk>=17&&DY.wk<=19?DY.portal:DY.R;
 const guess=r=>r.sc||r.tr?String(r.q):`${STARQ[r.s]-5} to ${STARQ[r.s]+6}`;
@@ -2204,48 +2415,52 @@ function dStats(){const D=DY,all=D.T.flatMap(T=>T.ros.filter(p=>p.st).map(p=>[p,
   return`<div class="g2">${card('League leaders',`<select data-c="st">${SK.map(([a,n])=>`<option value="${a}" ${a===k?'selected':''}>${n}</option>`).join('')}</select>${L.length?table(['','Player','Team',''],L.map(([p,t],i)=>`<tr class="${t===D.me?'on':''}"><td>${i+1}</td><td><button class="tl" data-a="man:${p.i}">${esc(p.n)}</button> <small>${p.p}</small></td><td>${tmLink(t,20)}</td><td><b>${Math.round(p.st[k]*10)/10}</b></td></tr>`)):'<p>No games played yet.</p>'}`)}<div class="col">${card('Race for the Golden Ladle',race.length?`<ol class="top">${race.map(([p,t])=>`<li class="${t===D.me?'me':''}"><span>${badge(t,22)} <button class="tl" data-a="man:${p.i}">${esc(p.n)}</button> <small>${p.p}</small></span></li>`).join('')}</ol>`:'<p>No games played yet.</p>')}${card('Your players',mine.length?`<ul class="lines">${mine.slice(0,24).map(p=>`<li><button class="tl" data-a="man:${p.i}">${esc(p.n)}</button> <small>${p.p}</small> ${statLine(p.st).map(esc).join('. ')}</li>`).join('')}</ul>`:'<p>No games played yet.</p>')}</div></div>`}
 /* ---- coach, history, settings ---- */
 function dCoach(){const D=DY,c=D.co;return card(`Coach ${esc(c.n)}`,`<p>${TREES[c.ar].n}, level ${c.lv}. Career record ${c.w}-${c.l}${c.cc?`, ${cnt(c.cc,'conference title')}`:''}${c.ti?`, ${cnt(c.ti,'national title')}`:''}.</p><p>Next level ${meter(c.xp,needXP(c.lv))}</p><p><b>${cnt(c.sp,'skill point')}</b> to spend. You earn them by playing, winning, reaching goals and signing good players. Skills in your own style cost one point less.</p>`)+`<div class="g3">${TREES.map((t,i)=>card(t.n,`<ul class="sk">${t.s.map(([k,n,d])=>{const l=sk(D,k),q=skCost(D,k,i);return`<li><b>${n}</b><small>${d}</small><span class="pips">${'<i class="on"></i>'.repeat(l)}${'<i></i>'.repeat(3-l)}</span>${l>=3?'<small>Mastered</small>':btn(`sk:${k}:${i}`,`Learn for ${q}`,'alt sm',c.sp<q?'disabled':'')}</li>`}).join('')}</ul>`,c.ar===i?'own':'')).join('')}</div>`}
-function dHist(){const D=DY,r=Object.values(D.rec);return card('Year by year',D.his.length?table(['Year','School','Record','Rank','How it ended','Class','Champion','Golden Ladle'],D.his.map(h=>`<tr class="${h.ch===h.t?'on':''}"><td>${h.yr}</td><td>${tmLink(h.t)}</td><td>${h.w}-${h.l}</td><td>${h.rk}</td><td>${esc(h.res)}</td><td>${h.cls||''}</td><td>${h.ch!==undefined?tmLink(h.ch):''}</td><td>${esc(h.mvp)}</td></tr>`)):'<p>Finish a season and it will be written down here.</p>')+card('Season records',r.length?table(['Record','','Player','School','Year'],r.map(x=>`<tr class="${x.t===D.me?'on':''}"><td>${esc(x.n)}</td><td><b>${Math.round(x.v*10)/10}</b></td><td>${esc(x.w)}</td><td>${tmLink(x.t)}</td><td>${x.y}</td></tr>`)):'<p>None yet.</p>')}
-function dMore(){const D=DY,op=(v,L)=>L.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('');return`<div class="g2">${card('Career settings',`<label class="fl">Quarter length<select data-c="ql">${op(D.ql,[1,2,3,5].map(m=>[m,cnt(m,'minute')]))}</select></label><label class="fl">Difficulty<select data-c="diff">${op(SET.diff,[[0,'Rookie'],[1,'Pro'],[2,'Legend']])}</select></label><label class="fl">Weather<select data-c="wx">${op(D.wx||'auto',[['auto','Changes every week'],...Object.entries(SKIES).map(([k,s])=>[k,'Always '+s.n.toLowerCase()])])}</select></label><label class="ck"><input type="checkbox" data-c="inj" ${D.inj?'checked':''}> Players can get hurt</label>`)}
+function dHist(){const D=DY,r=Object.values(D.rec);return (LG?card('Champions',D.champs.length?table(['Year','School','Coach'],D.champs.map(([y,t,n])=>`<tr><td>${y}</td><td>${tmLink(t)}</td><td>${n?`<b>${esc(n)}</b>`:'computer'}</td></tr>`)):'<p>Nobody has won it all yet.</p>'):'')+card('Year by year',D.his.length?table(['Year','School','Record','Rank','How it ended','Class','Champion','Golden Ladle'],D.his.map(h=>`<tr class="${h.ch===h.t?'on':''}"><td>${h.yr}</td><td>${tmLink(h.t)}</td><td>${h.w}-${h.l}</td><td>${h.rk}</td><td>${esc(h.res)}</td><td>${h.cls||''}</td><td>${h.ch!==undefined?tmLink(h.ch):''}</td><td>${esc(h.mvp)}</td></tr>`)):'<p>Finish a season and it will be written down here.</p>')+card('Season records',r.length?table(['Record','','Player','School','Year'],r.map(x=>`<tr class="${x.t===D.me?'on':''}"><td>${esc(x.n)}</td><td><b>${Math.round(x.v*10)/10}</b></td><td>${esc(x.w)}</td><td>${tmLink(x.t)}</td><td>${x.y}</td></tr>`)):'<p>None yet.</p>')}
+function dMore(){if(LG)return lgMore();const D=DY,op=(v,L)=>L.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('');return`<div class="g2">${card('Career settings',`<label class="fl">Quarter length<select data-c="ql">${op(D.ql,[1,2,3,5].map(m=>[m,cnt(m,'minute')]))}</select></label><label class="fl">Difficulty<select data-c="diff">${op(SET.diff,[[0,'Rookie'],[1,'Pro'],[2,'Legend']])}</select></label><label class="fl">Weather<select data-c="wx">${op(D.wx||'auto',[['auto','Changes every week'],...Object.entries(SKIES).map(([k,s])=>[k,'Always '+s.n.toLowerCase()])])}</select></label><label class="ck"><input type="checkbox" data-c="inj" ${D.inj?'checked':''}> Players can get hurt</label>`)}
   ${card('Saving',`<p>The game saves by itself on this computer after everything you do. Download a copy if you want a backup or want to move to another computer.</p><div class="btns">${btn('file','Download my career','alt')}${btn('switch','Switch career','alt')}${btn('close','Back to the menu','alt')}</div>`)}</div>`}
 /* ---- everything you can press ---- */
+const act2=(k,a,b)=>LG?lgDo(k,a,b):doOp(DY,k,a,b);
 function dynDo(a,arg,arg2){
-  const D=DY;switch(a){
-    case'close':return closeDyn();case'new':du.neu={slot:+arg,name:ME.name||'',ar:0,ql:2,inj:true,t:0,own:''};return dynDraw(true);case'nback':du.neu=null;return dynDraw(true);case'nar':du.neu.ar=+arg;return dynDraw();
+  const D=DY;if(LG&&lgBtn(a,arg,arg2))return;switch(a){
+    case'close':return closeDyn();case'new':du.neu={slot:+arg,name:ME.name||'',ar:0,ql:2,inj:true,t:0,own:''};return dynDraw(true);case'nback':if(du.neu?.lg==='join'){du.neu=null;lgClose()}du.neu=null;return dynDraw(true);
+    case'lgnew':if(inPage)return;du.neu={lg:'new',name:ME.name||'',ar:0,ql:2,inj:true,t:0,own:'',nm:'',every:0};return dynDraw(true);case'lgjoin':du.lgj=$('dynb0').querySelector('[data-c=lgcode]').value;du.lgk=$('dynb0').querySelector('[data-c=lgkey]')?.value||'';lgJoin(du.lgj,du.lgk);return dynDraw(true);case'lgkeyon':du.lgkey=!du.lgkey;return dynDraw();
+    case'lgopen':du.tab='home';if(!lgOpen(arg))du.msg='That league could not be opened.';return dynDraw(true);
+    case'lgdel':{const b=$('dynb0').querySelector(`[data-a="lgdel:${arg}"]`);if(b&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Press again to delete';return}lgForget(arg);return dynDraw()}case'nar':du.neu.ar=+arg;return dynDraw();
     case'nmake':return openMaker(du.neu.own||undefined,()=>{$('dyn').classList.remove('hide');paused=true;$('hud').classList.add('hide');if(!du.neu.own&&myTeams.length)du.neu.own=myTeams.at(-1).id;dynDraw()});
-    case'ngo':{const N=du.neu;DY=newDynasty({me:N.t,name:cleanName(N.name)||'Coach',ar:N.ar,ql:N.ql,inj:N.inj,look:N.own?cleanLook(lookOf(N.own)):null,league:LEAGUE.map(t=>[t[0],t[1]])});du.slot=N.slot;du.neu=null;du.tab='home';du.msg=`Welcome, Coach ${DY.co.n}. Spend your budget, then start the season.`;dynColors();dynSave(true);return dynDraw(true)}
+    case'ngo':{const N=du.neu;if(N.lg)return lgGoNew(N);DY=newDynasty({me:N.t,name:cleanName(N.name)||'Coach',ar:N.ar,ql:N.ql,inj:N.inj,look:N.own?cleanLook(lookOf(N.own)):null,league:LEAGUE.map(t=>[t[0],t[1]])});du.slot=N.slot;du.neu=null;du.tab='home';du.msg=`Welcome, Coach ${DY.co.n}. Spend your budget, then start the season.`;dynColors();dynSave(true);return dynDraw(true)}
     case'load':if(dynLoad(+arg)){du.tab='home';dynColors();dynDraw(true)}else{du.msg='That career could not be opened.';dynDraw()}return;
     case'del':{const b=$('dynb0').querySelector(`[data-a="del:${arg}"]`);if(b&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Press again to delete';return}try{localStorage.removeItem(dKey(+arg))}catch{}return dynDraw()}
-    case'switch':dynSave(true);DY=null;du.team=-1;du.man=0;return dynDraw(true);case'file':return dynFile();
+    case'switch':dynSave(true);if(LG)lgClose();DY=null;du.team=-1;du.man=0;return dynDraw(true);case'file':return dynFile();
     case'tab':du.tab=arg;du.team=-1;du.man=0;return dynDraw(true);case'team':du.team=+arg;du.man=0;return dynDraw(true);case'tback':du.team=-1;return dynDraw(true);case'man':du.man=+arg;if(du.team>=0)du.back=du.team;du.team=-1;return dynDraw(true);case'mback':du.man=0;if(du.back>=0){du.team=du.back;du.back=-1}return dynDraw(true);
     case'play':return playDyn();case'sim':{const g=myGame(D);if(!g||g.done)return;const r=simGame(D,g);bookGame(D,g,r.hs,r.as,r.ot);du.tab='home';dynSave();return dynDraw()}
     case'adv':{if(myGame(D)&&!myGame(D).done)return;if(D.auto&&(D.wk<=14||D.wk>=17&&D.wk<=19))staffRecruit(D);advance(D);du.tab='home';du.team=-1;du.man=0;du.sel=0;du.n=40;dynSave();return dynDraw(true)}
-    case'prac':D.prac=arg;break;case'bud':spend2(D,arg);break;case'job':takeJob(D,+arg);dynColors();advance(D);du.msg=`Welcome to the ${dName(D.me)}.`;dynSave();return dynDraw(true);
-    case'keep':answerAsk(D,+arg,true);break;case'letgo':answerAsk(D,+arg,false);break;case'up':moveUp(+arg);break;
-    case'sk':{const q=skCost(D,arg,+arg2);if(D.co.sp>=q&&sk(D,arg)<3){D.co.sp-=q;D.co.sk[arg]=sk(D,arg)+1}break}
-    case'rs':du.sel=+arg;break;case'more':du.n+=60;break;case'staff':staffRecruit(D);du.fl='board';du.msg='Your staff filled in the week. Change anything you like.';break;case'zero':for(const r of recList())r.ac=0;break;
-    case'offer':case'scout':case'visit':{const r=recList().find(x=>x.i===+arg),left=hoursFor(D)-spent(D,recList());if(!r||r.co>=0)break;if(a==='offer'&&!r.of&&left>=5)offerTo(D,r);if(a==='scout'&&!r.sc&&left>=scoutCost(D)){r.sc=1;D.vis+=scoutCost(D)}if(a==='visit'&&!r.vi&&left>=30){r.vi=1;D.vis+=30}if(!D.board.includes(r.i))D.board.push(r.i);break}
+    case'job':takeJob(D,+arg);dynColors();advance(D);du.msg=`Welcome to the ${dName(D.me)}.`;dynSave();return dynDraw(true);
+    case'prac':case'bud':case'keep':case'letgo':case'up':case'sk':case'zero':case'offer':case'scout':case'visit':act2(a,arg);break;
+    case'rs':du.sel=+arg;break;case'more':du.n+=60;break;case'staff':act2('staff');du.fl='board';du.msg='Your staff filled in the week. Change anything you like.';break;
     default:return}
   dynSave();dynDraw()}
 function dynChange(e){const t=e.target,[k,a]=(t.dataset.c||'').split(':'),D=DY,N=du.neu;if(!k)return;
-  if(N&&!DY){if(k==='nname'){N.name=t.value;return}if(k==='nql')N.ql=+t.value;else if(k==='ninj'){N.inj=t.checked;return}else if(k==='nt')N.t=+t.value;else if(k==='nown')N.own=t.value;return dynDraw()}
-  if(k==='file'){if(t.files[0])dynImport(t.files[0]);return}if(!D)return;
-  if(k==='fl'||k==='fp'){du[k]=t.value;du.n=40;du.sel=0}else if(k==='fs'){du.fs=+t.value;du.sel=0}else if(k==='st')du.st=t.value;else if(k==='pos')du.pos=t.value;else if(k==='auto')D.auto=t.checked;
-  else if(k==='ac'||k==='pi'){const r=recList().find(x=>x.i===+a);if(r){if(k==='pi')r.pi=PITCH[t.value]?t.value:'';else{const v=clamp(+t.value|0,0,3),left=hoursFor(D)-spent(D,recList());if(ACTS2[v][1]-ACTS2[r.ac][1]<=left)r.ac=v;if(!r.pi&&v){const kn=r.sc||r.tr?3:1;r.pi=r.mo.slice(0,kn).map(m=>[pull(D,D.me,r,m),m]).sort((x,y)=>y[0]-x[0])[0][1]}}}}
+  if(N){if(k==='nname'){N.name=t.value;return}if(k==='nlg'){N.nm=t.value;return}if(k==='nev'){N.every=+t.value;return}if(k==='nql')N.ql=+t.value;else if(k==='ninj'){N.inj=t.checked;return}else if(k==='nt')N.t=+t.value;else if(k==='nown')N.own=t.value;return dynDraw()}
+  if(k==='file'){if(t.files[0])dynImport(t.files[0]);return}if(LG&&lgSetting(k,a,t))return;if(!D)return;
+  if(k==='fl'||k==='fp'){du[k]=t.value;du.n=40;du.sel=0}else if(k==='fs'){du.fs=+t.value;du.sel=0}else if(k==='st')du.st=t.value;else if(k==='pos')du.pos=t.value;else if(k==='auto')act2('auto',t.checked?1:0);
+  else if(k==='ac'||k==='pi')act2(k,+a,t.value);
   else if(k==='ql')D.ql=+t.value;else if(k==='diff'){SET.diff=+t.value;$('diff').value=t.value;$('diff').oninput()}else if(k==='wx'){D.wx=SKIES[t.value]?t.value:'auto';D.fc=null}else if(k==='inj')D.inj=t.checked;dynSave();dynDraw()}
-function dynEvents(){const e=$('dyn');e.addEventListener('click',v=>{const b=v.target.closest('[data-a]');if(b&&!b.disabled)dynDo(...b.dataset.a.split(':'))});e.addEventListener('change',dynChange);e.addEventListener('input',v=>{if(v.target.dataset.c==='nname')du.neu.name=v.target.value})}
+function dynEvents(){const e=$('dyn');e.addEventListener('click',v=>{const b=v.target.closest('[data-a]');if(b&&!b.disabled)dynDo(...b.dataset.a.split(':'))});e.addEventListener('change',dynChange);e.addEventListener('input',v=>{const c=v.target.dataset.c;if(c==='nname')du.neu.name=v.target.value;if(c==='nlg')du.neu.nm=v.target.value});
+  e.addEventListener('keydown',v=>{if(v.key!=='Enter')return;const c=v.target.dataset.c;if(c==='lgsay')dynDo('lgsay');if(c==='lgcode'||c==='lgkey')dynDo('lgjoin')});e.addEventListener('focusout',()=>{if(LG?.stale)setTimeout(()=>lgPaint(),60)})}
 /* ---- playing a Dynasty game in 3D ---- */
-function playDyn(){
-  const D=DY,g=myGame(D);if(!g||g.done||NET.role)return;const home=g.h===D.me,op=home?g.a:g.h,A=lineupOf(D,D.me,g),B=lineupOf(D,op,g);dynSave(true);
-  G.dyn={ql:D.ql,wx:D.wx||'auto',sky:forecast(),g,home,op,rat:[A,B].map(x=>({...x.o,...x.d,K:x.k,b:x.b}))};ME.team=0;MY=0;wearLooks(dLook(D.me),dLook(op),[!home,home],g.ne?-1:home?0:1);$('dyn').classList.add('hide');start();newGame(false);if(G.state!=='call')lock()}
+function playDyn(vs){ // vs: against another coach from the league, who is connected
+  const D=DY,g=myGame(D);if(!g||g.done||NET.role&&!vs)return;const home=g.h===D.me,op=home?g.a:g.h,A=lineupOf(D,D.me,g),B=lineupOf(D,op,g);dynSave(true);
+  G.dyn={ql:D.ql,wx:D.wx||'auto',sky:forecast(),g,home,op,rev:LG?LG.X.rev:0,vs:!!vs,rat:[A,B].map(x=>({...x.o,...x.d,K:x.k,b:x.b}))};ME.team=0;MY=0;wearLooks(dLook(D.me),dLook(op),[!home,home],g.ne?-1:home?0:1);$('dyn').classList.add('hide');if(LG){G.dyn.od=SET.diff;SET.diff=D.diff;LG.late=false;lgStat(vs?'h2h':'cpu')}start();newGame(false);if(vs){NET.live=true;sendLobby()}if(G.state!=='call')lock()}
 const dynPart=()=>clamp(((4-min(G.q,4))*qlen()+(G.q>4?0:G.clock))/(4*qlen()),0,1);
-function dynBook(){ // copy what happened on the field into the players' season stats
-  const r=G.dyn.rat,O=['pa','pc','py','ptd','pint','ra','ry','rtd','rc','cy','ctd','lg'],E=['tk','sk','int','fr'],n=chars.length/2,put=(p,s,ks)=>{if(!p)return;const o={};for(const k of ks)if(s[k])o[k]=s[k];addS(p,o)};
+const dynLines=()=>{const o=[];dynBook((p,x)=>o.push([p.i,x]));return o};
+function dynBook(add=addS){ // copy what happened on the field into the players' season stats
+  const r=G.dyn.rat,O=['pa','pc','py','ptd','pint','ra','ry','rtd','rc','cy','ctd','lg'],E=['tk','sk','int','fr'],n=chars.length/2,put=(p,s,ks)=>{if(!p)return;const o={};for(const k of ks)if(s[k])o[k]=s[k];add(p,o)};
   for(const [i,s] of Object.entries(G.st.p)){const t=+i<n?0:1,k=+i%n;put(r[t][OFF[k][0]],s,O);put(r[t][DEF[k][0]],s,E)}for(const t of [0,1])put(r[t].K,G.st.t[t],['fg','fga'])}
 function dynEnd(rest){ // the final whistle, or "simulate the rest"
-  const D=DY,y=G.dyn,g=y.g;if(g.done)return;dynBook();let [a,b]=G.score;let rot=0;if(rest){const q=simGame(D,g,{s:y.home?[a,b]:[b,a],part:dynPart(),ot:G.ot?{n:G.ot.n,turn:G.ot.turn,first:y.home?G.ot.first:1-G.ot.first}:null});[a,b]=y.home?[q.hs,q.as]:[q.as,q.hs];rot=q.ot}
+  if(LG)return lgEnd(rest);const D=DY,y=G.dyn,g=y.g;if(g.done)return;dynBook();let [a,b]=G.score;let rot=0;if(rest){const q=simGame(D,g,{s:y.home?[a,b]:[b,a],part:dynPart(),ot:G.ot?{n:G.ot.n,turn:G.ot.turn,first:y.home?G.ot.first:1-G.ot.first}:null});[a,b]=y.home?[q.hs,q.as]:[q.as,q.hs];rot=q.ot}
   bookGame(D,g,y.home?a:b,y.home?b:a,rest?rot:max(0,G.q-4));dynSave(true);return[a,b]}
-function dynBack(){G.dyn=null;useMatch();setSky(...pickSky());newGame(true);hideCall();$('hud').classList.add('hide');$('menu').classList.add('hide');paused=true;$('dyn').classList.remove('hide');du.tab='home';dynColors();dynDraw(true)}
-function dynSimRest(){if(!G.dyn)return;const s=dynEnd(true);unlock();dynBack();du.msg=`Your staff finished the game: ${s[0]} to ${s[1]}.`;dynDraw(true)}
+function dynBack(){if(G.dyn?.od!==undefined)SET.diff=G.dyn.od;G.dyn=null;useMatch();setSky(...pickSky());newGame(true);hideCall();$('hud').classList.add('hide');$('menu').classList.add('hide');paused=true;$('dyn').classList.remove('hide');du.tab='home';if(LG){lgStat('here');if(LG.note){du.msg=LG.note;LG.note=''}}dynColors();dynDraw(true)}
+function dynSimRest(){if(!G.dyn)return;const s=dynEnd(true);unlock();dynBack();du.msg=s?`Your staff finished the game: ${s[0]} to ${s[1]}.`:'The league moved on while you were playing, so this game was not counted.';dynDraw(true)}
 /* how a rating changes a body: 70 is average, 99 is a monster */
 const ratF=x=>clamp((x-70)/30,-1.2,1.15);
 function rate(c,r){c.man=null;c.skl=0;const y=G.dyn;if(!y||G.attract&&!y.test)return;const R=y.rat[c.team],p=R[r];if(!p)return;const b=R.b,on=OFF.some(o=>o[0]===r)?b.o:b.d;c.man=p;c.spd*=1+.05*ratF(p.a[0]);c.pow*=1+.17*ratF(p.a[1]+on*.8);c.hands*=1+.13*ratF(p.a[2]);c.end*=1+.2*ratF(p.a[3]+b.s);c.skl=ratF(p.a[4]+on)}
@@ -2256,7 +2471,76 @@ function panelPad(now,old){
   const e=['dyn','maker'].map($).find(x=>x&&!x.classList.contains('hide'));if(!e)return false;const hit=k=>now[k]&&!old[k];pad.nav2=(pad.nav2||0)-1/60;let dx=now.B15?1:now.B14?-1:abs(pad.lx)>.6?sign(pad.lx):0,dy=now.B13?1:now.B12?-1:abs(pad.ly)>.6?sign(pad.ly):0;
   if(abs(pad.ry)>.2)e.scrollTop+=pad.ry*14;if(!dx&&!dy)pad.nav2=0;else if(pad.nav2<=0){pad.nav2=.2;const F=[...e.querySelectorAll('button:not(:disabled),select,input')].filter(q=>q.offsetParent),a=document.activeElement,cur=F.includes(a)?a.getBoundingClientRect():null;if(!cur)F[0]?.focus();else{let b=null,bs=1e9;for(const q of F){if(q===a)continue;const r=q.getBoundingClientRect(),x=(r.left+r.right-cur.left-cur.right)/2,y=(r.top+r.bottom-cur.top-cur.bottom)/2,m=x*dx+y*dy;if(m<4)continue;const s=m+abs(dx?y:x)*2.4;if(s<bs){bs=s;b=q}}if(b){b.focus();b.scrollIntoView({block:'nearest'})}}}
   const a=document.activeElement;if(hit('B0')&&a&&e.contains(a)){if(a.tagName==='SELECT'){let i=a.selectedIndex;do i=(i+1)%a.options.length;while(a.options[i].disabled&&i!==a.selectedIndex);a.selectedIndex=i;a.dispatchEvent(new Event('change',{bubbles:true}))}else a.click()}
-  if(e.id==='dyn'&&DY){if(hit('B1')){if(du.man)dynDo('mback');else if(du.team>=0)dynDo('tback');else dynDo('tab','home')}const s=hit('B5')?1:hit('B4')?-1:0;if(s){const i=TABS.findIndex(t=>t[0]===du.tab);dynDo('tab',TABS[(i+s+TABS.length)%TABS.length][0])}}return true}
+  if(e.id==='dyn'&&DY&&DY.me>=0){if(hit('B1')){if(du.man)dynDo('mback');else if(du.team>=0)dynDo('tback');else dynDo('tab','home')}const s=hit('B5')?1:hit('B4')?-1:0;if(s){const Q=TABS(),i=Q.findIndex(t=>t[0]===du.tab);dynDo('tab',Q[(i+s+Q.length)%Q.length][0])}}return true}
+
+/* ---------- Online Dynasty: screens ---------- */
+const EVERY=[[0,'No limit'],[12,'12 hours'],[24,'1 day'],[48,'2 days'],[72,'3 days'],[168,'1 week']],spell=ms=>{const m=max(1,Math.round(ms/6e4)),h=floor(m/60),d=floor(h/24);return d?`${cnt(d,'day')}${h%24?' '+cnt(h%24,'hour'):''}`:h?cnt(h,'hour'):cnt(m,'minute')};
+/* the same weather for everybody, worked out from the week itself */
+function lgSky(D){const g=myGame(D);return seeded(hash32(LG.X.lid+D.yr+'-'+D.wk+(g?'-'+g.h:'')),()=>{skyR=dr;try{return pickSky(D.wx||'auto','auto',D.wk/14)}finally{skyR=random}})}
+/* redraw after news from the others, but never while somebody has a menu open */
+function lgPaint(top){if(!LG||$('dyn').classList.contains('hide'))return;if(document.activeElement?.tagName==='SELECT'&&$('dyn').contains(document.activeElement)&&!top){LG.stale=true;return}LG.stale=false;const m=LG.note;if(m){LG.note='';du.msg=m}dynDraw(!!m&&top)}
+const lgUnread=()=>LG&&LG.X.chat.some(c=>c[2]!==LG.me&&c[1]>(LG.read||0));
+/* on the first Dynasty screen */
+function lgStart(){const L=lgList();return`<h2 class="sec">Online leagues</h2><p>Up to 32 coaches share one league. Everybody runs a school, you play each other when the schedule says so, and you fight over the same recruits.</p>${inPage?'<p>Online leagues can’t run inside Claude. Use the website or the downloaded copy.</p>':`<div class="g3">${L.map(q=>{const s=q.s,T=s&&(s.lk?cleanLook(s.lk):LEAGUE[s.t]?.[2]);return card(esc(cleanLgName(q.nm)||'League'),`${T?`<div class="row"><img class="lg" alt="" style="width:56px;height:56px" src="${logoURL(T,T.h,96)}"><div><b>Coach ${esc(cleanName(s.n))}</b><br>${esc(T.c+' '+T.n)}<br>Year ${s.yr|0}, ${esc(String(s.wk)).toLowerCase()}, ${s.w|0}-${s.l|0}</div></div>`:''}<div class="btns">${btn('lgopen:'+q.lid,'Open')}${btn('lgdel:'+q.lid,'Delete','alt')}</div>`)}).join('')}
+  ${card('Start a league','<p>You become the commissioner: you make the rules, invite people and move the weeks along.</p>'+btn('lgnew','Create a league'))}
+  ${card('Join a league',`<label class="fl">League code<input class="txt" data-c="lgcode" maxlength="8" value="${esc(du.lgj||'')}" placeholder="ABC123" autocomplete="off"></label>${du.lgkey?`<label class="fl">Your personal key<input class="txt" data-c="lgkey" maxlength="16" value="${esc(du.lgk||'')}" autocomplete="off"></label>`:''}<div class="btns">${btn('lgjoin','Join')}${btn('lgkeyon',du.lgkey?'I’m new here':'I’m already in it, on another computer','alt sm')}</div>`)}</div>`}`}
+/* while the league is loading, or when you still need a school */
+function lgFront(){const N=du.neu,X=LG.X;if(!X)return`<header class="dh plain"><div><h1>Online league</h1></div>${btn('lgx','Cancel','alt')}</header>${card('Looking for the league',`<p>Searching for somebody from league <b>${esc(LG.join)}</b> who has it open.</p>`)}`;
+  if(X.cfg.out[LG.me])return`<header class="dh plain"><div><h1>${esc(X.cfg.nm)}</h1></div>${btn('switch','Back','alt')}</header>${card('You are not in this league any more','<p>The commissioner took you off the list of coaches. You can ask to come back and join again as a new coach.</p><div class="btns">'+btn('lgagain','Join again')+btn('lgquit','Remove this league from my list','alt')+'</div>')}`;
+  if(!N){const T=new Set(lgCoaches().map(c=>c.t)),f=DY.T.filter(t=>!T.has(t.i)).sort((a,b)=>b.pr-a.pr);du.neu={lg:'join',name:X.mem[LG.me]?.n||ME.name||'',ar:X.mem[LG.me]?.ar||0,t:f[floor(f.length/2)]?.i??0,own:''}}return dynNew(du.neu)}
+function lgGoNew(N){if(N.lg==='join'&&(lgCoachOf(N.t)&&lgCoachOf(N.t).id!==LG.me)){du.msg='Somebody just took that school. Pick another one.';return dynDraw(true)}
+  const o={n:cleanName(N.name)||'Coach',ar:N.ar,t:N.t,look:N.own?cleanLook(lookOf(N.own)):null};du.neu=null;du.tab='home';if(N.lg==='join'){lgSeat(o);if(RM.st==='off')roomOpen()}else lgCreate({...o,nm:N.nm||`${o.n}’s league`.replace('’',"'"),every:N.every,set:{ql:N.ql,inj:N.inj,diff:SET.diff,wx:'auto',xpm:1,jobs:1,fire:1}});
+  du.msg=N.lg==='join'?`Welcome, Coach ${DY.co.n}.`:'Your league is ready. Invite people from the League page.';dynColors();dynDraw(true)}
+/* the buttons at the top of the page */
+function lgGo(g){const r=lgReady(LG.me),D=DY;if(LG.wait)return`<p>${esc(LG.wait)}…</p>${btn('lgstop','Cancel','alt')}`;if(LG.ask)return`<p>Waiting for Coach ${esc(lgName(LG.ask.id))} to say yes…</p>${btn('lgstop','Cancel','alt')}`;
+  if(g&&!g.done){const c=lgCoachOf(g.h===D.me?g.a:g.h);if(c){const s=lgStatus(c.id);if(s==='h2h'&&LG.mate===c.id)return btn('lgback:'+c.id,`Get back in the game with Coach ${esc(c.n)}`,'big');return btn('lgask:'+c.id,`Play Coach ${esc(c.n)}`,'big',s==='here'?'':'disabled')+(s==='here'?'':`<small class="onme">${s?'Busy right now':'Not online right now'}</small>`)+btn('lgready',r?'Ready':'I’m ready','alt',`aria-pressed="${r}"`)}return btn('play','Play game','big')+btn('sim','Simulate','alt')}
+  return btn('lgready',r?'Ready. Press to undo':'I’m ready',r?'alt':'big',`aria-pressed="${r}"`)}
+/* the line under the tabs that says where the league stands */
+function lgStrip(){const X=LG.X,{C,ready,busy}=lgEveryone(),on=C.filter(c=>c.id!==LG.me&&lgStatus(c.id)),w=C.filter(c=>!lgReady(c.id)),a=LG.asked;
+  return`${LG.warn?`<p class="dmsg warn">${esc(LG.warn)}</p>`:''}${a?`<div class="dmsg askq" role="status"><span>Coach ${esc(lgName(a.id))} wants to play your game now.</span>${btn('lgyes','Let’s play')}${btn('lgno','Not now','alt')}</div>`:''}<div class="lgs"><span class="${RM.st==='on'?'onl':''}">${RM.st==='on'?on.length?`${on.map(c=>esc(c.n)).join(', ')} ${on.length===1?'is':'are'} here too`:'Nobody else is here right now':RM.st==='off'?'Offline':'Connecting…'}</span><span>${ready.length} of ${cnt(C.length,'coach','coaches')} ready</span>${X.cfg.due?`<span>${X.cfg.due>Date.now()?spell(X.cfg.due-Date.now())+' left':'Time is up'}</span>`:''}${LG.count?`<b>Next week in ${LG.count}</b>`:''}${lgBoss()?btn('lgadv',LG.sure?`${w.length===1?esc(w[0].n)+' isn’t':w.length+' coaches aren’t'} ready. Go anyway?`:lgNext(),'sm'):''}</div>`}
+const lgNext=()=>{const w=DY.wk;return w===0?'Start the season':w<10?`Go to week ${w+1}`:w===21?`Start year ${DY.yr+1}`:'Go to '+['conference titles','the playoffs and bowls','the semifinals','the Golden Bowl','the awards','job offers','transfers','round 2','round 3','signing day','training'][w-10]};
+/* the League page */
+function dLeague(){const X=LG.X,D=DY,boss=lgBoss(),com=X.cfg.com===LG.me,{C}=lgEveryone(),wk=(D.wk>=1&&D.wk<=14?D.S[D.wk]||[]:[]).filter(g=>g&&(lgCoachOf(g.h)||lgCoachOf(g.a)));LG.read=X.chat.at(-1)?.[1]||0;
+  const st=c=>{const s=lgStatus(c.id),g=wk.find(g=>g.h===c.t||g.a===c.t);return s==='cpu'||s==='h2h'?'Playing now':lgReady(c.id)?X.cfg.pilot[c.id]?'Autopilot':'Ready':g?g.done?'Game done':'Has a game to play':'Not ready'};
+  const row=c=>{const T=D.T[c.t],me=c.id===LG.me,role=X.cfg.com===c.id?'commissioner':X.cfg.co[c.id]?'helper':'';return`<tr class="${me?'on':''}"><td><i class="pt ${lgStatus(c.id)?'in':''}" title="${lgStatus(c.id)?'Online':'Offline'}"></i><b>${esc(c.n)}</b>${role?` <small>${role}</small>`:''}</td><td>${rkTag(c.t)}<button class="tl" data-a="team:${c.t}">${badge(c.t,22)}${esc(dName(c.t))}</button></td><td>${rec1(T)}</td><td class="${lgReady(c.id)?'up':''}">${st(c)}</td>${boss?`<td>${btn('lgmem:'+c.id,LG.man===c.id?'Close':'Manage','alt sm')}</td>`:''}</tr>`},manage=c=>`<div class="man"><b>${esc(c.n)}</b><div class="btns">${btn('lgpilot:'+c.id,X.cfg.pilot[c.id]?'Turn autopilot off':'Put on autopilot','alt sm')}${com&&c.id!==LG.me?btn('lgco:'+c.id,X.cfg.co[c.id]?'Stop being a helper':'Make a helper','alt sm')+btn('lgcom:'+c.id,LG.sure2==='com'+c.id?'Press again to hand over the league':'Make commissioner','alt sm'):''}${c.id===LG.me||X.cfg.com===c.id?'':btn('lgout:'+c.id,LG.sure2==='out'+c.id?'Press again to remove '+esc(c.n):'Remove from the league','alt sm')}</div><small>On autopilot, the staff recruits, plays the games and is always ready.${com&&c.id!==LG.me?' A helper can do everything you can, except hand over the league.':''}</small></div>`;
+  const gm=g=>{const a=lgCoachOf(g.a),h=lgCoachOf(g.h),k=lgKeyOf(g);return`${gameLine(g)}${boss&&LG.fixOn?`<li class="fix">${btn('lgfix:'+k+':a',`${esc(dName(g.a))} win`,'alt sm')}${btn('lgfix:'+k+':h',`${esc(dName(g.h))} win`,'alt sm')}${g.done?btn('lgfix:'+k+':v','Play it again','alt sm'):''}</li>`:''}`};
+  const chat=X.chat.map(c=>`<li class="${c[2]===LG.me?'me':''}"><b>${esc(lgName(c[2]))}</b> <small>${new Date(c[1]).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}</small><br>${esc(c[3])}</li>`).join('');
+  return`<div class="g2m"><div class="col">${card(esc(X.cfg.nm),table(['Coach','School','Record','This week',...(boss?['']:[])],C.map(row))+(boss&&C.find(c=>c.id===LG.man)?manage(C.find(c=>c.id===LG.man)):''))}${wk.length?card('Your league’s games this week',`<ul class="gm">${wk.map(gm).join('')}</ul>${boss?`<div class="btns">${btn('lgfixon',LG.fixOn?'Done':'Change a result','alt sm')}</div>`:''}`):''}${boss?lgRules():''}</div>
+  <div class="col">${card('Invite people',`<p class="code">${esc(X.code)}</p><p>Send this code or the link. Somebody from the league has to have it open while the new person joins.</p><div class="btns">${btn('lgcopy','Copy the link','alt')}</div>`)}${card('Chat',`<ul class="chat" id="lgchat">${chat||'<li>No messages yet.</li>'}</ul><div class="row say"><input class="txt" data-c="lgsay" maxlength="140" placeholder="Say something" aria-label="Message">${btn('lgsay','Send')}</div>`)}</div></div>`}
+function lgRules(){const c=LG.X.cfg,s=c.set,op=(v,L)=>L.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('');return card('Commissioner',`<div class="g2 tight"><div><label class="fl">League name<input class="txt" data-c="lg:nm" maxlength="24" value="${esc(c.nm)}"></label><label class="fl">Time for each week<select data-c="lg:every">${op(c.every,EVERY)}</select></label><label class="ck"><input type="checkbox" data-c="lg:auto" ${c.auto?'checked':''}> Move on by itself when everybody is ready</label><label class="ck"><input type="checkbox" data-c="lg:jobs" ${s.jobs?'checked':''}> Coaches can change schools</label><label class="ck"><input type="checkbox" data-c="lg:fire" ${s.fire?'checked':''}> Coaches can be fired</label><label class="ck"><input type="checkbox" data-c="lg:inj" ${s.inj?'checked':''}> Players can get hurt</label></div>
+  <div><label class="fl">Quarter length<select data-c="lg:ql">${op(s.ql,[1,2,3,5].map(m=>[m,cnt(m,'minute')]))}</select></label><label class="fl">How good computer teams are<select data-c="lg:diff">${op(s.diff,[[0,'Rookie'],[1,'Pro'],[2,'Legend']])}</select></label><label class="fl">Weather<select data-c="lg:wx">${op(s.wx,[['auto','Changes every week'],...Object.entries(SKIES).map(([k,q])=>[k,'Always '+q.n.toLowerCase()])])}</select></label><label class="fl">How fast coaches learn<select data-c="lg:xpm">${op(s.xpm,[[1,'Normal'],[1.25,'Faster'],[1.5,'Fastest']])}</select></label></div></div>
+  <p>${c.every?'When time is up, the week ends as soon as you are ready, even if others are not. ':''}Games nobody has played are simulated when the week ends.</p>${LG.prev&&LG.undoRev===LG.X.rev?btn('lgundo','Undo the last week','alt'):''}`)}
+function lgMore(){const X=LG.X,com=X.cfg.com===LG.me;return`<div class="g2">${card('Playing on another computer',`<p>Open the league there with the code <b>${esc(X.code)}</b> and this personal key. Keep it to yourself: whoever has it can coach your team.</p><p class="code sm">${LG.show?esc(LG.key):'••••••••••'}</p>${btn('lgshow',LG.show?'Hide the key':'Show the key','alt')}`)}
+  ${card('How saving works','<p>The league is kept in the browser of every member. You can recruit and play computer teams when nobody else is around. Your changes reach the others the next time you both have the league open.</p><div class="btns">'+btn('switch','Switch career','alt')+btn('close','Back to the menu','alt')+'</div>')}
+  ${card('Leave the league',com&&lgCoaches().length>1?'<p>Make somebody else the commissioner first, on the League page.</p>':`<p>The computer takes over your team.</p>${btn('lgleave',LG.sure2==='leave'?'Press again to leave':'Leave the league','alt')}`)}</div>`}
+/* buttons that only exist in a league. Returns true when the press has been dealt with */
+function lgBtn(a,x,y){const X=LG.X,sure=k=>LG.sure2===k?(LG.sure2='',true):(LG.sure2=k,dynDraw(),false),done=()=>{dynDraw();return true};
+  if(a==='lgx'){lgClose();dynDraw(true);return true}if(!X)return false;
+  switch(a){
+    case'lgready':lgCard({rd:X.mem[LG.me].rd===X.rev?0:X.rev});return done();
+    case'lgadv':{const {C,ready,busy}=lgEveryone();if(busy.length&&!LG.sure){LG.sure=1;du.msg=`${busy.map(c=>c.n).join(', ')} ${busy.length===1?'is':'are'} playing right now. If you go on, that game is simulated instead.`;return done()}if(ready.length<C.length&&!LG.sure){LG.sure=1;setTimeout(()=>{if(LG){LG.sure=0;lgPaint()}},6000);return done()}lgAdvance();du.tab=du.tab==='league'?'league':'home';dynDraw(true);return true}
+    case'lgundo':lgUndo();du.msg='The last week has been undone.';return done();
+    case'lgask':h2hAsk(x);return true;case'lgback':if(lgTell(x,{k:'back'}))LG.wait='Connecting to Coach '+lgName(x);return done();case'lgyes':h2hYes();return true;case'lgno':if(LG.asked)lgTell(LG.asked.id,{k:'no'});LG.asked=null;return done();
+    case'lgstop':if(LG.ask)lgTell(LG.ask.id,{k:'stop'});LG.ask=null;LG.wait='';if(NET.role)closeNet();return done();
+    case'lgsay':{const e=$('dynb0').querySelector('[data-c=lgsay]');if(e?.value.trim()){lgChat(e.value);e.value=''}return done()}
+    case'lgcopy':{const u=onSite?location.origin+location.pathname+'?league='+X.code:X.code;navigator.clipboard?.writeText(u).then(()=>{du.msg='Copied. Paste it to your friends.';dynDraw()}).catch(()=>{du.msg='Send them this code: '+X.code;dynDraw()});return true}
+    case'lgmem':LG.man=LG.man===x?'':x;LG.sure2='';return done();case'lgfixon':LG.fixOn=!LG.fixOn;return done();
+    case'lgpilot':lgRule(c=>{c.pilot[x]?delete c.pilot[x]:c.pilot[x]=1});return done();case'lgco':if(X.cfg.com===LG.me)lgRule(c=>{c.co[x]?delete c.co[x]:c.co[x]=1});return done();
+    case'lgcom':if(X.cfg.com===LG.me&&sure('com'+x)){lgRule(c=>{c.co[LG.me]=1;delete c.co[x];c.com=x});du.msg=`Coach ${lgName(x)} is the commissioner now. You are a helper.`;dynDraw()}return true;
+    case'lgout':if(x!==X.cfg.com&&x!==LG.me&&lgBoss()&&sure('out'+x)){const n=lgName(x);lgRule(c=>{c.out[x]=1;delete c.co[x];delete c.pilot[x]});LG.man='';du.msg=`Coach ${n} is out. The computer takes over the team when the week ends.`;dynDraw()}return true;
+    case'lgfix':{if(!lgBoss())return true;const [w,h,aw]=x.split('-').map(Number),g=(DY.S[w]||[]).find(g=>g.h===h&&g.a===aw);if(g&&w===DY.wk){const o={o:1};if(y==='v')lgPost(0,0,0,[],g,{o:1,void:1});else lgPost(y==='h'?14:0,y==='a'?14:0,0,[],g,o)}return done()}
+    case'lgshow':LG.show=!LG.show;return done();
+    case'lgleave':{if(!sure('leave'))return true;const l=X.lid,solo=lgCoaches().length<2;if(!solo)lgCard({x:1});setTimeout(()=>{lgClose();lgForget(l);dynDraw(true)},solo?0:500);return true}
+    case'lgquit':{const l=X.lid;lgClose();lgForget(l);dynDraw(true);return true}case'lgagain':LG.me=lgId();LG.key=lgId(10);lgRebuild();return done();
+    case'sim':{const g=myGame(DY);if(!g||g.done||lgCoachOf(g.h===DY.me?g.a:g.h))return true;lgSim();du.tab='home';return done()}
+    case'play':{const g=myGame(DY);if(g&&!g.done&&!lgCoachOf(g.h===DY.me?g.a:g.h))playDyn();return true}
+    case'want':lgDo('want',+x);return done();case'adv':case'job':case'file':case'load':case'del':case'new':return true}
+  return false}
+function lgSetting(k,a,t){if(k!=='lg')return k==='lgsay'||k==='lgcode'||k==='lgkey';const n=v=>+v;lgRule(c=>{const s=c.set;if(a==='nm')c.nm=cleanLgName(t.value)||c.nm;else if(a==='every'){c.every=n(t.value);c.due=c.every?Date.now()+c.every*36e5:0}else if(a==='auto')c.auto=t.checked?1:0;else if(['jobs','fire'].includes(a))s[a]=t.checked?1:0;else if(a==='inj')s.inj=t.checked;else if(a==='wx')s.wx=SKIES[t.value]?t.value:'auto';else if(['ql','diff','xpm'].includes(a))s[a]=n(t.value)});dynDraw();return true}
+/* the final whistle in a league game */
+function lgEnd(rest){const y=G.dyn,[a,b]=G.score,g=myGame(DY);if(LG.late||y.rev!==LG.X.rev||!g||g.done||g.h!==y.g.h||g.a!==y.g.a){LG.late=false;LG.note='The league moved on while you were playing, so this game was not counted.';return rest?null:[a,b]}
+  const L=dynLines();if(rest){const r=lgSim({s:y.home?[a,b]:[b,a],part:dynPart(),ot:G.ot?{n:G.ot.n,turn:G.ot.turn,first:y.home?G.ot.first:1-G.ot.first}:null},L);return r?y.home?[r.hs,r.as]:[r.as,r.hs]:null}
+  lgPost(y.home?a:b,y.home?b:a,max(0,G.q-4),L,g);return[a,b]}
 
 /* ---------- 9 input ----------
    Every action has one keyboard/mouse button and one controller button. Both can be changed in the menu.
@@ -2468,13 +2752,14 @@ addEventListener('keydown',e=>{const c=alias(e.code);
 $('plays').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)};
 $('flipb').onclick=()=>{$('flipb').blur();flipPlay()};
 $('pos').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){G[G.poss===MY?'posO':'posD']=b.dataset.p;drawPos();posSet()}};
-function openMenu(t,p,canResume){paused=true;$('simrest').classList.toggle('hide',!(G.dyn&&canResume));$('dynb').classList.toggle('hide',!!(canResume||NET.role||G.dyn));showStats(false);$('menu').classList.remove('hide');$('mt').textContent=t;$('mp').textContent=p;$('go').textContent=canResume?'Resume':'Play';const host=NET.role==='host';$('again').classList.toggle('hide',!canResume||GUEST);$('again').textContent=host?'Back to lobby':G.dyn?'Leave game':'New game';$('leave').classList.toggle('hide',!NET.role);if(host&&!canResume)$('go').textContent='Back to lobby';$('go').dataset.r=canResume?1:'';$('go').focus()}
+function openMenu(t,p,canResume){paused=true;$('simrest').classList.toggle('hide',!(G.dyn&&canResume&&!NET.lg));$('dynb').classList.toggle('hide',!!(canResume||NET.role||G.dyn));showStats(false);$('menu').classList.remove('hide');$('mt').textContent=t;$('mp').textContent=p;$('go').textContent=canResume?'Resume':'Play';const host=NET.role==='host';$('again').classList.toggle('hide',!canResume||GUEST);$('again').textContent=host&&!NET.lg?'Back to lobby':G.dyn?'Leave game':'New game';$('leave').textContent=NET.lg?'Leave game':'Leave lobby';$('leave').classList.toggle('hide',!NET.role||!!NET.lg&&(host||!canResume));if(host&&!canResume&&!NET.lg)$('go').textContent='Back to lobby';$('go').dataset.r=canResume?1:'';$('go').focus()}
 function pause(){if(paused||G.attract||G.state==='over')return;G.charge=-1;letGo();openMenu('Paused',GUEST?'The game keeps going while you are in here.':SEATS.length?'Everyone is paused while you are in here.':'Tweak the sliders below. Physics changes apply right away.',true);unlock()}
 function start(){listen=null;$('menu').classList.add('hide');paused=false;sfx.init();document.activeElement?.blur()}
-$('go').onclick=()=>{if(!$('lobby').classList.contains('hide'))return;const r=$('go').dataset.r;if(NET.role==='guest'){if(GUEST&&G.state!=='over'){start();if(G.state!=='call')lock()}return}if(NET.role==='host'&&!r)return backToLobby();if(G.dyn&&!r)return dynBack();start();if(!r)newGame(false);if(G.state!=='call')lock()};
+$('go').onclick=()=>{if(!$('lobby').classList.contains('hide'))return;const r=$('go').dataset.r;if(NET.lg&&!r)return lgHooks.over();if(NET.role==='guest'){if(GUEST&&G.state!=='over'){start();if(G.state!=='call')lock()}return}if(NET.role==='host'&&!r)return backToLobby();if(G.dyn&&!r)return dynBack();start();if(!r)newGame(false);if(G.state!=='call')lock()};
 $('simrest').onclick=dynSimRest;$('dynb').onclick=openDyn;
-$('again').onclick=()=>{if(NET.role==='host')return backToLobby();if(G.dyn){unlock();dynBack();du.msg='You left the game early, so it has not been counted. Play it again or simulate it.';return dynDraw(true)}start();newGame(false);lock()};
-$('leave').onclick=()=>{closeNet();useMatch();GUEST=false;NET.nums=null;hideCall();newGame(true);openMenu(TITLE,intro(),false);say('')};
+const lgLeave=()=>{unlock();const gu=NET.role==='guest';lgHooks.over();du.msg=gu?'You left the game. The other coach plays on against the computer, and the result will count. You can still get back in.':'You left the game, so it has not been counted. You can play it again.';dynDraw(true)};
+$('again').onclick=()=>{if(NET.lg)return lgLeave();if(NET.role==='host')return backToLobby();if(G.dyn){unlock();dynBack();du.msg='You left the game early, so it has not been counted. Play it again or simulate it.';return dynDraw(true)}start();newGame(false);lock()};
+$('leave').onclick=()=>{if(NET.lg)return lgLeave();closeNet();useMatch();GUEST=false;NET.nums=null;hideCall();newGame(true);openMenu(TITLE,intro(),false);say('')};
 const TITLE=$('mt').textContent;
 const pct=k=>{const o=document.querySelector(`output[for=${k}]`);if(o)o.textContent=SET[k]>0?Math.round(SET[k]*100)+'%':'Off'};
 for(const k in SET)if(k==='vol'||/^s[A-Z]/.test(k)){pct(k);$(k).addEventListener('change',()=>sfx.sample(k))}
@@ -2576,7 +2861,7 @@ for(const n of ['thud','oof','whistle','hut','whoosh','cheer','crowd']){const f=
    Everyone has a "seat": who they control, their aim, their buttons, their vote. The host's own seat lives in the
    ordinary variables (G.me, look, act...); each guest's seat is swapped in by withSeat() while his input is handled,
    so the same code serves everybody. CUR is the guest being served (null = the person at this computer) and MY his team. */
-const NETV=9,SEATK=['me','ph','charge','auto','stick','holdT','kt','callBall','posO','posD','mouseMove','swT','flipP','keepOn'];
+const NETV=10,SEATK=['me','ph','charge','auto','stick','holdT','kt','callBall','posO','posD','mouseMove','swT','flipP','keepOn'];
 const MAXP=22,VOTE_T=20;
 const freshSeat=()=>({me:-1,ph:null,charge:-1,auto:false,stick:[0,0],holdT:0,kt:0,callBall:0,posO:'QB',posD:'MLB',mouseMove:0,swT:-9,flipP:false});
 function swapSeat(s){for(const k of SEATK)[G[k],s.g[k]]=[s.g[k],G[k]];for(const k of ['yaw','pitch'])[look[k],s.look[k]]=[s.look[k],look[k]];for(const k of ['use','lx','ly'])[pad[k],s.pad[k]]=[s.pad[k],pad[k]];const a=act;act=s.act;s.act=a}
@@ -2663,11 +2948,11 @@ function backToLobby(){if(NET.role!=='host')return;clearInterval(backI);NET.live
 /* --- connections --- */
 const STATES=['menu','call','pre','live','dead','over','wait'],BST=['dead','spot','tee','snap','held','pass','loose','dead2'],BODY=6+NP*3+6;
 const say=t=>{$('nst').textContent=t};
-const VERSION='20261224180517',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
+const VERSION='20261224185021',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
 const inPage=!!self.claude||(()=>{try{return self.top!==self&&!self.WB_TEST}catch{return true}})();
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');
 function dropLink(L){for(const k of ['main','fast'])try{L?.[k]?.close()}catch{}}
-function closeNet(){const p=NET.peer,L=[NET.link,...SEATS];SEATS.length=0;Object.assign(NET,{role:'',peer:null,link:null,live:false,snaps:[],roles:'',ctl:{},roster:[],code:'',lastRes:null});L.forEach(dropLink);try{p?.destroy()}catch{};ME.team=0;MY=0;$('net').textContent=''}
+function closeNet(){const p=NET.peer,L=[NET.link,...SEATS];SEATS.length=0;Object.assign(NET,{role:'',peer:null,link:null,live:false,snaps:[],roles:'',ctl:{},roster:[],code:'',lastRes:null,lg:null,dn:null});L.forEach(dropLink);try{p?.destroy()}catch{};ME.team=0;MY=0;$('net').textContent=''}
 function netErr(e){const t=e?.type||'';return t==='peer-unavailable'?'No game found with that code. Check the code; the host has to keep the game open.':t==='browser-incompatible'?'This browser does not support online play. Use Chrome, Edge or Firefox.':'Could not reach the matchmaking service. Check the internet connection and try again.'}
 /* Two channels per person: "main" always arrives (buttons, sounds, messages). "fast" carries positions and may lose some:
    an old position is worthless, so nothing is ever re-sent and nothing can pile up. */
@@ -2685,12 +2970,12 @@ setInterval(async()=>{try{const st=await NET.link?.main?.peerConnection?.getStat
 // a few extra address-finding servers make a direct connection more likely; the relays are the fallback
 const ICE={config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'}};
 /* --- hosting --- */
-function hostGame(tries=0){
-  closeNet();if(!self.Peer)return say('Online play could not load. Check the internet connection and reload.');
+function hostGame(tries=0,lg=null){
+  closeNet();NET.lg=lg;if(!self.Peer)return say('Online play could not load. Check the internet connection and reload.');
   NET.role='host';ME.team=-1;const code=newCode();say('Setting up…');const p=NET.peer=new Peer('wobblebowl4-'+code,self.PEER_OPTS||ICE);
-  p.on('open',()=>{if(NET.peer!==p)return;if(!NET.code){NET.code=code;say('');showLobby()}});
+  p.on('open',()=>{if(NET.peer!==p)return;if(!NET.code){NET.code=code;say('');if(NET.lg)lgHooks.code(code);else showLobby()}});
   p.on('disconnected',()=>{if(NET.peer===p&&!p.destroyed)setTimeout(()=>{try{p.reconnect()}catch{}},1500)});
-  p.on('error',e=>{if(e.type==='unavailable-id'&&tries<4)return hostGame(tries+1);if(!NET.code){closeNet();say(netErr(e))}});
+  p.on('error',e=>{if(e.type==='unavailable-id'&&tries<4)return hostGame(tries+1,NET.lg);if(!NET.code){if(NET.lg)return h2hFail(netErr(e));closeNet();say(netErr(e))}});
   p.on('connection',c=>{if(c.label!=='main')return c.close();
     const s={id:0,name:'',team:-1,main:c,fast:null,heard:performance.now(),ping:0,fps:0,yc:0,evq:[],roles:'',g:freshSeat(),look:{yaw:0,pitch:0},pad:{use:false,lx:0,ly:0},act:{}};
     c.on('open',()=>openFast(s,c,m=>{if(m.k==='i')fromGuest(s,m)},()=>{}));
@@ -2700,11 +2985,11 @@ function guestLeft(s){const k=SEATS.indexOf(s);if(k<0)return;SEATS.splice(k,1);d
 const num=(v,a,b)=>Number.isFinite(v)?clamp(v,a,b):0,OKID=new Set([...ACTS.map(a=>a[0]),'rsu']);
 function uniqueName(n,s){n=cleanName(n)||'Player '+(s.id+1);const T=new Set([ME.name||'Host',...SEATS.filter(q=>q!==s).map(q=>q.name)]);let k=2,m=n;while(T.has(m))m=n.slice(0,11)+' '+k++;return m}
 function fromGuest(s,m){
-  if(m.k==='hi'){if(SEATS.includes(s))return;const no=k=>{sendTo(s,{k});setTimeout(()=>dropLink(s),500)};if(m.v!==NETV)return no('ver');if(SEATS.length+1>=MAXP)return no('full');
+  if(m.k==='hi'){if(SEATS.includes(s))return;const no=k=>{sendTo(s,{k});setTimeout(()=>dropLink(s),500)};if(m.v!==NETV)return no('ver');if(SEATS.length+1>=MAXP||NET.lg&&(m.lg!==NET.lg.op||SEATS.length))return no('full');
     s.id=NET.nextId++;s.name=uniqueName(m.n,s);if(NET.live){const P=everyone(),t=smallerTeam();s.team=t}SEATS.push(s);
     if(NET.live){const [o,d]=freePos(s.id,s.team);s.g.posO=o;s.g.posD=d;const P=everyone().length;if(P>chars.length){SEATS.pop();return no('full')}sendSetup(s);banner(`${esc(s.name)} joined`,TEAMS[s.team],2);if(G.state==='call'){lineup();shareVotes()}
       else{const want=[...(s.team===G.poss?WANT[0]:WANT[1])],c=want.map(r=>chars.find(c=>c.team===s.team&&c.role===r&&!isHuman(c.i))).find(Boolean)||chars.find(c=>c.team===s.team&&!isHuman(c.i));if(c)withSeat(s,()=>{setMe(c.i,true);G.auto=true})}}
-    sendLobby();return}
+    sendLobby();if(NET.lg&&!NET.live)lgHooks.start(s);return}
   if(!SEATS.includes(s))return;
   if(m.k==='name'){s.name=uniqueName(m.n,s);return sendLobby()}
   if(m.k==='team'){if(!NET.live&&[-1,0,1].includes(m.t)){setTeam(s,m.t);sendLobby()}return}
@@ -2717,7 +3002,8 @@ function fromGuest(s,m){
   if(m.k==='pick'&&G.state==='call')return withSeat(s,()=>{G.flipP=!!m.m;choose(m.i|0)});
   if(m.k==='pos'){setPos(s,m.o,m.d);if(G.state==='call'&&!fading)lineup();sendLobby()}
 }
-function sendSetup(s){s.roles='';s.evq.length=0;sendTo(s,{k:'setup',n:chars.length/2,nums:chars.map(c=>c.num),diff:SET.diff,team:s.team,wx:skyMsg(),lk:LK})}
+const cleanMan=n=>String(n??'').replace(/[<>&"]/g,'').slice(0,28),dynNames=()=>G.dyn?chars.map(c=>{const R=G.dyn.rat[c.team];return[R[OFF[c.slot][0]]?.n||'',R[DEF[c.slot][0]]?.n||'']}):null;
+function sendSetup(s){s.roles='';s.evq.length=0;sendTo(s,{k:'setup',dn:dynNames(),n:chars.length/2,nums:chars.map(c=>c.num),diff:SET.diff,team:s.team,wx:skyMsg(),lk:LK})}
 const r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
 function hostSend(force){ // about 30 times a second, a little less often in a big lobby
   if(!SEATS.length)return;const now=performance.now();for(const s of [...SEATS])if(now-s.heard>9000)guestLeft(s);const n=SEATS.length;if(!n)return;
@@ -2737,22 +3023,23 @@ function hostSend(force){ // about 30 times a second, a little less often in a b
     const p=new TextEncoder().encode(JSON.stringify([s.g.me,+!!s.g.auto,r2(s.g.charge),s.yc,r3(s.look.yaw),r2(chars[s.g.me]?.sec??1),+!!s.g.keepOn])),b=new Uint8Array(4+j.length+p.length+bod.length),h=new DataView(b.buffer);h.setUint16(0,j.length);h.setUint16(2,p.length);b.set(j,4);b.set(p,4+j.length);b.set(bod,4+j.length+p.length);fastSend(s,b.buffer)}
 }
 /* --- joining --- */
-function joinGame(code){
-  code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return say('The code is five letters or numbers.');closeNet();if(!self.Peer)return say('Online play could not load. Check the internet connection and reload.');
+function joinGame(code,lg=null){
+  code=code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return say('The code is five letters or numbers.');closeNet();NET.lg=lg;if(!self.Peer)return say('Online play could not load. Check the internet connection and reload.');
   sfx.init();NET.role='guest';NET.code=code;const L=NET.link={main:null,fast:null,heard:performance.now(),ping:0,fps:0};say('Connecting…');const p=NET.peer=new Peer(self.PEER_OPTS||ICE);let done=false;
-  setTimeout(()=>{if(!done&&NET.peer===p){closeNet();say('Could not connect. Some school and work networks block this. Try another network, or have someone else host.')}},20000);
-  p.on('error',e=>{if(!done){say(netErr(e));if(e.type==='peer-unavailable'){done=true;closeNet()}}});
+  setTimeout(()=>{if(!done&&NET.peer===p){const t='Could not connect. Some school and work networks block this. Try another network, or have someone else host.';if(NET.lg)return h2hFail(t);closeNet();say(t)}},20000);
+  p.on('error',e=>{if(!done&&NET.lg){done=true;return h2hFail(netErr(e))}if(!done){say(netErr(e));if(e.type==='peer-unavailable'){done=true;closeNet()}}});
   p.on('open',()=>{const c=L.main=p.connect('wobblebowl4-'+code,{label:'main',serialization:'raw',reliable:true});
     c.on('data',d=>{L.heard=performance.now();if(typeof d==='string')fromHost(JSON.parse(d))});
-    c.on('open',()=>openFast(L,c,snapIn,()=>{done=true;L.heard=performance.now();say('Connected!');sendMain({k:'hi',v:NETV,n:ME.name})}));c.on('close',()=>lostHost('The host closed the game.'))});
+    c.on('open',()=>openFast(L,c,snapIn,()=>{done=true;L.heard=performance.now();say('Connected!');sendMain({k:'hi',v:NETV,n:NET.lg?cleanName(DY?.co?.n)||ME.name:ME.name,...(NET.lg?{lg:LG.me}:{})})}));c.on('close',()=>lostHost('The host closed the game.'))});
 }
-function lostHost(t){if(NET.role!=='guest')return;closeNet();useMatch();const was=GUEST;GUEST=false;NET.nums=null;$('lobby').classList.add('hide');hideCall();if(was)newGame(true);openMenu(was?'Game over':'Wobble Bowl',t,false);say(t)}
+function lostHost(t){if(NET.role!=='guest')return;if(NET.lg)return lgHooks.lost(NET.lg.done?'':t==='The host closed the game.'?'The other coach left the game, so it has not been counted. You can play it again.':t);closeNet();useMatch();const was=GUEST;GUEST=false;NET.nums=null;$('lobby').classList.add('hide');hideCall();if(was)newGame(true);openMenu(was?'Game over':'Wobble Bowl',t,false);say(t)}
 const esc=t=>String(t).slice(0,140).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function fromHost(m){
+  if((m.k==='full'||m.k==='ver')&&NET.lg)return h2hFail(m.k==='ver'?'You two have different versions of the game. Both of you: reload the page.':'That game has already started.');
   if(m.k==='full'||m.k==='ver'){closeNet();$('lobby').classList.add('hide');$('menu').classList.remove('hide');return say(m.k==='full'?'That game is full.':onSite?'You and the host have different versions of the game. Both of you: reload the page, then try again.':'You have a different version of the game than the host. Everyone needs the same file.')}
   if(m.k==='lob'){NET.roster=(m.p||[]).slice(0,MAXP).map(p=>({id:p[0]|0,name:cleanName(p[1])||'Player',team:p[2],posO:p[3],posD:p[4]}));NET.you=m.you|0;NET.size=m.size===11?11:7;NET.wx=SKIES[m.wx]?m.wx:'auto';NET.qlen=[1,2,3,5].includes(m.qlen)?m.qlen:1;NET.code=String(m.code||'').slice(0,5);NET.lastRes=Array.isArray(m.last)?[m.last[0]|0,m.last[1]|0,cleanTeam(m.last[2]),cleanTeam(m.last[3])]:null;if(Array.isArray(m.lk)&&!GUEST)wearLooks(...m.lk);const me=NET.roster.find(p=>p.id===NET.you);if(me){ME.team=me.team;ME.name=me.name;G.posO=me.posO;G.posD=me.posD}
-    if(!m.live){if(GUEST){GUEST=false;NET.nums=null;hideCall();newGame(true);$('hud').classList.add('hide')}MY=0;if($('lobby').classList.contains('hide'))showLobby();else drawLobby()}else{if(me)MY=max(0,me.team);if(G.state==='call'&&GUEST)drawPos()}return}
-  if(m.k==='setup'){GUEST=true;MY=ME.team=m.team?1:0;Object.assign(NET,{snaps:[],off:1e12,nums:m.nums,diff:clamp(m.diff|0,0,2),got:0,ctl:{},tally:null});Object.assign(G,{attract:false,me:-1,callN:-1,state:'wait',poss:1-MY,ph:null,charge:-1,playO:0,rec:[],score:[0,0],votes:{},myVote:-1});if(Array.isArray(m.lk))wearLooks(...m.lk);if(Array.isArray(m.wx))setSky(...m.wx);build(m.n===11?11:7);$('lobby').classList.add('hide');start();$('banner').innerHTML='';tell('You are the '+TEAMS[MY],'Click the field to capture the mouse',4);return}
+    if(NET.lg&&!GUEST)return;if(!m.live){if(GUEST){GUEST=false;NET.nums=null;hideCall();newGame(true);$('hud').classList.add('hide')}MY=0;if($('lobby').classList.contains('hide'))showLobby();else drawLobby()}else{if(me)MY=max(0,me.team);if(G.state==='call'&&GUEST)drawPos()}return}
+  if(m.k==='setup'){NET.dn=Array.isArray(m.dn)?m.dn.slice(0,22).map(q=>[cleanMan(q?.[0]),cleanMan(q?.[1])]):null;if(NET.lg){$('dyn').classList.add('hide');LG.wait='';lgStat('h2h')}GUEST=true;MY=ME.team=m.team?1:0;Object.assign(NET,{snaps:[],off:1e12,nums:m.nums,diff:clamp(m.diff|0,0,2),got:0,ctl:{},tally:null});Object.assign(G,{attract:false,me:-1,callN:-1,state:'wait',poss:1-MY,ph:null,charge:-1,playO:0,rec:[],score:[0,0],votes:{},myVote:-1});if(Array.isArray(m.lk))wearLooks(...m.lk);if(Array.isArray(m.wx))setSky(...m.wx);build(m.n===11?11:7);$('lobby').classList.add('hide');start();$('banner').innerHTML='';tell('You are the '+TEAMS[MY],'Click the field to capture the mouse',4);return}
   if(m.k==='wx'&&GUEST&&Array.isArray(m.w))return setSky(...m.w);
   if(m.k==='votes'){NET.tally=m;return markVotes()}
   if(m.k==='stats'){lastStats=m.s&&typeof m.s==='object'?m.s:null;if(G.state==='over')showStats(true);return}
@@ -2766,7 +3053,7 @@ function snapIn(d){
   const W=NP*3+3,q=new Float32Array(N*W);let o=4+jl+pl;if(d.byteLength<o+N*BODY)return;
   for(let c=0;c<N;c++){const R0=[0,1,2].map(k=>dv.getInt16(o+k*2)/400);o+=6;for(let k=0;k<NP*3;k++)q[c*W+k]=R0[k%3]+dv.getInt8(o++)/90;q[c*W+W-3]=dv.getInt16(o)/8000;o+=2;const C=chars[c];C.nStr=dv.getUint8(o++)/200;C.nStam=dv.getUint8(o++)/200;C.nWob=dv.getUint8(o++)/200;C.nFell=!!dv.getUint8(o++)}
   const was=G.state,wasMe=G.me,wasCall=G.callN,g={state:STATES[nx()]};const time=nx();if(abs(G.time-time)>.12)g.time=time;
-  for(const k of ['clock','t','los','fd','spotX','exc','throwT','callT','fakeT','q','poss','down','flip','playO','pat'])g[k]=nx();const fl=nx();['ko','punt','kicked','thrown','handed','turned','onside','blocked','kret'].forEach((k,b)=>g[k]=!!(fl>>b&1));g.score=[nx(),nx()];g.callN=nx();g.pz=nx();g.rec=nx();Object.assign(G,g);
+  for(const k of ['clock','t','los','fd','spotX','exc','throwT','callT','fakeT','q','poss','down','flip','playO','pat'])g[k]=nx();const fl=nx();['ko','punt','kicked','thrown','handed','turned','onside','blocked','kret'].forEach((k,b)=>g[k]=!!(fl>>b&1));g.score=[nx(),nx()];g.callN=nx();g.pz=nx();g.rec=nx();Object.assign(G,g);if(NET.dn)for(const c of chars){const n=NET.dn[c.i]?.[c.team===G.poss?0:1];c.man=n?{n}:null}
   ball.st=BST[nx()];ball.by=nx();ball.target=nx();const bf=nx();ball.kick=!!(bf&1);ball.ko=!!(bf&2);ball.lat=!!(bf&4);const bp=[nx(),nx(),nx()];ball.vx=nx();ball.vy=nx();ball.vz=nx();
   const ctl=nx();NET.ctl={};for(let k=0;k<ctl.length;k+=2)NET.ctl[ctl[k]]=ctl[k+1]+1;
   const s={me:pm[0],auto:!!pm[1],charge:pm[2],yc:pm[3],yaw:pm[4]};NET.sec=pm[5];G.keepOn=!!pm[6];NET.snaps.push({T:T0,q,b:bp});if(NET.snaps.length>40)NET.snaps.shift();
@@ -2774,7 +3061,7 @@ function snapIn(d){
   G.auto=s.auto;G.charge=s.charge;if(s.yc!==NET.yc){NET.yc=s.yc;look.yaw=s.yaw;look.pitch=-.05}
   if(g.state!=='call'){hideCall();if(was==='call'&&!paused)lock()}else if(g.callN!==wasCall){G.myVote=-1;showCall()}
   if(g.pz&&!NET.pz)tell('Paused','The host paused the game',9);else if(!g.pz&&NET.pz)tell('');NET.pz=g.pz;
-  if(g.state==='over'&&was!=='over'){const [a,c]=G.score,w=c>a?1:0;unlock();openMenu(TEAMS[w]+' win!',`Final score ${a} to ${c}. ${w===MY?'You won!':'Better luck next time.'} Everyone goes back to the lobby together.`,false);showStats(true);countBack()}
+  if(g.state==='over'&&was!=='over'){const [a,c]=G.score,w=c>a?1:0;unlock();openMenu(TEAMS[w]+' win!',`Final score ${a} to ${c}. ${w===MY?'You won!':'Better luck next time.'} ${NET.lg?'':'Everyone goes back to the lobby together.'}`,false);showStats(true);if(NET.lg){NET.lg.done=1;$('go').textContent='Back to your program'}else countBack()}
 }
 /* Your own player answers your buttons right away: nudge him toward where you are steering, then let the host's version catch up. */
 function predict(dt){
@@ -2786,7 +3073,7 @@ function predict(dt){
   if(c){const o=c.i*NP*3;for(let i=0;i<NP;i++){RP[o+i*3]+=sx;RP[o+i*3+2]+=sz}}
 }
 function guestFrame(dt){ // draw a moment in the recent past, blended between two updates, so it looks smooth
-  if(performance.now()-NET.link.heard>9000)return lostHost('Lost the connection to the host.');
+  if(!NET.link)return;if(performance.now()-NET.link.heard>9000)return lostHost('Lost the connection to the host.');
   const S=NET.snaps,W=NP*3+3,t=performance.now()-NET.off-NET.delay;if(!S.length)return;while(S.length>2&&S[1].T<=t)S.shift();
   const a=S[0],b=S[1]||a,k=b===a?0:clamp((t-a.T)/(b.T-a.T||1),0,1.6),sec=max(.02,(b.T-a.T)/1000);
   for(let i=0;i<N;i++){const o=i*W,p=i*NP*3,far=abs(b.q[o]-a.q[o])+abs(b.q[o+2]-a.q[o+2])>2.5,c=chars[i];for(let j=0;j<NP*3;j++){const A=a.q[o+j],B=b.q[o+j];P[p+j]=RP[p+j]=far?B:A+(B-A)*k;V[p+j]=far?0:(B-A)/sec}
@@ -2875,8 +3162,9 @@ $('go').textContent='Play';$('go').focus();
 // a new published version reloads the page: keep the score and field position
 const hot=self.claude?.hot;hot?.snapshot(()=>G.attract||G.state==='over'?{}:{g:{score:G.score,q:G.q,clock:G.clock,poss:G.poss,los:G.los,fd:G.fd,down:G.down,flip:G.flip,first:G.first,stat:G.stat,posO:G.posO,posD:G.posD}});
 hot?.ready?.(d=>{if(d?.g){newGame(false);G.nextKO=-1;G.ko=false;G.state='call';$('hud').classList.remove('hide');Object.assign(G,d.g);lineup();showCall();openMenu('Paused','Your game was kept.',true)}});
+{const c=new URLSearchParams(location.search).get('league');if(c&&!inPage&&/^[A-Za-z0-9]{6}$/.test(c)){du.lgj=c.toUpperCase();openDyn();lgJoin(du.lgj);dynDraw(true);try{history.replaceState(null,'',location.pathname)}catch{}}}
 requestAnimationFrame(frame);
-window.WB={PV,ballMesh,place,kick,physics,otPoss,touchdown,ownEndZone,points,spotBall,gameOver,openDyn,dynDo,dynSave,playDyn,dynBack,dynEnd,simGame,advance,newDynasty,cleanSave,lineupOf,unit,ovr,staffRecruit,takeJob,myGame,get DY(){return DY},set DY(v){DY=v},du,rate,LEAGUE,LK,U,wearLooks,openMaker,closeMaker,maker,teamCode,fromCode,mkLook,LOGOS,logoURL,setMatch,TEAMS,get myTeams(){return myTeams},snowPrints,sky,setSky,pickSky,SKIES,vis,packStats,statsHTML,showStats,gameOver,get lastStats(){return lastStats},seenCarrier,trust,fooled,cpuDefense,cpuOffense,slide,canSlide,signalFair,canFair,dcall,deepSpot,blitzer,jobOf,get DPLAYS(){return DPLAYS},keepable,bundle,sfx,crowdVoices,setOnside,onsideKick,blockKick,doKick,announce,showCall,form,disguised,routePath,routesOn,motion,OPLAYS,runWithBall,assign:hats,isLB,LBMIN,setMe,NET,get RP(){return RP},SEATS,ME,withSeat,whoHas,isHuman,nameOf,everyone,teamBlocked,setTeam,setPos,humansOn,castVote,countVotes,assignSeats,switchDef,switchLook,takeOver,canPick,startMatch,freshSeat,sendLobby,lineup,hud,get MY(){return MY},simulate,hostSend,get GUEST(){return GUEST},conversion,doPunt,passZone,passDown,passUp,kickoff,ai:{def:(c,dt)=>{c.grab=c.diveT>0||c.fell&&G.time-(c.dove||-9)<.5;c.crouch=max(0,c.crouch-dt*3);if(up(c)&&c.diveT<=0)tackle(c,chars[ball.by],dt)},grab:()=>tryGrabs()},physics,get V(){return V},TUNE,move,dive,jump,place,G,SET,ball,get chars(){return chars},get act(){return act},get P(){return P},tick,render,newGame,choose,ready,bind,pad,press,lift,human,mouse,look,snap,start,grabs,PV};
+window.WB={get LG(){return LG},set LG(v){LG=v},RM,lgCreate,lgJoin,lgOpen,lgClose,lgList,lgDo,lgAdvance,lgUndo,lgCoaches,lgCoachOf,lgReady,lgView,lgClean,lgEveryone,h2hAsk,h2hYes,lgSky,lgPost,lgChat,doOp,cs,each,wear,newLeague,cleanLeague,mineNews,openList,PV,ballMesh,place,kick,physics,otPoss,touchdown,ownEndZone,points,spotBall,gameOver,openDyn,dynDo,dynSave,playDyn,dynBack,dynEnd,simGame,advance,newDynasty,cleanSave,lineupOf,unit,ovr,staffRecruit,takeJob,myGame,get DY(){return DY},set DY(v){DY=v},du,rate,LEAGUE,LK,U,wearLooks,openMaker,closeMaker,maker,teamCode,fromCode,mkLook,LOGOS,logoURL,setMatch,TEAMS,get myTeams(){return myTeams},snowPrints,sky,setSky,pickSky,SKIES,vis,packStats,statsHTML,showStats,gameOver,get lastStats(){return lastStats},seenCarrier,trust,fooled,cpuDefense,cpuOffense,slide,canSlide,signalFair,canFair,dcall,deepSpot,blitzer,jobOf,get DPLAYS(){return DPLAYS},keepable,bundle,sfx,crowdVoices,setOnside,onsideKick,blockKick,doKick,announce,showCall,form,disguised,routePath,routesOn,motion,OPLAYS,runWithBall,assign:hats,isLB,LBMIN,setMe,NET,get RP(){return RP},SEATS,ME,withSeat,whoHas,isHuman,nameOf,everyone,teamBlocked,setTeam,setPos,humansOn,castVote,countVotes,assignSeats,switchDef,switchLook,takeOver,canPick,startMatch,freshSeat,sendLobby,lineup,hud,get MY(){return MY},simulate,hostSend,get GUEST(){return GUEST},conversion,doPunt,passZone,passDown,passUp,kickoff,ai:{def:(c,dt)=>{c.grab=c.diveT>0||c.fell&&G.time-(c.dove||-9)<.5;c.crouch=max(0,c.crouch-dt*3);if(up(c)&&c.diveT<=0)tackle(c,chars[ball.by],dt)},grab:()=>tryGrabs()},physics,get V(){return V},TUNE,move,dive,jump,place,G,SET,ball,get chars(){return chars},get act(){return act},get P(){return P},tick,render,newGame,choose,ready,bind,pad,press,lift,human,mouse,look,snap,start,grabs,PV};
 </script>
 </body>
 </html>
