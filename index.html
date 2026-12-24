@@ -2055,7 +2055,11 @@ function dynSave(now){clearTimeout(dSaveT);const go=()=>{if(!DY)return;try{local
 const dynPeek=n=>{try{const t=localStorage.getItem(dKey(n));if(!t)return null;const o=JSON.parse(t);return{me:o.me,yr:o.yr,wk:o.wk,n:o.co.n,w:o.T[o.me].w,l:o.T[o.me].l,ti:o.co.ti,lk:o.T[o.me].lk?cleanLook(o.T[o.me].lk):null}}catch{return null}};
 function dynLoad(n){try{const D=cleanSave(JSON.parse(localStorage.getItem(dKey(n))));if(!D)return false;fixLooks(D);DY=D;du.slot=n;return true}catch{return false}}
 const fixLooks=D=>{for(const T of D.T)if(T.lk)T.lk=cleanLook(T.lk)};
-function dynFile(){const b=new Blob([JSON.stringify(DY)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Wobble Bowl career - ${cleanTeam(DY.co.n)||'coach'} year ${DY.yr}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+let saver;try{saver=window.claude?.use?.('downloads')}catch{} // inside Claude, files are saved through Claude; everywhere else, a normal download
+async function dynFile(){
+  const n=`Wobble Bowl career - ${cleanTeam(DY.co.n)||'coach'} year ${DY.yr}.json`,t=JSON.stringify(DY),say=m=>{du.msg=m;if(!$('dyn').classList.contains('hide'))dynDraw(true)};
+  if(saver){try{const d=await Promise.race([saver,new Promise(r=>setTimeout(r,4000,null))]);if(!d)return say('Files can’t be saved from here. Your career is still saved in this browser.');await d.save({filename:n,data:t});say('Career file saved.')}catch(e){say(e?.code==='declined'?'No file was saved. Your career is still safe in this browser.':'The file could not be saved. Your career is still safe in this browser.')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function dynImport(f){const r=new FileReader();r.onload=()=>{try{const D=cleanSave(JSON.parse(r.result));if(!D)throw 0;fixLooks(D);DY=D;const free=[1,2,3].find(n=>!dynPeek(n));du.slot=free||du.slot||1;if(!free&&dynPeek(du.slot)){DY=null;du.msg='All three save spots are full. Delete one first.';return dynDraw()}dynSave(true);du.tab='home';du.msg='Career loaded.';dynDraw()}catch{du.msg='That file is not a Wobble Bowl career.';dynDraw()}};r.readAsText(f)}
 /* ---- opening and closing ---- */
 function openDyn(){if(NET.role)return;$('menu').classList.add('hide');$('maker').classList.add('hide');$('dyn').classList.remove('hide');paused=true;if(!G.attract){G.dyn=null;newGame(true);hideCall()}$('hud').classList.add('hide');if(DY)dynColors();dynDraw(true)}
@@ -2616,7 +2620,7 @@ function backToLobby(){if(NET.role!=='host')return;clearInterval(backI);NET.live
 /* --- connections --- */
 const STATES=['menu','call','pre','live','dead','over','wait'],BST=['dead','spot','tee','snap','held','pass','loose','dead2'],BODY=6+NP*3+6;
 const say=t=>{$('nst').textContent=t};
-const VERSION='20261224060450',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
+const VERSION='20261224145627',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
 const inPage=!!self.claude||(()=>{try{return self.top!==self&&!self.WB_TEST}catch{return true}})();
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');
 function dropLink(L){for(const k of ['main','fast'])try{L?.[k]?.close()}catch{}}
