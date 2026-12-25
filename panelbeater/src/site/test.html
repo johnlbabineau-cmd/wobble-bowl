@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#000}canvas{width:100vw;height:100vh;display:block}</style></head><body><canvas id="c"></canvas><script type="module">
+import { View } from './js/render.js'; import { Audio } from './js/audio.js'; import { Input } from './js/input.js'; import { Event } from './js/game.js'; import { makeField } from './js/sim.js';
+const p=new URLSearchParams(location.search); const view=new View(document.getElementById('c'),p.get('q')||'med'); view.resize();
+const app={view,audio:new Audio(),input:new Input(),set:{}}; window.app=app;
+window.go=(cfg)=>{ if(app.ev) app.ev.dispose(); const f=makeField(cfg.n||12,{cls:cfg.cls||'C',seed:cfg.seed||5,cars:cfg.cars}); f[cfg.pi||0].player=true; f[cfg.pi||0].auto=true; app.ev=new Event(app,{track:'cinder',mode:'race',time:'day',seed:3,field:f,...cfg}); return 'ok'; };
+window.run=(t,step=1/60)=>{ const e=app.ev; for(let i=0;i<t/step;i++) e.frame(step); };
+window.shot=(mode,o={})=>{ const e=app.ev; const r=e.rigs[0]; if(o.d!=null) r.d=e.sim.drivers[o.d]; r.mode=mode; r.snap=true; if(o.orb!=null) r.orb=o.orb; r.inp={elev:o.elev,dist:o.dist}; e.V.fx.hurt=0; r.shake=0; if(o.cam){ r.update(1/60,r.d.view,e.tr,r.inp); r.cam.position.set(...o.cam); r.cam.lookAt(...o.look); r.cam.updateMatrixWorld(); } else { for(let i=0;i<(o.settle||1);i++) r.update(1/60,r.d.view,e.tr,r.inp); r.cam.updateMatrixWorld(); } view.draw(e.time,1/60); };
+window.ready=true;
+</script></body></html>

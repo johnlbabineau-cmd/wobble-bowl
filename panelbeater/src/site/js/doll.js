@@ -1,0 +1,32 @@
+// Drivers who are no longer in their vehicles. Eleven points, some string, and a strong wish to stand up again.
+import * as THREE from '../lib/three.module.min.js';
+import { clamp } from './util.js';
+//        0 head  1 chest  2 hips  3,4 elbows  5,6 hands  7,8 knees  9,10 feet
+const REST = [[0, 0, 0], [0, -.34, -.05], [0, -.78, -.04], [.26, -.46, .12], [-.26, -.46, .12], [.16, -.36, .44], [-.16, -.36, .44], [.13, -.74, .38], [-.13, -.74, .38], [.13, -1.1, .55], [-.13, -1.1, .55]];
+const STICK = [[0, 1, .34], [1, 2, .45], [1, 3, .31], [1, 4, .31], [3, 5, .3], [4, 6, .3], [2, 7, .42], [2, 8, .42], [7, 9, .44], [8, 10, .44]], APART = [[0, 2, .66], [2, 9, .45], [2, 10, .45], [0, 5, .28], [0, 6, .28], [7, 8, .2], [9, 10, .24], [3, 4, .36], [1, 7, .45], [1, 8, .45]];
+const LIMB = [[1, 2, .135, 0], [1, 3, .062, 0], [1, 4, .062, 0], [3, 5, .05, 0], [4, 6, .05, 0], [2, 7, .075, 0], [2, 8, .075, 0], [7, 9, .06, 0], [8, 10, .06, 0]], R = [.15, .15, .14, .06, .06, .06, .06, .08, .08, .08, .08];
+const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), U = new THREE.Vector3(0, 1, 0), D = new THREE.Vector3(), P = new THREE.Vector3(), S = new THREE.Vector3(), L = [0, 0, 0], W = [0, 0, 0], C = new THREE.Color();
+export class Dolls {
+  constructor(root, max = 10) { this.max = max; this.list = []; const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .7 }); this.limb = new THREE.InstancedMesh(new THREE.CapsuleGeometry(1, 1, 4, 10), mat(0xffffff), max * 14); this.ball = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), mat(0xffffff), max * 6); for (const m of [this.limb, this.ball]) { m.castShadow = true; m.frustumCulled = false; m.count = 0; m.setColorAt(0, C.set(1, 1, 1)); root.add(m); } }
+  add(d, v, head, kick) { this.drop(d); if (this.list.length >= this.max) this.list.shift(); const c = d.car, p = new Float32Array(33), o = new Float32Array(33); for (let i = 0; i < 11; i++) { const r = REST[i]; c.toWorld(head[0] + r[0], head[1] + r[1], head[2] + r[2], W); for (let k = 0; k < 3; k++) { p[i * 3 + k] = W[k]; const q = [c.vx, c.vy, c.vz][k] * .95 + kick[k] + (Math.random() - .5) * 2.2; o[i * 3 + k] = W[k] - q / 120; } } this.list.push({ d, p, o, t: 0, own: .45, up: 0, suit: v.lv.b || '#d8371f', hat: v.lv.helmet || '#ffffff', ph: Math.random() * 9 }); }
+  drop(d) { this.list = this.list.filter(q => q.d !== d); }
+  clear() { this.list.length = 0; }
+  get(d) { return this.list.find(q => q.d === d); }
+  step(dt, tr, cars) {
+    for (const b of this.list) { const { p, o } = b, h = 1 / 120; let n = Math.min(8, Math.max(1, Math.round(dt * 120))); b.t += dt; b.own -= dt;
+      while (n--) {
+        const sp = Math.hypot(p[6] - o[6], p[7] - o[7], p[8] - o[8]) * 120, g = tr.H(p[6], p[8]), low = p[7] - g < .5; b.up = clamp(b.up + (b.t > 1.4 && sp < 2.4 && p[7] - g < 1.2 ? h * .9 : -h * 3), 0, 1);
+        for (let i = 0; i < 11; i++) { const k = i * 3; for (let a = 0; a < 3; a++) { const q = p[k + a], v = (q - o[k + a]) * .9985; o[k + a] = q; p[k + a] = q + v + (a === 1 ? -9.81 * h * h : 0); } }
+        if (b.up > 0) { const mx = (p[27] + p[30]) / 2, mz = (p[29] + p[32]) / 2, G = tr.H(p[6], p[8]), w = b.up, wob = Math.sin(b.t * 2.3 + b.ph) * .12, pull = (i, x, y, z, f) => { p[i * 3] += (x - p[i * 3]) * f * w; p[i * 3 + 1] += (y - p[i * 3 + 1]) * f * w; p[i * 3 + 2] += (z - p[i * 3 + 2]) * f * w; o[i * 3 + 1] += (p[i * 3 + 1] - o[i * 3 + 1]) * .06 * w; }; pull(0, mx + wob, G + .12 + 1.62 * w, mz + wob * .6, .022); pull(2, mx, G + .1 + .84 * w, mz, .02); if (b.up > .9) pull(5, p[0] + .3 + Math.sin(b.t * 9) * .22, p[1] + .32, p[2], .03); }
+        for (let it = 0; it < 5; it++) { for (const [i, j, l] of STICK) this.link(p, i * 3, j * 3, l, 0); for (const [i, j, l] of APART) this.link(p, i * 3, j * 3, l, 1); }
+        for (let i = 0; i < 11; i++) { const k = i * 3, r = R[i], y = tr.H(p[k], p[k + 2]) + r; if (p[k + 1] < y) { const v = p[k + 1] - o[k + 1]; p[k + 1] = y; o[k + 1] = y + v * .32; const f = i > 8 && b.up > .3 ? .5 : .12; o[k] += (p[k] - o[k]) * f; o[k + 2] += (p[k + 2] - o[k + 2]) * f; } }
+        for (const c of cars) { const dx = c.px - p[6], dz = c.pz - p[8]; if (dx * dx + dz * dz > (c.radius + 1.6) ** 2 || (b.own > 0 && c === b.d.car)) continue; for (let i = 0; i < 11; i++) { const k = i * 3; c.toLocal(p[k], p[k + 1], p[k + 2], L); for (const q of c.boxes) { const r = R[i], ex = q.hx + r - Math.abs(L[0] - q.cx), ey = q.hy + r - Math.abs(L[1] - q.cy), ez = q.hz + r - Math.abs(L[2] - q.cz); if (ex <= 0 || ey <= 0 || ez <= 0) continue; let a = 0, e = ex; if (ey < e) { a = 1; e = ey; } if (ez < e) { a = 2; e = ez; } L[a] += Math.sign(L[a] - [q.cx, q.cy, q.cz][a]) * Math.min(e, .3); c.toWorld(L[0], L[1], L[2], W); p[k] = W[0]; p[k + 1] = W[1]; p[k + 2] = W[2]; const m = .55; o[k] += (p[k] - c.vx * h * 1.05 - o[k]) * m; o[k + 1] += (p[k + 1] - (c.vy + c.speed * .16) * h - o[k + 1]) * m; o[k + 2] += (p[k + 2] - c.vz * h * 1.05 - o[k + 2]) * m; if (c.speed > 3) { b.up = 0; b.t = Math.min(b.t, .6); } break; } } }
+      } }
+  }
+  link(p, a, b, l, min) { const x = p[b] - p[a], y = p[b + 1] - p[a + 1], z = p[b + 2] - p[a + 2], d = Math.hypot(x, y, z) || 1e-4; if (min && d > l) return; const f = (d - l) / d * .5; p[a] += x * f; p[a + 1] += y * f; p[a + 2] += z * f; p[b] -= x * f; p[b + 1] -= y * f; p[b + 2] -= z * f; }
+  draw() {
+    let n = 0, m = 0; const cap = (p, i, j, r, c) => { P.set(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]); D.set(p[j * 3], p[j * 3 + 1], p[j * 3 + 2]).sub(P); const l = D.length() || .01; P.addScaledVector(D, .5); Q.setFromUnitVectors(U, D.divideScalar(l)); M.compose(P, Q, S.set(r, (l + r) / 3 * 1.0, r)); this.limb.setMatrixAt(n, M); this.limb.setColorAt(n++, C.set(c)); }, ball = (x, y, z, r, c) => { M.makeScale(r, r, r).setPosition(x, y, z); this.ball.setMatrixAt(m, M); this.ball.setColorAt(m++, C.set(c)); };
+    for (const b of this.list) { const p = b.p; for (const [i, j, r] of LIMB) cap(p, i, j, r, b.suit); ball(p[0], p[1] - .02, p[2], .165, b.hat); const fx = p[0] - p[3], v = Math.hypot(p[6 - 0] - p[0], 0) || 1; ball(p[0] + (p[15] - p[3]) * .1, p[1] - .03, p[2] + (p[17] - p[5]) * .1, .125, '#14161a'); ball(p[15], p[16], p[17], .062, '#1a1a1c'); ball(p[18], p[19], p[20], .062, '#1a1a1c'); ball(p[27], p[28], p[29], .085, '#1a1a1c'); ball(p[30], p[31], p[32], .085, '#1a1a1c'); }
+    for (const [q, k] of [[this.limb, n], [this.ball, m]]) { q.count = k; q.instanceMatrix.needsUpdate = true; if (q.instanceColor) q.instanceColor.needsUpdate = true; }
+  }
+}

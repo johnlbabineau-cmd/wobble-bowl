@@ -1,0 +1,7 @@
+import { Sim, makeField, DT, MODES } from '../site/js/sim.js'; import { TRACKS, TRACK } from '../site/js/tracks.js';
+const only=process.argv[2]; const N=+process.argv[3]||16;
+for (const t of TRACKS){ if(only&&only!=='all'&&t.id!==only) continue; const mode=t.kind==='arena'?'derby':'race'; const cls=process.argv[4]||'C';
+  const s=new Sim({track:t.id,mode,field:makeField(N,{cls,seed:5}),seed:3,catchup:0}); const t0=performance.now(); let steps=0; const cnt={}; const why={}; const resetsWhere={};
+  while(!s.over&&steps<120*(mode==='race'?420:300)){ s.step(); steps++; for(const e of s.events){cnt[e.type]=(cnt[e.type]||0)+1; if(e.type==='wreck')why[e.why]=(why[e.why]||0)+1; if(e.type==='respawn'){const k=Math.floor(e.d.idx/20)*20;resetsWhere[k]=(resetsWhere[k]||0)+1;}} s.events.length=0; if(!isFinite(s.drivers[0].car.px)){console.log('NAN');break;} }
+  const ms=performance.now()-t0; const fin=s.drivers.filter(d=>d.fin); const bl=s.drivers.map(d=>d.best).filter(Boolean).sort((a,b)=>a-b);
+  console.log(t.id.padEnd(11),mode,'t',s.time.toFixed(0),'over',s.over,'fin',fin.length,'out',s.drivers.filter(d=>d.out).length,JSON.stringify(why),'bestlap',bl[0]?.toFixed(1),'med',bl[bl.length>>1]?.toFixed(1),'resets',s.drivers.reduce((a,d)=>a+d.resets,0),JSON.stringify(resetsWhere),'hits',cnt.hit,'wheels',cnt.wheel,'fires',cnt.fire,'credit',cnt.credit,'cpu/frame',(ms/steps*2).toFixed(2)+'ms','top',(Math.max(...s.drivers.map(d=>d.top))*3.6).toFixed(0)); }
