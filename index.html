@@ -700,7 +700,7 @@ const OPLAYS=[
  {n:'Tush push',d:'Shove the quarterback for a yard or two',tush:1,r:{}},
  {n:'Play action',d:'Fake the handoff, then throw behind them',pa:1,r:{WL:[[1,11],[13,28]],WR:[[1,45]],SL:[[0,4],[14,11]],TE:[[0,9],[5,24]],RB:[[-1,-2.6],[-6,1],[-9,4]]}},
  {n:'Screen',d:'Let the rush come, then flip it to your back',scr:1,r:{WL:[[0,40]],WR:[[0,40]],SL:[[3,30]],TE:[[3,6],[9,12]],RB:[[-7,-2.2,1]]}}];
-const ORDER=[0,1,2,3,11,12,4,5,10,6,7,8,9],PKEYS=['1','2','3','4','5','6','7','8','9','0','-','=','[']; // the order on the play menu
+const ORDER=[0,1,2,3,11,12,4,5,10,14,6,7,8,9],PKEYS=['1','2','3','4','5','6','7','8','9','0','-','=','[',']']; // the order on the play menu
 /* A play fake fools people, too: for about a second the defense's marker follows the running back. Watch the ball itself and you can still catch it.
    The offense always sees who really has it. */
 const FOOL=1.1;
@@ -752,8 +752,8 @@ function jobOf(c){if(!c)return'';const p=dcall(),R=c.role;if(blitzer(c)||/^D[TE]
   if(p.box&&(isLB(c)||R==='SS'))return'Step up and stop the run';if(p.zone)return R==='FS'||R==='SS'?'Stay deep':'Guard your area';
   const m=manOf(c),w={WL:'the left receiver',WR:'the right receiver',SL:'the slot receiver',TE:'the tight end',RB:'the running back'}[m];return R==='MLB'?'Watch the quarterback':w?(p.press&&/^[CN]/.test(R)?'Shove ':'Cover ')+w:'Stay deep'}
 /* The computer picks a defense for the situation: down, distance, clock and score. */
-const FIT={run:[0,-.2,.4,0,-.7,-1.5,.4,.2,1.1],deep:[0,.4,-.6,-.2,1,.4,-.4,.2,-1.2],quick:[.3,0,-.2,.5,-.3,-.8,0,.1,-.5],scr:[.3,.4,-1,-.1,.2,0,-.8,-.4,-.2]};
-const kindOf=q=>{const p=typeof q==='number'?OPLAYS[q]:q;return p.run||p.tush||p.t==='run'?'run':p.scr?'scr':q===0||q===2?'quick':'deep'};
+const FIT={run:[0,-.2,.4,0,-.7,-1.5,.4,.2,1.1],deep:[0,.4,-.6,-.2,1,.4,-.4,.2,-1.2],quick:[.3,0,-.2,.5,-.3,-.8,0,.1,-.5],cross:[-.4,.4,.1,-.3,.1,-.6,0,.3,-.3],scr:[.3,.4,-1,-.1,.2,0,-.8,-.4,-.2]};
+const kindOf=q=>{const p=typeof q==='number'?OPLAYS[q]:q;return p.run||p.tush||p.t==='run'?'run':p.scr?'scr':p.mesh?'cross':q===0||q===2?'quick':'deep'};
 function cpuDefense(opts){
   const d=dirOf(G.poss),togo=abs(G.fd-G.los),goal=50-G.los*d,lead=G.score[1-G.poss]-G.score[G.poss],late=(G.q===2||G.q>=4)&&G.clock<22,w=[3,2.4,1.3,1.5,1.6,.05,1,.9,.7];
   if(togo<=2.6||goal<=4||G.pat>=0){w[8]+=3;w[2]+=1;w[3]+=.7;w[4]=.2;w[5]=0;w[1]-=1.2}
@@ -886,12 +886,12 @@ function kickReturn(c,dt){ // AI for both teams on a kickoff or punt
 }
 function cpuOffense(){
   const d=dirOf(G.poss),togo=abs(G.fd-G.los),goal=50-G.los*d;
-  if(G.q>4&&G.down===4){const need=G.ot?.turn?G.score[1-G.poss]-G.score[G.poss]:0;if(need<=3&&goal+17<=58&&!(need<=0&&!G.ot?.turn&&goal<1.6&&random()<.5))return 7;return togo<2.2?10:[0,1,2,3,12][floor(random()*5)]} // overtime: never punt; kick if three points are enough
+  if(G.q>4&&G.down===4){const need=G.ot?.turn?G.score[1-G.poss]-G.score[G.poss]:0;if(need<=3&&goal+17<=58&&!(need<=0&&!G.ot?.turn&&goal<1.6&&random()<.5))return 7;return togo<2.2?10:[0,1,2,3,12,14][floor(random()*6)]} // overtime: never punt; kick if three points are enough
   if(G.down===4){if(togo<1.4&&goal<60&&random()<.5)return 10;if(goal+17<=48&&!(togo<1.5&&goal<4))return togo<7&&goal>5&&random()<.07?9:7;if(goal>45&&togo>1.5)return togo<8&&random()<.08?8:6}
   if((togo<1.4||goal<1.4)&&random()<.65)return 10;
   if(togo<3&&random()<.6)return random()<.2?11:4+floor(random()*2);
   if(random()<(togo>12?.1:.15)*(goal<6?.5:1))return 11;if(goal>8&&random()<(togo>9?.12:.06))return 12;
-  return random()<.32?4+floor(random()*2):togo>9&&random()<.4?1+2*floor(random()*2):floor(random()*4);
+  return random()<.32?4+floor(random()*2):togo>9&&random()<.4?1+2*floor(random()*2):[0,1,2,3,14][floor(random()*5)];
 }
 function lineup(){
   const d=dirOf(G.poss),F=form(),fg=F==='fg',big=chars.length>16;if(F)G.mir=false;grabs.length=0;G.rec=[];G.keepOn=false;G.audO=G.audD=0;autoSubs();for(const s of SEATS)s.g.keepOn=false;
@@ -1214,7 +1214,7 @@ function quarterback(c,dt){
   if((c.z-G.los)*d>.2||G.handed==='keep')return runWithBall(c,dt);
   const deep=G.los-d*8;let tx=c.sx,tz=deep;
   if(e&&m<4.5){tx=c.x+(c.x-e.x)*1.2;tz=c.z+(c.z-e.z)*.5;if((tz-G.los)*d<-11&&!OPLAYS[G.playO].fake)tz=G.los-d*11}go(c,clamp(tx,-22,22),tz,m<4?.9:.65);c.ty=atan2(0,d);
-  c.think-=dt;if(c.think>0||G.t<(OPLAYS[G.playO].fake?1.6:OPLAYS[G.playO].pa?max(1.5,G.fakeT+.6):1.2))return;c.think=.12;
+  c.think-=dt;if(c.think>0||G.t<(OPLAYS[G.playO].fake?1.6:OPLAYS[G.playO].pa?max(1.5,G.fakeT+.6):OPLAYS[G.playO].mesh?1.55:1.2))return;c.think=.12;
   const dif=bot(c.team)?SET.diff:1,err=[.8,.45,.3][dif]*(1+sky.wet*2+sky.wind*.008)*(kicks(c)?1:1-.38*(c.skl||0))*(goalLine()?2.6:1),press=m<2.4;let best=null,bs=-9;
   for(const i of G.rec){const r=chars[i];if(!up(r)||(r.role==='RB'&&G.t<1.8))continue;const a=aimAt(c,r,0),o=openness(r,a),gain=(a.z-G.los)*d;
     let s=o+clamp(gain,-3,16)*.02;if(OPLAYS[G.playO].fake)s+=(gain>abs(G.fd-G.los)?.8:-.3)+(OPLAYS[G.playO].fake==='punt'&&r.role[0]==='W'?-3:.5)-(o<1.8?1.2:0);if(isHuman(i))s+=(bundle(i)?.callBall||0)>G.time?2.5:.4;if(s>bs){bs=s;best=r}}
@@ -1229,13 +1229,14 @@ function route0(c,dt){
   const d=dirOf(c.team),r=rteOf(c);if(!r){return false}
   const p=r[min(c.wp,r.length-1)],tx=clamp(c.sx-c.side*d*p[0],-24.8,24.8),tz=G.los+p[1]*d;
   c.stop=false;const D=hypot(tx-c.x,tz-c.z);
-  if(D<.9&&c.wp<r.length-1)c.wp++;
+  let easy=false;if(c.wp<r.length-1){const a=c.wp?r[c.wp-1]:[0,(c.sz-G.los)*d],n=r[c.wp+1],ux=p[0]-a[0],uz=p[1]-a[1],vx=n[0]-p[0],vz=n[1]-p[1];easy=ux*vx+uz*vz>.88*hypot(ux,uz)*hypot(vx,vz)}
+  if(D<(easy?1.4:.9)&&c.wp<r.length-1)c.wp++;
   else if(p[2]&&D<1){c.stop=true;c.mx=c.mz=0;face(c,ball);c.arm='ready';return true}
   else if(D<1.2){c.wp=r.length;}
   if(c.z*d>(c.sweep?40:43)&&!p[2]){ // out of room: work along the back of the end zone instead of running through it
     if(!c.sweep)c.sweep=abs(c.x)>9?-sign(c.x):sign(c.vx)||1;if(c.x*c.sweep>20)c.sweep*=-1;go(c,c.x+c.sweep*6,50.5*d,.8,.2);if(c.z*d>51)c.mz=-d*5;c.arm='';return true}
   if(c.wp>=r.length&&!p[2]){const q=r[r.length-2]||[0,0],dx=-(p[0]-q[0])*c.side*d,dz=(p[1]-q[1])*d,l=hypot(dx,dz)||1;go(c,clamp(c.x+dx/l*5,-24,24),clamp(c.z+dz/l*5,-56,56),.97)}
-  else go(c,tx,tz,.97,.2);
+  else go(c,tx,tz,.97,easy?.02:.2);
   c.arm='';return true;
 }
 /* turn toward the ball, but never so far that the legs have to run backward */
@@ -1677,11 +1678,11 @@ function skyBits(){
     blending:THREE.CustomBlending,blendEquation:THREE.MaxEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendEquationAlpha:THREE.AddEquation,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor,depthTest:false,
     fragmentShader:'varying vec2 u;varying float k;void main(){float r=length(u);if(r>1.)discard;float d=1.-smoothstep(.5,1.,r);gl_FragColor=vec4(d,d*k,0.,d*smoothstep(0.,.22,k));}'}));
   vis.prints.frustumCulled=false;
-  /* 2. the ground then reads that picture: dark where the snow is pressed down, with one bright edge around the outside of the whole shape, so prints that touch join up */
+  /* 2. the ground then reads that picture: dark where the snow is pressed down, fading straight into the untouched snow, so there is no outline of another color and prints that touch join up */
   const ps=new THREE.Scene(),rt=new THREE.WebGLRenderTarget(4,4,{depthBuffer:false,generateMipmaps:false}),sz=new THREE.Vector2(),cc=new THREE.Color();ps.add(vis.prints);
   vis.pu.map={value:rt.texture};vis.pu.res={value:sz};const g2=new THREE.PlaneGeometry(76,132);g2.rotateX(-PI/2);
-  vis.dents=new THREE.Mesh(g2,new THREE.ShaderMaterial({uniforms:vis.pu,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,vertexShader:'varying float far;void main(){vec4 m=viewMatrix*modelMatrix*vec4(position,1.);far=-m.z;gl_Position=projectionMatrix*m;}',
-    fragmentShader:'uniform sampler2D map;uniform vec2 res;uniform float night;varying float far;void main(){vec4 d=texture2D(map,gl_FragCoord.xy/res);if(d.a<.012)discard;float k=clamp(d.g/max(d.r,.01),0.,1.),pit=smoothstep(.3,.62,d.a),rim=smoothstep(.012,.1,d.a)*(1.-pit);vec3 deep=mix(vec3(.36,.52,.44),vec3(.17,.27,.27),night),edge=mix(vec3(1.),vec3(.62,.7,.82),night);gl_FragColor=vec4(mix(edge,deep,pit),k*mix(.6*rim*(1.-.7*smoothstep(12.,34.,far)),.72,pit));}'}));
+  vis.dents=new THREE.Mesh(g2,new THREE.ShaderMaterial({uniforms:vis.pu,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,vertexShader:'void main(){gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',
+    fragmentShader:'uniform sampler2D map;uniform vec2 res;uniform float night;void main(){vec4 d=texture2D(map,gl_FragCoord.xy/res);float pit=smoothstep(.3,.62,d.a);if(pit<.004)discard;float k=clamp(d.g/max(d.r,.01),0.,1.);gl_FragColor=vec4(mix(vec3(.36,.52,.44),vec3(.17,.27,.27),night),k*.72*pit);}'}));
   vis.dents.position.y=.006;vis.dents.frustumCulled=false;vis.dents.visible=false;vis.dents.renderOrder=1;
   vis.dents.onBeforeRender=(R,_,cam)=>{R.getDrawingBufferSize(sz);const f=min(1,2200/sz.x),w=max(1,floor(sz.x*f)),h=max(1,floor(sz.y*f));if(rt.width!==w||rt.height!==h)rt.setSize(w,h);const old=R.getRenderTarget(),ca=R.getClearAlpha();R.getClearColor(cc);R.setClearColor(0,0);R.setRenderTarget(rt);R.render(ps,cam);R.setRenderTarget(old);R.setClearColor(cc,ca)};
   scene.add(vis.dents);vis.pn=0}
@@ -1858,13 +1859,13 @@ function downText(){if(G.pat>=0)return mustTwo()?'Two-point try':'Conversion';co
 /* The offense picks first. Then the defense sees three plays: the real one and two others, shuffled. The two others are drawn at random from
    every play there is, so an odd play does not give itself away. A kick only has its fake, so then there are just those two.
    Until the ball is about to be snapped the real pick is kept in G.pick, and the players behind the menu stand in an ordinary formation. */
-const OPEN=[0,1,2,3,11,12,4,5,10],shuffled=a=>{for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const OPEN=[0,1,2,3,11,12,4,5,10,14],shuffled=a=>{for(let i=a.length-1;i>0;i--){const j=floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const kickShape=i=>{const f=OPLAYS[i]?formOf(OPLAYS[i]):'';return f==='fg'||f==='punt'?f:''};
 function threePlays(q){const f=kickShape(q.o);if(f)return(f==='fg'?[7,9]:[6,8]).filter(i=>i===q.o||legal(OPLAYS[i]));
   if(q.o===CUSTOM){const p=q.p||G.cus;return p?shuffled([p,likeIt(p),likeIt(p)]):null}
   return shuffled([q.o,...shuffled(OPEN.filter(i=>i!==q.o&&legal(OPLAYS[i]))).slice(0,2)])}
 /* somebody drew this play himself: the other two come from the same formation */
-function likeIt(p){const t=['run','pass','pass','pa'][floor(random()*4)],b=OPLAYS[[0,1,2,3,11][floor(random()*5)]].r,H=HOLES.filter(h=>p.t!=='run'||h[0]!==p.h),R={};for(const k in b)if(k!=='RB'||random()<.7)R[k]=b[k].map(v=>[...v]);
+function likeIt(p){const t=['run','pass','pass','pa'][floor(random()*4)],b=OPLAYS[[0,1,2,3,11,14][floor(random()*6)]].r,H=HOLES.filter(h=>p.t!=='run'||h[0]!==p.h),R={};for(const k in b)if(k!=='RB'||random()<.7)R[k]=b[k].map(v=>[...v]);
   return cleanPlay({n:'x',t,h:H[floor(random()*H.length)][0],pos:JSON.parse(JSON.stringify(p.pos)),r:R})||p}
 const optPlay=q=>{if(typeof q==='number'){const p=OPLAYS[q];return G.pat>=0&&(p.fg||p.fake)?{...p,n:p.fg?'Extra point':'Fake kick'}:p}const b=buildPlay(q);return{...b,n:q.t==='run'?'Their own run':q.t==='pa'?'Their own fake':'Their own pass',d:q.t==='run'?(HOLES.find(h=>h[0]===q.h)||HOLES[2])[1]:q.t==='pa'?'Fakes a handoff, then throws':'Every line is a receiver'}};
 const callPh=()=>GUEST?NET.ph&&NET.ph.c===G.callN?NET.ph:{p:0}:{p:G.callP||0,o:G.opts,n:G.pickN},myTurn=()=>(G.poss===MY)===!callPh().p;
@@ -2849,12 +2850,16 @@ function cleanPlay(p){if(!p||typeof p!=='object')return null;const o={n:String(p
 function buildPlay(p){const o={n:p.n,d:p.t==='run'?'Your run: '+(HOLES.find(h=>h[0]===p.h)||HOLES[2])[1].toLowerCase():p.t==='pa'?'Your play, with a fake handoff':'Your own play',cus:1,pos:{...p.pos},r:p.r,src:p};
   if(p.t==='run'){const s=p.h?sign(p.h):1,wide=abs(p.h)>5;o.pos.RB=p.h&&!wide?[-s,-6.6]:[2*s,-5.8];o.run=wide?2:1;o.r={RB:wide?[[-7,-3.5],[-11,6]]:[[1.5,-1],[p.h?Math.round((1+abs(p.h))*10)/10:1,8]]}}else if(p.t==='pa'){o.pa=1;o.pos.RB=[sign(p.pos.RB[0])*2||2,-5.8]}return o}
 OPLAYS.push({n:'Your play',d:'',cus:1,r:{}});
+/* Mesh: two receivers cross right past each other over the middle, close enough that the men chasing them get in each other's way. Nobody blocks
+   anybody on purpose; the traffic does it. Seven a side has no tight end or slot man, so there the two outside receivers line up closer in and cross. */
+const MESH=OPLAYS.length,MESH11={WL:[[0,11],[9,30]],WR:[[0,12],[12,13]],SL:[[5,3.1],[9.5,4.8],[16,5.5],[32,6.5]],TE:[[1,2],[3,4.6],[5.2,6],[12,7],[29,7.6]],RB:[[-5,0],[-10,4],[-11,30]]},MESH7={WL:[[5,2.2],[10,3.4],[16,4.2],[32,5.6]],WR:[[4.5,2.9],[9,4.5],[15,5.6],[31,6.8]],RB:[[-5,0],[-10,4],[-11,30]]},MESHP={WL:[-10,-.8],WR:[9,-1.4]};
+OPLAYS.push({n:'Mesh',d:'Two receivers cross to shake off their men',mesh:1,get r(){return chars.length>16?MESH11:MESH7},get pos(){return chars.length>16?undefined:MESHP}});
 let myPlays=[];try{const q=JSON.parse(localStorage.getItem('wobble-plays')||'[]');if(Array.isArray(q))myPlays=q.map(cleanPlay).filter(Boolean).slice(0,24)}catch{}
 const keepPlays=()=>{try{localStorage.setItem('wobble-plays',JSON.stringify(myPlays));return true}catch{return false}};
 function useCustom(p){p=cleanPlay(p);if(!p)return false;OPLAYS[CUSTOM]=buildPlay(p);G.cus=p;if(!GUEST)for(const s of SEATS)sendTo(s,{k:'cplay',p});return true}
 const voteId=p=>1000+hash32(JSON.stringify(p))%9e8;
 /* defenders line up across from the men they cover, wherever you put those */
-function dressD(){const P=OPLAYS[G.playO];if(!P.cus||!P.pos||form())return;const d=dirOf(G.poss),done=[];
+function dressD(){const P=OPLAYS[G.playO];if(!P.cus&&!P.mesh||!P.pos||form())return;const d=dirOf(G.poss),done=[];
   for(const c of chars){if(c.team===G.poss||c.mass>1.25&&c.role!=='MLB')continue;const m=!blitzer(c)&&!deepSpot(c)&&manOf(c),q=m&&P.pos[m];let X=c.sx0;if(!eleven()&&P.run&&P.src?.h<0&&isLB(c)){X=2*G.spotX-X;c.side=-c.side}else if(q)X+=(q[0]-baseOf(m)[0])*(G.mir?-1:1)*d*(!dcall().zone?1:c.role[0]==='C'?.75:.3);X=clamp(X,-25,25);
     for(let k=0;k<8;k++){const e=done.find(e=>abs(e[0]-X)<1.3&&abs(e[1]-c.sz0)<1.3);if(!e)break;X=clamp(e[0]+(X>=e[0]?1.35:-1.35),-25.2,25.2)}done.push([X,c.sz0]);if(abs(X-c.sx0)>.05){c.sx=c.sx0=X;place(c,X,c.sz,-d>0?0:PI)}}}
 /* share codes: the play as text you can paste to a friend */
@@ -3176,7 +3181,7 @@ function starCall(){const S=G.star,mine=()=>(S.side==='off')===(G.poss===0),me=S
     if(G.q>4){G.sot.cur=-1;G.sot.turn++;continue}G.clock-=rnd(20,46)*min(1.6,qlen()/90);newSeries(1-t,nx)}
   gameOver()}
 function starPlayCall(say){const S=G.star;S.say=say;const why=say.length?say.slice(-3).join('. ')+'.':'';G.state='call';G.mir=random()<.5;G.playO=cpuOffense();if(formOf(OPLAYS[G.playO])&&OPLAYS[G.playO].n!=='Tush push')G.playO=floor(random()*4);G.playD=cpuDefense();
-  if(S.side==='off'&&S.pos!=='QB'&&!OPLAYS[G.playO].tush){const run=!!OPLAYS[G.playO].run;if(S.pos==='RB'?!run&&random()<.38:0)G.playO=4+floor(random()*2);else if(S.pos!=='RB'&&run&&random()<.45)G.playO=[0,1,2,3,11][floor(random()*5)]}
+  if(S.side==='off'&&S.pos!=='QB'&&!OPLAYS[G.playO].tush){const run=!!OPLAYS[G.playO].run;if(S.pos==='RB'?!run&&random()<.38:0)G.playO=4+floor(random()*2);else if(S.pos!=='RB'&&run&&random()<.45)G.playO=[0,1,2,3,11,14][floor(random()*6)]}
   lineup();if(S.pos==='QB'&&S.side==='off'){showCall();if(why)$('csub').textContent=why+' '+$('csub').textContent;return}
   hideCall();ready();G.snapAt=max(G.snapAt,2.4);const p=OPLAYS[G.playO];tell(S.side==='off'?p.n:DPLAYS[G.playD].n,(why?why+' ':'')+`${downText()}. ${S.side==='off'?p.run?S.pos==='RB'?'You get the ball':'Block for the run':S.pos==='RB'?'Block, then get open':'Run your route: the white line':jobOf(chars[G.me])}`,3.2)}
 /* before and after each whistle */
@@ -3240,7 +3245,7 @@ function press(tok,isPad){
   const side=isPad?'p':'k',ids=ACTS.filter(a=>bind[a[0]][side]===tok).map(a=>a[0]);if(isPad&&tok==='RS_U')ids.push('rsu');for(const i of ids)act[i]=true;
   if(ids.includes('pause'))return pause();
   if((ids.includes('aud')||ids.includes('hotr'))&&G.state==='pre'&&openAud(ids.includes('aud')?'aud':'hot'))return;
-  if(G.state==='call'){if(ids.includes('flip'))flipPlay();if(ids.includes('pos'))cyclePos(1);if(isPad&&tok==='B4')cyclePos(-1);if(!isPad&&/^(Digit\d|Minus|Equal|BracketLeft)$/.test(tok)){const k=tok==='Minus'?10:tok==='Equal'?11:tok==='BracketLeft'?12:(+tok[5]+9)%10,b=$('plays').children[k];if(b)choose(+b.dataset.i)}return}
+  if(G.state==='call'){if(ids.includes('flip'))flipPlay();if(ids.includes('pos'))cyclePos(1);if(isPad&&tok==='B4')cyclePos(-1);if(!isPad&&/^(Digit\d|Minus|Equal|Bracket(Lef|Righ)t)$/.test(tok)){const k=tok==='Minus'?10:tok==='Equal'?11:tok==='BracketLeft'?12:tok==='BracketRight'?13:(+tok[5]+9)%10,b=$('plays').children[k];if(b)choose(+b.dataset.i)}return}
   if(GUEST){G.auto=false;if(canThrow()&&!OPLAYS[G.playO].run)for(let n=0;n<5;n++)if(ids.includes('p'+(n+1))&&n<G.rec.length)G.ph={n,t:G.time};if(ids.includes('switch')||ids.includes('swlook'))NET.swAt=performance.now();return sendMain({k:'dn',ids,q:r3(G.charge)})}
   pressActs(ids)}
 /* On a running play the quarterback can switch between handing off and keeping it, from before the snap until the ball is gone or he crosses the line. */
@@ -3529,7 +3534,7 @@ for(const n of ['thud','oof','whistle','hut','whoosh','cheer','crowd']){const f=
    Everyone has a "seat": who they control, their aim, their buttons, their vote. The host's own seat lives in the
    ordinary variables (G.me, look, act...); each guest's seat is swapped in by withSeat() while his input is handled,
    so the same code serves everybody. CUR is the guest being served (null = the person at this computer) and MY his team. */
-const NETV=14,SEATK=['me','ph','charge','auto','stick','holdT','kt','callBall','posO','posD','mouseMove','swT','flipP','keepOn'];
+const NETV=15,SEATK=['me','ph','charge','auto','stick','holdT','kt','callBall','posO','posD','mouseMove','swT','flipP','keepOn'];
 const MAXP=22,VOTE_T=20;
 const freshSeat=()=>({me:-1,ph:null,charge:-1,auto:false,stick:[0,0],holdT:0,kt:0,callBall:0,posO:'QB',posD:'MLB',mouseMove:0,swT:-9,flipP:false});
 function swapSeat(s){for(const k of SEATK)[G[k],s.g[k]]=[s.g[k],G[k]];for(const k of ['yaw','pitch'])[look[k],s.look[k]]=[s.look[k],look[k]];for(const k of ['use','lx','ly'])[pad[k],s.pad[k]]=[s.pad[k],pad[k]];const a=act;act=s.act;s.act=a}
@@ -3620,7 +3625,7 @@ function backToLobby(){if(NET.role!=='host')return;clearInterval(backI);NET.live
 /* --- connections --- */
 const STATES=['menu','call','pre','live','dead','over','wait'],BST=['dead','spot','tee','snap','held','pass','loose','dead2'],BODY=6+NP*3+6;
 const say=t=>{$('nst').textContent=t};
-const VERSION='20261225172958',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
+const VERSION='20261225183034',onSite=/^https?:$/.test(location.protocol)&&!self.claude;
 const inPage=!!self.claude||(()=>{try{return self.top!==self&&!self.WB_TEST}catch{return true}})();
 const newCode=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');
 function dropLink(L){for(const k of ['main','fast'])try{L?.[k]?.close()}catch{}}
